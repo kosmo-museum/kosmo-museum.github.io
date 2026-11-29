@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Музей космонавтики — приложение-гид</title>
+<style>
+@font-face{font-family:Onest;font-weight:300;src:url(fnt/onest-cyrillic-300-normal.woff2),url(fnt/onest-latin-300-normal.woff2)}
+@font-face{font-family:Onest;font-weight:400;src:url(fnt/onest-cyrillic-400-normal.woff2),url(fnt/onest-latin-400-normal.woff2)}
+@font-face{font-family:Onest;font-weight:500;src:url(fnt/onest-cyrillic-500-normal.woff2),url(fnt/onest-latin-500-normal.woff2)}
+@font-face{font-family:Onest;font-weight:600;src:url(fnt/onest-cyrillic-600-normal.woff2),url(fnt/onest-latin-600-normal.woff2)}
+@font-face{font-family:Mono;font-weight:500;src:url(fnt/jetbrains-mono-cyrillic-500-normal.woff2),url(fnt/jetbrains-mono-latin-500-normal.woff2)}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0D12;--panel:#13161D;--line:rgba(255,255,255,.09);--fg:#ECEAE6;--mu:#8B8F9C;--ac:#FF8A4A}
+body{background:#000;font-family:Onest,sans-serif;color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--bg);padding:96px 112px;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.s::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 85% 0%,rgba(255,138,74,.08),transparent 70%)}
+.top{display:flex;justify-content:space-between;align-items:center;font:500 18px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.top b{font-weight:500;color:var(--ac);border:1px solid rgba(255,138,74,.4);border-radius:999px;padding:10px 18px}
+h1{font-weight:400;font-size:66px;line-height:1.06;letter-spacing:-.02em;margin-top:44px}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+.lead{font-size:28px;line-height:1.45;color:#C9C7C2;max-width:1060px;margin-top:26px}
+.ph{width:300px;aspect-ratio:393/852;border-radius:40px;padding:9px;background:#05060A;box-shadow:0 0 0 1.5px #2A2E38,0 40px 80px rgba(0,0,0,.55)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:32px;display:block}
+.cap{font:500 15px/1.3 Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:22px;text-align:center}
+.num{font:500 18px/1 Mono,monospace;color:var(--ac);letter-spacing:.1em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:34px 36px}
+.card h3{font-weight:500;font-size:30px;line-height:1.2;margin-top:16px}
+.card p{font-size:21px;line-height:1.5;color:var(--mu);margin-top:12px}
+ul.l{list-style:none;margin-top:16px}ul.l li{font-size:21px;line-height:1.45;color:#C9C7C2;padding:9px 0 9px 26px;position:relative;border-top:1px solid var(--line)}
+ul.l li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.foot{position:absolute;left:112px;right:112px;bottom:44px;display:flex;justify-content:space-between;font:500 15px/1 Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:#5D616C}
+.qr{display:flex;gap:26px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:22px 30px 22px 22px}
+.qr img{width:150px;height:150px;background:#fff;border-radius:16px;padding:10px}
+.qr b{display:block;font-weight:500;font-size:26px}.qr span{display:block;font-size:19px;color:var(--mu);margin-top:8px;line-height:1.4}.qr em{display:block;font:500 17px/1.3 Mono,monospace;color:var(--ac);font-style:normal;margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;border-top:1px solid var(--line);padding:22px 0}
+.row .a{font-size:24px;line-height:1.4;color:var(--mu)}.row .b{font-size:24px;line-height:1.4;color:var(--fg)}.row .ar{color:var(--ac);font-size:30px;text-align:center}
+.gal{display:flex;justify-content:space-between;align-items:flex-start;margin-top:64px}
+.gal figure{display:flex;flex-direction:column;align-items:center}
+.gal .t{font-size:20px;line-height:1.35;color:#C9C7C2;text-align:center;max-width:290px;margin-top:8px}
+.stp{padding:9px;background:#EFE8D8;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5));
+-webkit-mask:radial-gradient(circle 4px at 50% 50%,#0000 95%,#000) -6px -6px/12px 12px,linear-gradient(#000 0 0) 4px 4px/calc(100% - 8px) calc(100% - 8px) no-repeat;
+mask:radial-gradient(circle 4px at 50% 50%,#0000 95%,#000) -6px -6px/12px 12px,linear-gradient(#000 0 0) 4px 4px/calc(100% - 8px) calc(100% - 8px) no-repeat}
+.stp img{display:block;height:150px;width:auto}
+</style></head><body>
+
+
+<!-- 1 Обложка -->
+<section class="s">
+  <div class="top"><img src="img/logo.svg" alt="Музей космонавтики" style="height:64px;width:auto"><span>2026</span></div>
+  <div style="display:flex;flex:1;align-items:center;gap:60px">
+    <div style="flex:1">
+            <h1 style="font-size:104px;margin-top:0">Музей<br><em>в&nbsp;телефоне</em></h1>
+      <p class="lead">Маршрут по&nbsp;залам, истории экспонатов в&nbsp;3D, аудиогид и&nbsp;повод прийти снова. Музей сам ведёт контент приложения и&nbsp;сайта.</p>
+      <div class="qr" style="margin-top:56px;width:max-content"><img src="img/qr_app.svg" alt=""><div><b>Попробуйте прототип</b><span>Наведите камеру телефона —<br>он откроется в&nbsp;браузере</span><em>kosmo-museum.github.io/app</em></div></div>
+    </div>
+    <div style="display:flex;gap:28px;align-items:center">
+      <div class="ph" style="transform:translateY(40px)"><img src="img/h_onb.webp"></div>
+      <div class="ph" style="transform:translateY(-30px)"><img src="img/h_today.webp"></div>
+      <div class="ph" style="transform:translateY(60px)"><img src="img/h_luno.webp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Зачем -->
+<section class="s">
+  <div class="top"><b>Зачем</b></div>
+  <h1>Большой поток гостей —<br><em>у&nbsp;каждого свой маршрут</em></h1>
+  <div style="display:flex;gap:80px;flex:1;margin-top:48px;margin-bottom:40px">
+    <div style="width:440px;flex:none;display:flex;flex-direction:column">
+      <div style="display:grid;gap:18px">
+        <div class="card" style="padding:26px 32px"><div style="font-weight:300;font-size:64px;line-height:1">770+ тыс.</div><p style="margin-top:8px">посещений за&nbsp;2025 год</p></div>
+        <div class="card" style="padding:26px 32px"><div style="font-weight:300;font-size:64px;line-height:1">×3</div><p style="margin-top:8px">рост потока с&nbsp;2013 года</p></div>
+        <div class="card" style="padding:26px 32px"><div style="font-weight:300;font-size:64px;line-height:1">100 000+</div><p style="margin-top:8px">предметов в&nbsp;коллекции, 8&nbsp;залов</p></div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div class="row" style="border-top:0;padding-top:0"><div class="num">СЕЙЧАС</div><div></div><div class="num">С ПРИЛОЖЕНИЕМ</div></div>
+      <div class="row"><div class="a">Гость может не&nbsp;знать, с&nbsp;чего начать и&nbsp;куда идти дальше</div><div class="ar">→</div><div class="b">Маршрут на&nbsp;45 минут и&nbsp;3D-карта всего музея</div></div>
+      <div class="row"><div class="a">Экскурсия с&nbsp;гидом есть не&nbsp;всегда, табличка — пара строк</div><div class="ar">→</div><div class="b">Истории экспонатов в&nbsp;3D и&nbsp;аудиогид без&nbsp;интернета</div></div>
+      <div class="row"><div class="a">После визита связь с&nbsp;гостем теряется</div><div class="ar">→</div><div class="b">Паспорт с&nbsp;отметками, пуши к&nbsp;памятным датам, сезонные маршруты</div></div>
+      <div class="row"><div class="a">Афиша, часы и&nbsp;цены обновляются в&nbsp;разных местах</div><div class="ar">→</div><div class="b">Одна админ-панель для&nbsp;приложения и&nbsp;сайта</div></div>
+      <p style="font-size:20px;color:var(--mu);margin-top:26px;line-height:1.45">Приложение не&nbsp;заменяет экскурсовода: оно записывает на&nbsp;экскурсии с&nbsp;гидом, а&nbsp;тем, кто идёт сам, даёт маршрут и&nbsp;рассказ.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Источники: mos.ru, коллекция — mos.ru</span><span>Музей космонавтики</span></div>
+</section>
+
+<!-- 3 Основные экраны -->
+<section class="s">
+  <div class="top"><b>Основные экраны</b></div>
+  <h1>Пять разделов —<br><em>весь визит в&nbsp;одном месте</em></h1>
+  <div class="gal">
+    <figure><div class="ph" style="width:240px"><img src="img/h_today.webp"></div><div class="cap">Сегодня</div><div class="t">Экскурсия, билет, афиша и&nbsp;гид на&nbsp;сегодня</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_map.webp"></div><div class="cap">Карта</div><div class="t">3D-карта всех этажей и&nbsp;залов</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_tour.webp"></div><div class="cap">Экскурсия</div><div class="t">Маршрут под&nbsp;время и&nbsp;интересы</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/au_full.webp"></div><div class="cap">Аудиогид</div><div class="t">Голос диктора, текст идёт за&nbsp;ним</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_pass.webp"></div><div class="cap">Паспорт</div><div class="t">Отметки, марки и&nbsp;звания</div></figure>
+  </div>
+</section>
+
+<!-- 3b Аудиогид -->
+<section class="s" style="background:radial-gradient(900px 700px at 30% 100%,rgba(255,138,74,.20),transparent 70%),var(--bg)">
+  <div class="top"><b style="background:var(--ac);color:#0B0D12">Новое / аудиогид</b></div>
+  <div style="display:flex;gap:64px;flex:1;align-items:center;margin-top:20px">
+    <div style="display:flex;gap:26px;flex:none">
+      <figure><div class="ph" style="width:240px"><img src="img/pay1.webp"></div><div class="cap">Предложение</div></figure>
+      <figure><div class="ph" style="width:240px;box-shadow:0 0 0 2px var(--ac),0 40px 90px rgba(255,138,74,.25)"><img src="img/pay2.webp"></div><div class="cap" style="color:var(--ac)">Выбор и оплата</div></figure>
+      <figure><div class="ph" style="width:240px"><img src="img/pay4.webp"></div><div class="cap">Слушает маршрут</div></figure>
+    </div>
+    <div style="flex:1">
+      <h1 style="margin-top:0">Аудиогид<br><em>прямо в&nbsp;приложении</em></h1>
+      <ul class="l" style="margin-top:30px">
+        <li><b style="font-weight:500;color:var(--fg)">Первый рассказ бесплатно.</b> Гость слышит качество до&nbsp;покупки</li>
+        <li><b style="font-weight:500;color:var(--fg)">10 рассказов маршрута «Главное».</b> Отдельно или вместе с&nbsp;билетом одной оплатой</li>
+        <li><b style="font-weight:500;color:var(--fg)">Оплата на&nbsp;Мосбилете.</b> Купили на&nbsp;кассе — вводят код с&nbsp;чека</li>
+        <li><b style="font-weight:500;color:var(--fg)">Цену и&nbsp;состав меняет музей</b> в&nbsp;админ-панели</li>
+      </ul>
+      <div class="card" style="margin-top:28px;padding:26px 30px;border-color:rgba(255,138,74,.35)"><div class="num">ЗАЧЕМ</div><p style="color:#C9C7C2;font-size:20px">Сейчас билет с&nbsp;аудиоэкскурсией по&nbsp;музею продают сторонние площадки. Свой аудиогид оставляет выручку и&nbsp;контакт гостя у&nbsp;музея.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Источники: tripster.ru, sputnik8.com</span><span></span></div>
+</section>
+
+<!-- 4 Истории экспонатов -->
+<section class="s" style="background:radial-gradient(1200px 700px at 50% 110%,rgba(60,90,160,.22),transparent 70%),var(--bg)">
+  <div class="top"><b>Истории экспонатов</b></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px">
+    <h1 style="margin-top:0;max-width:1100px">QR на&nbsp;табличке —<br><em>экспонат оживает в&nbsp;3D</em></h1>
+    <p style="font-size:21px;line-height:1.45;color:var(--mu);max-width:520px">Каждая история — несколько глав: модель можно вращать, рядом архивные фото, схемы и&nbsp;озвученный рассказ</p>
+  </div>
+  <div class="gal">
+    <figure><div class="ph" style="width:240px"><img src="img/h_ex12.webp"></div><div class="cap">«Восток»</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_ex10.webp"></div><div class="cap">Спутник-1</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_luno.webp"></div><div class="cap">Луноход-1</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_ex14.webp"></div><div class="cap">Скафандр «Беркут»</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_ex36.webp"></div><div class="cap">Станция «Мир»</div></figure>
+  </div>
+</section>
+
+<!-- 5 Характер -->
+<section class="s">
+  <div class="top"><b>Атмосфера</b></div>
+  <h1>Приложение, которое<br><em>хочется открыть снова</em></h1>
+  <div class="gal">
+    <figure><div class="ph" style="width:240px"><img src="img/h_onb.webp"></div><div class="cap">Знакомство</div><div class="t">Музей у&nbsp;монумента «Покорителям космоса»</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_guide.webp"></div><div class="cap">Белка и&nbsp;Стрелка</div><div class="t">Гид-персонаж отвечает на&nbsp;вопросы о&nbsp;зале</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/au_stamp.webp"></div><div class="cap">Марка</div><div class="t">Каждый экспонат — марка в&nbsp;альбом</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_timeline.webp"></div><div class="cap">Дорога в&nbsp;космос</div><div class="t">История от&nbsp;Циолковского до&nbsp;МКС</div></figure>
+    <figure><div class="ph" style="width:240px"><img src="img/h_quest.webp"></div><div class="cap">Квесты</div><div class="t">Коллаборации с&nbsp;подарком на&nbsp;кассе</div></figure>
+  </div>
+</section>
+<!-- 5 Повод вернуться -->
+<section class="s">
+  <div class="top"><b>Награды</b></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px">
+    <h1 style="margin-top:0">Марки и&nbsp;медали<br><em>за&nbsp;путь по&nbsp;музею</em></h1>
+    <p style="font-size:21px;line-height:1.45;color:var(--mu);max-width:470px">Повод прийти снова: за&nbsp;один визит всё не&nbsp;собрать. Бронза за&nbsp;первые шаги, серебро и&nbsp;золото за&nbsp;маршруты целиком</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-top:56px"><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m1.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9895B;margin-top:14px">Бронза</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Первый виток</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">Первая марка в&nbsp;паспорте</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m2.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9895B;margin-top:14px">Бронза</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Конструктор</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">5 марок</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m3.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#C9895B;margin-top:14px">Бронза</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Слушатель</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">10 рассказов аудиогида</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m4.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#BFC6D2;margin-top:14px">Серебро</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Испытатель</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">15 марок</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m5.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#BFC6D2;margin-top:14px">Серебро</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Лунный путь</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">Вся «Лунная программа»</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m6.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#BFC6D2;margin-top:14px">Серебро</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Второй экипаж</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">Маршрут «С&nbsp;детьми»</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m7.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#E2C276;margin-top:14px">Золото</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Космонавт музея</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">Весь маршрут «Главное»</span></figure><figure style="display:flex;flex-direction:column;align-items:center;width:196px"><img src="img/m8.webp" style="width:212px;height:212px;margin:-8px 0;-webkit-mask-image:radial-gradient(closest-side,#000 93%,transparent 99%);mask-image:radial-gradient(closest-side,#000 93%,transparent 99%)"><div style="font:500 14px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#E2C276;margin-top:14px">Золото</div><b style="font-weight:500;font-size:23px;margin-top:10px;text-align:center">Вся коллекция</b><span style="font-size:17px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.35">Все марки музея</span></figure></div>
+  <div style="display:flex;gap:56px;margin-top:auto;padding-top:30px;border-top:1px solid var(--line)">
+    <div><div class="num">МАРКИ В&nbsp;АЛЬБОМ <span style="color:var(--mu)">/ QR на&nbsp;табличке экспоната</span></div><div style="display:flex;gap:14px;margin-top:20px;align-items:center"><img src="img/stt_10.webp" style="height:178px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"><img src="img/stt_12.webp" style="height:178px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"><img src="img/stt_14.webp" style="height:178px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"><img src="img/stt_36.webp" style="height:178px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"><img src="img/stt_21.webp" style="height:178px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"><img src="img/stt_22.webp" style="height:178px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))"></div></div>
+    <div style="flex:1"><div class="num">ЗНАЧКИ С&nbsp;РЕЛЬЕФОМ</div><div style="display:flex;gap:26px;margin-top:20px;align-items:center;justify-content:space-between;height:176px"><img src="img/r_l16_arch.webp" style="height:150px;width:auto"><img src="img/r_lh_oct.webp" style="height:150px;width:auto"><img src="img/r_sp_hex.webp" style="height:150px;width:auto"><img src="img/r_sp_rect.webp" style="height:150px;width:auto"></div></div>
+  </div>
+</section>
+
+<!-- 6 Админ-панель -->
+<section class="s">
+  <div class="top"><b>Админ-панель</b></div>
+  <h1>Музей сам ведёт приложение и&nbsp;сайт —<br><em>и&nbsp;видит аналитику</em></h1>
+  <div style="display:flex;gap:48px;margin-top:40px;flex:1;align-items:flex-start">
+    <img src="img/adm_dash.webp" style="width:1000px;border-radius:22px;box-shadow:0 0 0 1.5px #2A2E38,0 40px 80px rgba(0,0,0,.5)">
+    <div style="flex:1">
+      <div class="card" style="padding:26px 28px;border-color:rgba(255,138,74,.45);background:linear-gradient(160deg,rgba(255,138,74,.12),rgba(255,138,74,.02) 60%),var(--panel)">
+        <div class="num">АНАЛИТИКА</div>
+        <ul class="l" style="margin-top:12px">
+          <li style="border-top:0">Сколько гостей открыли приложение и&nbsp;начали экскурсию</li>
+          <li>Какие экспонаты смотрят и&nbsp;слушают, сколько длится визит</li>
+          <li>Где гости бросают маршрут</li>
+          <li>Переходы к&nbsp;покупке билета и&nbsp;аудиогида</li>
+        </ul>
+      </div>
+      <div class="num" style="margin-top:28px;color:var(--mu)">КОНТЕНТ</div>
+      <ul class="l" style="margin-top:8px">
+        <li>Афиша, анонсы и&nbsp;пуши по&nbsp;расписанию</li>
+        <li>Экспонаты, часы работы и&nbsp;цены: одна правка — в&nbsp;приложении и&nbsp;на&nbsp;сайте</li>
+        <li>Роли сотрудников и&nbsp;журнал правок с&nbsp;откатом</li>
+      </ul>
+      <p style="font-size:17px;color:#5D616C;margin-top:18px">На&nbsp;демо — примерные цифры</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Итог -->
+<section class="s">
+  <div class="top"><b>Итог</b></div>
+  <h1 style="max-width:1400px">Понятный визит для&nbsp;гостя,<br><em>вовлечённые посетители для&nbsp;музея</em></h1>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px">
+    <div class="card"><div class="num">ПОСЕТИТЕЛИ</div><h3>Маршрут, истории и&nbsp;аудиогид в&nbsp;кармане</h3><p>Гость не&nbsp;теряется в&nbsp;залах и&nbsp;уходит с&nbsp;впечатлением</p></div>
+    <div class="card"><div class="num">МУЗЕЙ</div><h3>Повторные визиты и&nbsp;прямой канал к&nbsp;гостям</h3><p>Паспорт, сезонные маршруты, анонсы и&nbsp;пуши к&nbsp;датам</p></div>
+    <div class="card"><div class="num">УПРАВЛЕНИЕ</div><h3>Контент и&nbsp;аналитика в&nbsp;руках музея</h3><p>Без разработчиков и&nbsp;обновлений в&nbsp;сторе. Видно, что смотрят гости и&nbsp;где уходят</p></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto">
+    <div class="qr"><img src="img/qr_app.svg" alt=""><div><b>Прототип приложения</b><span>Откройте камерой телефона</span><em>kosmo-museum.github.io/app</em></div></div>
+    
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('h1,h3,p,li').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,2})\s/g,'$1$2 ').replace(/\s(—)/g,' $1')});
+</script>
+</body></html>
