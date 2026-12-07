@@ -200,6 +200,7 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C4 .Cs{position:relative;inset:auto;min-height:100%;background:#07080A;border:1px solid #232027;overflow:hidden}
 .C4 .Cs img,.C4 .Cs img.wide{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:none;transform:scale(1.04)}
 .C4 .Cs img.wide{object-position:82% 24%}
+.C4 .Cs img.art{object-position:50% 50%}
 .C4 .Cs img.on{opacity:1;transform:scale(1)}
 .C4 .Cs::after{display:none}
 .C4-h{display:flex;align-items:flex-end;gap:28px;margin:26px 0 14px;border-bottom:1px solid var(--ln)}
@@ -240,6 +241,26 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C4 .C-c.np:hover{border-color:#C2412D}
 .C4 .C-c.more{background:none;border:1px dashed var(--ln2)}
 .C4 .C-c.more>b{margin-top:auto}
+/* ---------- главная: визит и неделя ---------- */
+.hv4,.wk4{padding:96px 32px 0}
+.hv4-h{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.hv4-h .mono{width:100%}
+.hv4-h h2{font:300 clamp(44px,4.4vw,64px)/.95 Geist;letter-spacing:-.05em;margin:0}
+.hv4-h .D-nav{margin-left:auto;gap:8px}.hv4-h .D-nav .lnk{margin-left:16px}
+.hv4-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln)}
+.hv4-g>div{padding:22px 24px 26px 0;margin-right:24px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:10px}
+.hv4-g>div:last-child{border-right:0;margin-right:0}
+.hv4-k{font:400 10px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.hv4-g b{font:400 22px/1.2 Geist;letter-spacing:-.02em}
+.hv4-g p{margin:0;color:#A399A8;font-size:14px;line-height:1.5;flex:1}
+.hv4-g .btn-p,.hv4-g .lnk{align-self:flex-start}
+.hv4-r{display:flex;justify-content:space-between;font-size:15px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.hv4-r span:last-child{font-family:'Geist Mono';font-size:13px}
+.hv4-s{display:flex;align-items:center;gap:8px;font-size:13px;color:#A399A8;margin-top:auto;padding-top:8px}
+.wk4 .D-wk{border:1px solid var(--ln)}
+.wk4 .D-d{min-height:200px}
+.D-g{transition:color .2s}.D-g:hover{color:var(--ink)}
+@media (max-width:760px){.hv4,.wk4{padding:56px 16px 0}.hv4-g{grid-template-columns:1fr}.hv4-g>div{border-right:0;margin-right:0;border-bottom:1px solid var(--ln);padding:18px 0}.hv4-h .D-nav{margin-left:0}}
 /* ---------- D. НЕДЕЛЯ ---------- */
 .D{display:grid;grid-template-rows:auto auto 1fr}
 .D-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:1px solid var(--ln)}
@@ -356,8 +377,8 @@ const SITE = {
   alerts: [{ show: ['2026-12-01', '2026-12-28'], text: '28 декабря — технический день, музей закрыт', href: 'news.html' }],
   closed: ['2026-12-28'],
   long: [
-    { main: true, kind: 'Новая программа', title: 'Космическая ёлка: миссия «Новый год»', from: '2026-12-14', to: '2026-12-30', age: '6+', note: 'Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.', img: 'assets/02e70aa3032c108e6ea7f03e308e4b93.webp', cover: 'assets/cover-sputnik.webp', href: 'event.html' },
-    { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7', cover: 'assets/cover-station.webp', href: 'event.html' },
+    { main: true, kind: 'Новая программа', title: 'Космическая ёлка: миссия «Новый год»', from: '2026-12-14', to: '2026-12-30', age: '6+', note: 'Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.', img: 'assets/02e70aa3032c108e6ea7f03e308e4b93.webp', cover: 'assets/cover-sputnik.webp', art: 'assets/art-elka.webp', href: 'event.html' },
+    { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7', cover: 'assets/cover-station.webp', art: 'assets/art-planetarium.webp', href: 'event.html' },
     { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b', cover: 'assets/cover-cosmonaut.webp', href: 'events.html' },
     { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf6625', cover: 'assets/cover-lunokhod.webp', href: 'news.html' },
     { kind: 'Памятная дата', title: '120 лет со\u00a0дня рождения Сергея Королёва', from: '2027-01-12', to: '2027-01-12', note: '12 января 1907 года родился главный конструктор первого спутника и\u00a0«Востока». [Программа дня — уточнить у\u00a0музея]', img: 'assets/2eeb5973', cover: 'assets/cover-vostok.webp', href: 'soon.html?s=Королёв' },
@@ -405,7 +426,7 @@ function status(d) {
   const t = mins(NOWT);
   if (t < mins(h[0])) return { open: true, big: 'Откроемся в ' + h[0], small: 'Сегодня ' + h[0] + '–' + h[1], h };
   if (t >= mins(h[1])) return { open: false, big: 'Уже закрыто', small: 'Откроемся ' + nextTxt, next: tomorrow, h };
-  return { open: true, big: 'Открыто до ' + h[1], small: 'Касса — до ' + (pad(+h[1].slice(0, 2) - 1)) + ':30', h };
+  return { open: true, big: 'Открыто до ' + h[1], small: 'Сегодня ' + h[0] + '–' + h[1], h };
 }
 // все «вещи» — с датами начала и конца
 function items(C) {
@@ -591,7 +612,7 @@ function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
   return `<div class="C4" data-c="1">
     ${p.alert ? `<a class="C4-al" href="${p.alert.href}"><span class="dot"></span><span>${E(p.alert.text)}</span><span class="go">Подробнее →</span></a>` : ''}
     <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div></div>
-      <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}
+      <div class="Cs">${S.map((a, i) => `<img src="${a.art || a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.art ? 'art' : a.cover ? 'wide' : ''}">`).join('')}
         <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div></section>
     <div class="C4-h"><h2>Афиша и новости</h2><div class="C-f" role="group" aria-label="Фильтр">${[['all', 'Всё'], ['now', 'Идёт сейчас'], ['kids', 'Детям'], ['exh', 'Выставки'], ['news', 'Новости']].map(([k, t]) => `<button class="chip ${k === 'all' ? 'on' : ''}" data-f="${k}" aria-pressed="${k === 'all'}">${t}</button>`).join('')}</div><a class="lnk" href="events.html">Вся афиша →</a></div>
     <div class="C-strip" id="cstrip">${today}${perm(p)}${strip.join('')}<a class="C-c more" href="events.html" data-t="all"><span class="ck">Афиша</span><b>Вся афиша на&nbsp;месяц →</b></a></div></div>`; }
@@ -664,12 +685,42 @@ function E_(p) {
 
 const R = { A, B, C: C_, C2, C3, C4, D: D_, E: E_ };
 let P = null;
+/* ---------- блоки главной под первым экраном (рисует home_fs.py) ---------- */
+function VISIT(p) {
+  const rows = [['Вт, Ср, Пт, Вс', '10:00–19:00'], ['Чт, Сб', '10:00–21:00'], ['Пн', 'выходной']];
+  return `<div class="hv4"><header class="hv4-h"><span class="mono mut">Визит</span><h2>Спланировать визит</h2></header>
+    <div class="hv4-g">
+      <div><span class="hv4-k">Часы работы</span>${rows.map(([d, h]) => `<div class="hv4-r"><span>${d}</span><span>${h}</span></div>`).join('')}<div class="hv4-s">${stDot(p)} ${E(p.st.big)}. ${E(p.st.small)}</div></div>
+      <div><span class="hv4-k">Адрес</span><b>Проспект Мира, 111</b><p>В основании монумента «Покорителям космоса». Метро «ВДНХ», дальше пешком по Аллее Космонавтов.</p><a class="lnk" href="visit.html">Как добраться →</a></div>
+      <div><span class="hv4-k">Билеты</span><b>Онлайн через «Мосбилет»</b><p>Билет приходит в телефон. Для льготы и Пушкинской карты возьмите документ.</p><a class="btn-p" href="tickets.html">Выбрать билеты <span>→</span></a></div>
+      <div><span class="hv4-k">Гид в телефоне</span><b>«Музей в кармане»</b><p>Карта залов, аудиогид и марки за экспонаты. Работает в браузере, без установки.</p><a class="lnk" href="../app/">Открыть гид →</a></div>
+    </div></div>`;
+}
+let WKH = 0;
+function WEEK(p) {
+  const mon = add(p.D, -((p.D.getDay() + 6) % 7) + WKH * 7), days = [...Array(7)].map((_, i) => add(mon, i));
+  const cells = days.map((d) => { const h = hoursOf(d, window.C), cur = iso(d) === iso(p.D), evs = p.all.filter((x) => !x.long && iso(x.a) === iso(d));
+    return `<div class="D-d ${cur ? 'cur' : ''} ${h ? '' : 'closed'}"><header><b>${d.getDate()}</b><span class="mono ${cur ? '' : 'mut'}">${DW[d.getDay()]}${cur ? ' / сегодня' : ''}<br>${h ? h[0] + '–' + h[1] : 'выходной'}</span></header>
+      <div class="cell">${evs.map((e) => `<a class="D-e" href="${e.href}"><small>${e.time || ''} ${E(e.kind)}</small>${E(e.title)}</a>`).join('')}${h ? `<a class="D-g" href="excursions.html">Экскурсии: ${(window.C.guides || []).map((g) => g.time).join(', ')}</a>` : ''}</div></div>`; }).join('');
+  const bars = p.all.filter((x) => x.long && !x.tbd && x.a <= days[6] && x.b >= days[0]).sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0) || a.a - b.a).map((x) => {
+    const s0 = Math.max(0, Math.round((x.a - days[0]) / 864e5)), e0 = Math.min(6, Math.round((x.b - days[0]) / 864e5));
+    return `<a class="D-bar ${x.main ? 'main' : ''} ${x.a < days[0] ? 'l' : ''} ${x.b > days[6] ? 'r' : ''}" style="grid-column:${s0 + 1}/${e0 + 2}" href="${x.href}" title="${E(x.title)}">${x.a < days[0] ? '← ' : ''}${E(x.title)} <span style="opacity:.7">${E(x.when)}</span>${x.b > days[6] ? ' →' : ''}</a>`; }).join('');
+  return `<div class="wk4"><header class="hv4-h"><span class="mono mut">Неделя в\u00a0музее</span><h2>${range(days[0], days[6])}</h2>
+      <div class="D-nav"><button data-w="-1" aria-label="Прошлая неделя">←</button><button data-w="0">Эта неделя</button><button data-w="1" aria-label="Следующая неделя">→</button><a class="lnk" href="events.html">Вся афиша →</a></div></header>
+    <section class="D-wk">${cells}<div class="D-bars"><span class="mono">Идёт несколько дней</span>${bars || '<span class="empty" style="padding:0 14px">Ничего длинного</span>'}</div></section></div>`;
+}
+function drawHome() {
+  const v = document.getElementById('fsv'), w = document.getElementById('fsw'); if (!v || !P) return;
+  v.innerHTML = VISIT(P);
+  const dw = () => { w.innerHTML = WEEK(P); w.querySelectorAll('[data-w]').forEach((b) => b.onclick = () => { WKH = +b.dataset.w ? WKH + +b.dataset.w : 0; dw(); }); };
+  dw();
+}
 function draw() { const el = document.getElementById('fs'); el.className = 'fs in'; el.innerHTML = (R[V] || A)(P); mountC(); }
 (async () => {
   const [C, db] = await Promise.all([fetch('../app/content.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), window.KBASE ? KBASE.load().catch(() => null) : null]);
   window.C = C;
   P = plan(C, db);
-  draw();
+  draw(); drawHome();
   addEventListener('message', (e) => { if (e.data && e.data.fsTheme) document.documentElement.dataset.t = e.data.fsTheme; });
 })();
 </script>

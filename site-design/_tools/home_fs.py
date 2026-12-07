@@ -25,11 +25,11 @@ def scope(css):
         for x in s.split(','):
             x = x.strip()
             if not x: continue
-            if x in (':root', 'html', 'body', 'html,body', '*'): parts.append('#fs' if x != '*' else '#fs *'); continue
+            if x in (':root', 'html', 'body', 'html,body', '*'): parts.append('.fsx' if x != '*' else '.fsx *'); continue
             if x.startswith('.fs'): parts.append('#fs' + x[3:]); continue
             if x.startswith('.in>') or x.startswith('.in '): parts.append('#fs.in' + x[3:]); continue
             if x.startswith('.kh'): parts.append(x); continue
-            parts.append('#fs ' + x)
+            parts.append('.fsx ' + x)
         return ','.join(parts)
     def block(t):
         res, k = '', 0
@@ -50,18 +50,37 @@ def scope(css):
     return block(css)
 
 scss = scope(css)
-scss += '\n#fs{font-family:Geist,system-ui,sans-serif;color:#E6DFE4;--hh:84px}\n@media (max-width:760px){#home-fs{display:block!important}.fs-hide-m{display:none!important}}\n'
-js = js.replace("const V = (Q.get('v') || 'A').toUpperCase();", "const V = 'C4';")
+scss += '\n.fsx{font-family:Geist,system-ui,sans-serif;color:#E6DFE4;--hh:84px;--bg:#101214;--p1:#141216;--p2:#1C1A1F;--ln:#2A262C;--ln2:#3D3740;--ink:#E6DFE4;--mut:#8A8190;--dim:#5E5764;--acc:#FF4F36}\n#home-fs.hv-on~.dup-afisha{display:none!important}\n@media (max-width:760px){#home-fs{display:block!important}.fs-hide-m{display:none!important}}\n'
+js = js.replace("const V = (Q.get('v') || 'A').toUpperCase();", "const V = 'C4';").replace("el.className = 'fs in';", "el.className = 'fs fsx in';")
 js = '(() => {\n' + js + '\n})();'
 
 s = BeautifulSoup(open('index.html').read(), 'lxml')
-for n in s.select('#home-fs, #home-fs-css, #home-fs-js'): n.decompose()
+for n in s.select('#home-fs, #home-visit, #home-week, #home-fs-css, #home-fs-js'): n.decompose()
 for n in s.select('.hv-on'): n['class'] = [c for c in n['class'] if c != 'hv-on']
-sec = BeautifulSoup('<section id="home-fs" data-hero="afisha-dark" class="hv-on"><main id="fs" class="fs" aria-live="polite"></main></section>', 'html.parser')
+sec = BeautifulSoup('<section id="home-fs" data-hero="afisha-dark" class="hv-on"><main id="fs" class="fs fsx" aria-live="polite"></main></section>', 'html.parser')
 mob = s.select_one('.m-only')
 mob.insert_before(sec)
 for i, c in enumerate([c for c in mob.children if getattr(c, 'name', None) == 'section'][:2]):
     c['class'] = list(set((c.get('class') or []) + ['fs-hide-m']))
+# Под первым экраном — по задачам посетителя: визит → неделя → подлинники → залы → экскурсии и аудиогид →
+# этот день → бортжурнал → экипаж → партнёры. Повторы первого экрана («Важно», «Сейчас в музее») скрыты, пока выбрана «Афиша».
+board = sec.find('section').parent if sec.find('section') else s.select_one('#home-fs').parent
+board = s.select_one('#home-fs').parent
+def band(key):
+    for c in board.find_all('section', recursive=False):
+        if 'd-only' in (c.get('class') or []) and not c.get('data-hero') and c.get_text(' ', strip=True).replace('\xa0', ' ').startswith(key): return c
+ORDER = ['Коллекция Здесь', 'Залы', 'С экскурсоводом', 'НА СВЯЗИ', 'ЭТОТ ДЕНЬ', 'Бортжурнал', 'Экипаж', 'Партнёры']
+for k in ('Важно для визита', 'Сейчас в музее'):
+    b = band(k)
+    if b: b['class'] = list(dict.fromkeys((b.get('class') or []) + ['dup-afisha']))
+last = board.find_all('section', attrs={'data-hero': True}, recursive=False)[-1]
+new = BeautifulSoup('<section id="home-visit" class="d-only fsx" data-fluid><div id="fsv"></div></section><section id="home-week" class="d-only fsx" data-fluid><div id="fsw"></div></section>', 'html.parser')
+anchor = band('Важно для визита') or last
+anchor.insert_after(new)
+cur = s.select_one('#home-week')
+for k in ORDER:
+    b = band(k)
+    if b: cur.insert_after(b.extract()); cur = b
 s.head.append(BeautifulSoup('<style id="home-fs-css">' + scss + '</style>', 'html.parser'))
 if not s.find('script', src='kbase.js'): s.body.append(BeautifulSoup('<script src="kbase.js"></script>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="home-fs-js">' + js + '</script>', 'html.parser'))
