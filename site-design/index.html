@@ -366,27 +366,28 @@ img,video{max-width:100%}
 .fsx .C4 .Cs.stmp{background:radial-gradient(120% 90% at 70% 40%,#1B1A20 0,#0B0C0E 70%)}
 .fsx .Cs.stmp .sl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:10px 0 40px;opacity:0;transition:opacity .7s ease}
 .fsx .Cs.stmp .sl.on{opacity:1}
-.fsx .stp{position:relative;height:86%;width:auto;aspect-ratio:3/4;padding:11px;background:#EFE8DA;transform:rotate(-2.2deg) translateY(8px);transition:transform 1.2s cubic-bezier(.16,1,.3,1);
+.fsx .stp{position:relative;height:84%;width:auto;max-width:92%;aspect-ratio:4/3;padding:11px;background:#EFE8DA;transform:rotate(-1.4deg) translateY(8px);transition:transform 1.2s cubic-bezier(.16,1,.3,1);
   -webkit-mask:radial-gradient(circle at 6px 6px,#0000 4px,#000 4.6px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;
   mask:radial-gradient(circle at 6px 6px,#0000 4px,#000 4.6px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box;mask-composite:add;
   filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
-.fsx .sl.on .stp{transform:rotate(-1.2deg) translateY(0)}
+.fsx .sl.on .stp{transform:rotate(-.8deg) translateY(0)}
 .fsx .C4 .Cs.stmp .stp img{position:absolute;left:11px;top:11px;width:calc(100% - 22px);height:calc(100% - 22px);object-fit:cover;display:block;opacity:1;transform:none;mask-image:none}
 .fsx .stp-m{position:absolute;left:24px;top:22px;font:500 8px/1.15 Geist;letter-spacing:.12em;text-transform:uppercase;color:#E6DFE4}
 .fsx .stp-n{position:absolute;right:24px;top:16px;font:300 34px/1 Geist;letter-spacing:-.04em;color:#E6DFE4}
 .fsx .stp-t{position:absolute;left:22px;right:20px;bottom:40px;font:400 clamp(22px,2.3vw,34px)/.9 W3SIP,'Geist Mono',monospace;color:#F4F0EA;text-shadow:0 1px 0 rgba(0,0,0,.3);letter-spacing:.01em}
 .fsx .stp-s{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:6px;font:400 8.5px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#D8D1D8}
 .fsx .stp-s i{width:6px;height:6px;border-radius:50%}
-.fsx .pm{position:absolute;width:21%;max-width:136px;left:calc(50% - 30%);bottom:9%;transform:rotate(-14deg);fill:none;stroke:#C2412D;stroke-width:2;opacity:.9;mix-blend-mode:screen}
+.fsx .pm{position:absolute;width:19%;max-width:128px;left:2%;bottom:6%;transform:rotate(-14deg);fill:none;stroke:#C2412D;stroke-width:2;opacity:.9;mix-blend-mode:screen}
 .fsx .pm text{fill:#C2412D;stroke:none;font:500 8.6px 'Geist Mono';letter-spacing:.13em}
 .fsx .pm .pm-d{font:500 15px 'Geist Mono';letter-spacing:.02em}
 .fsx .pm .pm-k{font:500 6.5px 'Geist Mono';letter-spacing:.2em}
 .fsx .C4 .C-c .tq{-webkit-mask:radial-gradient(circle at 3px 3px,#0000 1.9px,#000 2.3px) -3px -3px/6px 6px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;mask:radial-gradient(circle at 3px 3px,#0000 1.9px,#000 2.3px) -3px -3px/6px 6px,linear-gradient(#000 0 0) content-box;mask-composite:add;padding:4px;background:#EFE8DA;width:44px;height:58px;object-fit:cover}
 .fsx .stp-s{display:none}
+.fsx .stp-t.sm{font-size:clamp(18px,1.7vw,26px);right:40%}
 .fsx .stp-t{bottom:24px}
 @media (max-width:760px){.fsx .C4 .Cs.stmp{height:260px!important}
 .fsx .Cs.stmp .sl{padding:10px 0 30px}
-.fsx .stp{height:92%;padding:8px;transform:none!important}
+.fsx .stp{height:90%;padding:8px;transform:none!important}
 .fsx .C4 .Cs.stmp .stp img{left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
 .fsx .stp-m,.fsx .pm,.fsx .C4-dots .mono{display:none}
 .fsx .stp-n{right:16px;top:12px;font-size:24px}
@@ -1172,9 +1173,9 @@ function perm(p) { const ex = p.ex;
   return `<a class="C-c perm" href="map.html" data-t="now exh"><img class="tq" src="../app/g/stamps/12.webp" alt="" loading="lazy"><span class="cw">Входит в\u00a0билет</span><span class="ck">Постоянная экспозиция</span><b>8 залов: от\u00a0первого спутника до\u00a0станции «Мир»</b></a>`
     + (ex ? `<a class="C-c perm" href="${exLink(ex)}" data-t="now exh"><img class="tq" src="${ex.stamp}" alt="" loading="lazy"><span class="cw">${E(ex.hallName || 'В\u00a0экспозиции')}</span><span class="ck">${p.fact ? 'В\u00a0этот день' : 'Экспонат дня'}</span><b>${E(p.fact ? p.fact.t : ex.title)}</b></a>` : ''); }
 // событие как марка гида «Кино и хром»: кремовая рамка с зубцами, номер сверху справа, имя снизу; рядом — спецгашение с датой
-function stampFig(a, i) { const st = a.st || {}, img = st.img || a.img, nm = (st.name || a.title.replace(/[«»]/g, '').split(':')[0]).toUpperCase();
+function stampFig(a, i) { const st = a.st || {}, img = st.img || a.img, nm = (st.name || a.title.replace(/[«»]/g, '').split(':')[0]).toUpperCase().replace(/^(ВЫСТАВКА|МАСТЕР-КЛАСС|ЛЕКЦИЯ|КИНО)\s+/, '');
   const d = a.a, dd = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2);
-  return `<figure class="sl ${i ? '' : 'on'}"><div class="stp"><img src="${img}" alt="" loading="${i ? 'lazy' : 'eager'}"><span class="stp-m">Музей<br>космонавтики</span><span class="stp-n">${a.long ? pad(d.getDate()) : d.getDate()}</span><span class="stp-t">${E(nm)}</span><span class="stp-s"><i style="background:${st.col || '#C2412D'}"></i>${E(a.kind)} / ${d.getFullYear()}</span></div>
+  return `<figure class="sl ${i ? '' : 'on'}"><div class="stp"><img src="${img}" alt="" loading="${i ? 'lazy' : 'eager'}"><span class="stp-m">Музей<br>космонавтики</span><span class="stp-n">${a.long ? pad(d.getDate()) : d.getDate()}</span><span class="stp-t ${nm.length > 14 ? 'sm' : ''}">${E(nm)}</span><span class="stp-s"><i style="background:${st.col || '#C2412D'}"></i>${E(a.kind)} / ${d.getFullYear()}</span></div>
     <svg class="pm" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pmc${i}" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#pmc${i}">МУЗЕЙ КОСМОНАВТИКИ / МОСКВА /</textPath></text><text x="60" y="58" text-anchor="middle" class="pm-d">${dd}</text><text x="60" y="72" text-anchor="middle" class="pm-k">СПЕЦГАШЕНИЕ</text></svg></figure>`; }
 function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
   const news = [`<div class="C-c np" data-t="news"><span class="ck">Бортжурнал</span>${p.news.slice(0, 3).map((n) => `<a href="${n.href}">${E(n.t)}</a>`).join('')}<a class="go" href="news.html">Все записи →</a></div>`];
