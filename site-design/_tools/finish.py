@@ -39,12 +39,18 @@ def run():
         for t in s.find_all(style=re.compile(r'font:\s*600 ')):
             t['style'] = re.sub(r'font:\s*600 ', 'font: 500 ', t['style'])
         if f == 'index.html':
-            for a in s.find_all('a'):
-                if a.find_parent(class_='kh') or a.find_parent(class_='kh-full'): continue
-                if 'Купить билет' in a.get_text(' ', strip=True) and 'rgb(255, 79, 54)' in a.get('style', ''):
-                    a['style'] = a['style'].replace('background: rgb(255, 79, 54); color: rgb(16, 18, 20);', 'background: transparent; color: rgb(230, 223, 228); border: 1px solid rgb(230, 223, 228);')
-                    for sp in a.find_all('span'):
-                        if '11px' in sp.get('style', ''): sp['style'] += ' color: rgb(255, 79, 54);'
+            for a in s.find_all(['a', 'button']):
+                if a.find_parent(class_='kh') or a.find_parent(class_='kh-full') or a.find_parent(class_='m-only'): continue
+                st = a.get('style', '')
+                if 'Купить билет' in a.get_text(' ', strip=True) and 'background: rgb(255, 79, 54)' in st:
+                    sec = a.find_parent(attrs={'data-hero': True}); light = bool(sec) and sec['data-hero'].endswith('light')
+                    ink = 'rgb(28, 26, 31)' if light else 'rgb(230, 223, 228)'
+                    st = re.sub(r'background: rgb\(255, 79, 54\);', 'background: transparent;', st)
+                    st = re.sub(r'color: rgb\([^)]*\);', 'color: %s;' % ink, st, count=1) if 'color:' in st else st + ' color: %s;' % ink
+                    a['style'] = st + ' border: 1px solid %s;' % ink
+                    for sp in a.find_all(['span', 'svg']):
+                        if '11px' in sp.get('style', ''): sp['style'] = re.sub(r'color: rgb\([^)]*\);?', '', sp['style']) + ' color: rgb(255, 79, 54);'
+                        elif sp.name == 'span' and 'color' in sp.get('style', ''): sp['style'] = re.sub(r'color: rgb\([^)]*\)', 'color: %s' % ink, sp['style'])
         if f == 'map.html':
             img = s.find('img', alt=re.compile('^3D-карта этажа'))
             if img:
