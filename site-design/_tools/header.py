@@ -83,6 +83,8 @@ CSS = r'''
 .kh-col a.l:hover{color:#E6DFE4}
 .kh-foot{margin-top:auto;padding-top:28px;border-top:1px solid #2A262C;display:flex;align-items:center;gap:20px;flex-wrap:wrap;font:400 13px 'Geist Mono';color:#8A8190}
 .kh-dot{width:7px;height:7px;border-radius:50%;background:#5BD38A;display:inline-block;margin-right:8px}
+@media (max-width:1340px){.kh-it>a{padding:0 10px}.kh-logo{padding-right:20px}.kh-menu span.t{display:none}}
+.kh-buy b,.kh-map,.kh-it>a{white-space:nowrap}
 @media (max-width:1180px){.kh-nav{display:none}.kh-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.kh-bar{padding:10px 16px}.kh-menu span.t,.kh-buy b small{display:none}.kh-cols{grid-template-columns:1fr}.kh-logo{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.kh *{transition:none!important}}

@@ -175,3 +175,33 @@
     const p = b.getAttribute('aria-label').includes('Пауза'); b.setAttribute('aria-label', p ? 'Воспроизвести' : 'Пауза');
     const s = b.querySelector('svg'); if (s) s.style.opacity = p ? '1' : '.55'; }));
 })();
+
+/* ---------- Версия для слабовидящих: крупнее, контрастнее, без анимаций. Запоминается в браузере ---------- */
+(() => {
+  const css = `html.a11y{font-size:118%}
+html.a11y body{zoom:var(--a11y-z,1.15)}
+html.a11y *{animation:none!important;transition:none!important;text-shadow:none!important}
+html.a11y body, html.a11y [style*="color"]{color:#FFFFFF!important}
+html.a11y [style*="rgb(138, 129, 144)"], html.a11y [style*="rgb(163, 153, 168)"], html.a11y [style*="rgb(107, 98, 112)"], html.a11y .kb-k, html.a11y .cx-k{color:#F2F2F2!important}
+html.a11y a{text-decoration:underline!important;text-underline-offset:3px}
+html.a11y :focus-visible{outline:3px solid #FFD400!important;outline-offset:3px}
+html.a11y img{filter:none!important}
+html.a11y [aria-hidden="true"][style*="position: absolute"]{display:none!important}
+.a11y-bar{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:6px;align-items:center;padding:8px;border-radius:6px;background:#000;border:2px solid #FFD400;font:500 15px Geist,system-ui,sans-serif;color:#fff}
+.a11y-bar button{min-width:44px;height:44px;padding:0 12px;border:1px solid #fff;border-radius:4px;background:#000;color:#fff;font:inherit;cursor:pointer}
+.a11y-bar button[aria-pressed=true]{background:#FFD400;color:#000}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  let bar = null;
+  const setZ = (z) => { document.documentElement.style.setProperty('--a11y-z', z); try { localStorage.setItem('kmA11yZ', z); } catch (e) {} if (bar) bar.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === z))); };
+  const on = (v) => {
+    document.documentElement.classList.toggle('a11y', v); try { localStorage.setItem('kmA11y', v ? '1' : ''); } catch (e) {}
+    if (v && !bar) { bar = document.createElement('div'); bar.className = 'a11y-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Настройки версии для слабовидящих');
+      bar.innerHTML = '<span style="padding:0 6px">Шрифт</span><button type="button" data-z="1.15">А</button><button type="button" data-z="1.35" style="font-size:18px">А</button><button type="button" data-z="1.6" style="font-size:22px">А</button><button type="button" data-off>Обычная версия</button>';
+      bar.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.z) setZ(b.dataset.z); if (b.hasAttribute('data-off')) on(false); });
+      document.body.appendChild(bar); let z = '1.15'; try { z = localStorage.getItem('kmA11yZ') || z; } catch (e) {} setZ(z); }
+    if (bar) bar.style.display = v ? '' : 'none';
+  };
+  document.addEventListener('click', ev => { const a = ev.target.closest('a, button'); if (!a || a.closest('.a11y-bar')) return;
+    if (/слабовидящих/i.test(a.textContent)) { ev.preventDefault(); on(!document.documentElement.classList.contains('a11y')); window.scrollTo({ top: 0 }); } });
+  try { if (localStorage.getItem('kmA11y') === '1') on(true); } catch (e) {}
+})();
