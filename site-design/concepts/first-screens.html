@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-resp="" lang="ru">
 <head>
 <meta content="Концепт нового сайта Музея космонавтики: экспонаты, афиша, билеты, залы и гид." name="description"/><meta content="website" property="og:type"/><meta content="Музей космонавтики" property="og:site_name"/><meta content="Первый экран: как сгруппировать анонсы, новости и статус дня — Музей космонавтики" property="og:title"/><meta content="Концепт нового сайта Музея космонавтики: экспонаты, афиша, билеты, залы и гид." property="og:description"/><meta content="https://kosmo-museum.github.io/site-design/og.png" property="og:image"/><meta content="https://kosmo-museum.github.io/site-design/concepts/first-screens.html" property="og:url"/><meta content="summary_large_image" name="twitter:card"/><link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101214'/%3E%3Cellipse cx='32' cy='34' rx='22' ry='9' fill='none' stroke='%23E6DFE4' stroke-width='3' transform='rotate(-24 32 34)'/%3E%3Ccircle cx='45' cy='22' r='6' fill='%23FF4F36'/%3E%3C/svg%3E" rel="icon"/><meta content="#101214" name="theme-color"/><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -110,5 +110,8 @@ addEventListener('resize', fit); go();
 function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar)(\s|$)/.test(c.className||'')&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('kx-in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
 var H=innerHeight;bands().forEach(function(b){var r=b.getBoundingClientRect();if(r.top>H*.9&&!b.querySelector('iframe')){b.classList.add('kx-rv');io.observe(b);}});
-setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script></body>
+setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script><script id="fin-fit">(function(){var R=document.documentElement;if(R.hasAttribute('data-resp'))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar|m-only)(\s|$)/.test(c.className||'')&&c.id!=='home-fs'&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var B=null;function fit(){var w=R.clientWidth,z=(w>760&&w<1440)?w/1440:1;B=B||bands();B.forEach(function(b){b.style.zoom=z===1?'':z;});R.style.overflowX=z===1?'':'hidden';}
+fit();addEventListener('resize',fit);})();</script></body>
 </html>

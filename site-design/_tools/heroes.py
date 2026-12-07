@@ -41,6 +41,7 @@ JS = r'''
     + '<div class="hv-row">' + Object.entries(NAMES).map(([k, n]) => `<button type="button" data-h="${k}">${n}</button>`).join('') + '</div>'
     + '<div class="hv-row"><button type="button" data-t="dark">Тёмный</button><button type="button" data-t="light">Светлый</button></div>';
   document.body.appendChild(ui);
+  ui.classList.add('min'); ui.querySelector('[data-min]').textContent = '+ развернуть';
   const light = () => { if (!kh || !first) return; const on = S.tone === 'light' && scrollY < (document.querySelector('[data-hero].hv-on') || first).offsetHeight - 60; kh.classList.toggle('kh-light', on); };
   const set = () => {
     document.querySelectorAll('[data-hero]').forEach(s => s.classList.toggle('hv-on', s.dataset.hero === S.hero + '-' + S.tone));

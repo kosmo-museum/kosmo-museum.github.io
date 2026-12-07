@@ -61,14 +61,22 @@ function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('kx-in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
 var H=innerHeight;bands().forEach(function(b){var r=b.getBoundingClientRect();if(r.top>H*.9&&!b.querySelector('iframe')){b.classList.add('kx-rv');io.observe(b);}});
 setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();"""
+# Промежуточные ширины (761–1439): слепки свёрстаны под 1440, поэтому полосы страницы масштабируются целиком
+# (zoom), а адаптивные части — шапка и первый экран «Афиша» — остаются как есть. Телефон держит #mob-css.
+FIT_JS = r"""(function(){var R=document.documentElement;if(R.hasAttribute('data-resp'))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar|m-only)(\s|$)/.test(c.className||'')&&c.id!=='home-fs'&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var B=null;function fit(){var w=R.clientWidth,z=(w>760&&w<1440)?w/1440:1;B=B||bands();B.forEach(function(b){b.style.zoom=z===1?'':z;});R.style.overflowX=z===1?'':'hidden';}
+fit();addEventListener('resize',fit);})();"""
 SPEC = '{"prerender":[{"where":{"and":[{"href_matches":"/site-design/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}'
+
+RESP = {'catalog.html', 'exhibit.html', 'zal.html', 'first-screen.html', 'concepts/first-screens.html', 'soon.html'}
 
 def run():
     os.chdir(ROOT)
     files = glob.glob('*.html') + glob.glob('concepts/*.html')
     for f in files:
         s = BeautifulSoup(open(f).read(), 'lxml')
-        for n in s.select('meta[property^="og:"], meta[name="twitter:card"], meta[name="description"], link[rel="icon"], meta[name="theme-color"], #fin-css, #fin-js, script[type=speculationrules], #map3d'): n.decompose()
+        for n in s.select('meta[property^="og:"], meta[name="twitter:card"], meta[name="description"], link[rel="icon"], meta[name="theme-color"], #fin-css, #fin-js, #fin-fit, script[type=speculationrules], #map3d'): n.decompose()
         title = (s.title.string if s.title and s.title.string else 'Музей космонавтики').strip()
         if 'Музей космонавтики' not in title: title += ' — Музей космонавтики'
         if s.title: s.title.string = title
@@ -80,7 +88,8 @@ def run():
                 '<link rel="icon" href="{fav}"><meta name="theme-color" content="#101214">').format(d=desc, t=title, site=SITE, f=f, fav=FAV)
         s.head.insert(1, BeautifulSoup(head, 'html.parser'))
         s.head.append(BeautifulSoup('<style id="fin-css">' + FIN_CSS + '</style><script type="speculationrules">' + SPEC + '</script>', 'html.parser'))
-        s.body.append(BeautifulSoup('<script id="fin-js">' + FIN_JS + '</script>', 'html.parser'))
+        s.body.append(BeautifulSoup('<script id="fin-js">' + FIN_JS + '</script><script id="fin-fit">' + FIT_JS + '</script>', 'html.parser'))
+        if f in RESP: s.html['data-resp'] = ''
         # 600 → 500
         for t in s.find_all(style=re.compile(r'font:\s*600 ')):
             t['style'] = re.sub(r'font:\s*600 ', 'font: 500 ', t['style'])

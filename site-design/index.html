@@ -293,8 +293,9 @@ img,video{max-width:100%}
 #fs .hk{font:400 15px Geist;color:#A399A8}
 #fs .C4 .C-txt h1{font:300 clamp(40px,3.9vw,66px)/.96 Geist;letter-spacing:-.05em;margin:12px 0 0;text-wrap:balance}
 #fs .C4 .C-txt p{margin:auto 0 0;font-size:16px;line-height:1.45;color:#A399A8;max-width:460px;padding-top:18px}
-#fs .hm{display:flex;margin:18px 0 20px;border-top:1px solid var(--ln)}
-#fs .hm div{padding:10px 18px 0 0;margin-right:18px;border-right:1px solid var(--ln);min-width:0}
+#fs .hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:20px;padding-top:14px;border-top:1px solid var(--ln)}
+#fs .hm{display:flex;margin:0}
+#fs .hm div{padding:0 18px 0 0;margin-right:18px;border-right:1px solid var(--ln);min-width:0}
 #fs .hm div:last-child{border-right:0;margin-right:0}
 #fs .hm dt{font:400 10px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
 #fs .hm dd{margin:0;font:400 16px/1.25 Geist;color:var(--ink)}
@@ -302,13 +303,14 @@ img,video{max-width:100%}
 #fs .btn-p span{transition:transform .2s}
 #fs .btn-p:hover{background:#fff}
 #fs .btn-p:hover span{transform:translateX(4px)}
-#fs .C4-dots{display:flex;gap:6px;align-items:center}
+#fs .C4-dots{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;display:flex;gap:6px;align-items:center}
 #fs .C4-dots button{position:relative;flex:1;max-width:56px;height:22px;background:none;border:0;cursor:pointer;padding:0}
-#fs .C4-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--ln2)}
+#fs .C4-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(230,223,228,.28)}
 #fs .C4-dots button::after{content:"";position:absolute;left:0;top:10px;height:2px;width:0;background:var(--ink)}
 #fs .C4-dots button.on::after{width:100%}
 #fs .C4-dots button.on.run::after{width:0;animation:cProg var(--dur,7s) linear forwards}
-#fs .C4-dots .mono{margin-left:auto;color:var(--mut)}
+#fs .C4-dots .mono{margin-left:auto;color:#C8C2CF}
+#fs .C4 .Cs::before{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;z-index:1;background:linear-gradient(0deg,rgba(7,8,10,.7),transparent);pointer-events:none}
 #fs .C4 .Cs{position:relative;inset:auto;min-height:100%;background:#07080A;border:1px solid #232027;overflow:hidden}
 #fs .C4 .Cs img,#fs .C4 .Cs img.wide{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:none;transform:scale(1.04)}
 #fs .C4 .Cs img.wide{object-position:82% 24%}
@@ -329,22 +331,32 @@ img,video{max-width:100%}
 #fs .C4 .C-c .ck{font:400 13px Geist;color:#A399A8}
 #fs .C4 .C-c .cw{font:400 13px Geist;color:var(--ink)}
 #fs .C4 .C-c .cd{display:flex;gap:8px;align-items:flex-start}
+#fs .C4 .C-c>.ck{margin-top:auto}
+#fs .C4 .C-c>b{margin-top:4px}
+#fs .C4 .C-c.today>b{margin-top:auto}
 #fs .C4 .C-c .cd b{font:300 40px/.85 Geist;letter-spacing:-.05em;margin:0}
 #fs .C4 .C-c .cd span{font:400 12px/1.25 Geist;color:#A399A8;padding-top:2px}
-#fs .C4 .C-c>b{font:400 17px/1.22 Geist;margin-top:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#fs .C4 .C-c>b{font:400 17px/1.22 Geist;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #fs .C4 .C-c.tbd .cw{color:var(--mut)}
+#fs .C4 .C-c.perm{border-color:#3D3740;background:#1A181D}
+#fs .C4 .C-c.perm .tq{opacity:1}
 #fs .C4 .C-c .tq{position:absolute;right:14px;top:14px;width:52px;height:52px;object-fit:cover;opacity:.75;transition:opacity .25s}
 #fs .C4 .C-c:hover .tq,#fs .C4 .C-c.on .tq{opacity:1}
 #fs .C4 .C-c .ck,#fs .C4 .C-c .cw,#fs .C4 .C-c .cd{padding-right:60px}
 #fs .C4 .C-c.today{background:var(--ink);color:#101214;border-color:var(--ink);flex-basis:264px}
 #fs .C4 .C-c.today .ck,#fs .C4 .C-c.today small{color:#5A5360}
+#fs .C4 .C-c.today>.ck{margin-top:0}
 #fs .C4 .C-c.today>b{font:300 28px/1 Geist;letter-spacing:-.04em;-webkit-line-clamp:2}
 #fs .C4 .C-c.today small{font-size:13px}
 #fs .C4 .C-c.today .nx{display:flex;justify-content:space-between;border-top:1px solid #C8C2CF;padding-top:9px;font-size:13px}
 #fs .C4 .C-c.np{background:#F2EDE3;color:#2B2520;border-color:#F2EDE3;padding-left:30px}
 #fs .C4 .C-c.np::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:#C2412D}
-#fs .C4 .C-c.np .ck{color:#C2412D;font:400 11px Plex;letter-spacing:.05em;text-transform:uppercase}
-#fs .C4 .C-c.np>b{font:400 15px/1.3 Plex;letter-spacing:0}
+#fs .C4 .C-c.np .ck{margin-top:0;color:#C2412D;font:400 11px Plex;letter-spacing:.05em;text-transform:uppercase}
+#fs .C4 .C-c.np{flex-basis:380px;gap:0}
+#fs .C4 .C-c.np>a:not(.go){display:block;font:400 13.5px/1.35 Plex;padding:8px 0;border-bottom:1px solid #DCD3C4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#fs .C4 .C-c.np>a:not(.go):hover{color:#C2412D}
+#fs .C4 .C-c.np .ck{margin:0 0 4px}
+#fs .C4 .C-c.np .go{margin-top:auto;padding-top:8px}
 #fs .C4 .C-c.np .go{font:400 11px Plex;color:#6B6158}
 #fs .C4 .C-c.np:hover{border-color:#C2412D}
 #fs .C4 .C-c.more{background:none;border:1px dashed var(--ln2)}
@@ -466,8 +478,9 @@ img,video{max-width:100%}
 #fs .C4-l{padding:8px 8px 4px;gap:12px}
 #fs .C4 .C-txt h1{font-size:31px;margin-top:6px}
 #fs .C4 .C-txt p{display:none}
-#fs .hm{margin:12px 0 14px}
+#fs .hrow{flex-direction:column;align-items:stretch;gap:12px;margin-top:12px;padding-top:10px}
 #fs .hm dd{font-size:14px}
+#fs .btn-p{justify-content:space-between}
 #fs .hm div{padding-right:12px;margin-right:12px}
 #fs .btn-p{height:44px;font-size:14px}
 #fs .C4-h{flex-wrap:wrap;gap:12px 18px;margin:18px 0 10px}
@@ -476,6 +489,7 @@ img,video{max-width:100%}
 #fs .C4-h .lnk{display:none}
 #fs .C4 .C-strip{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}
 #fs .C4 .C-c{flex-basis:70%;height:160px}
+#fs .C4 .C-c.np{flex-basis:86%}
 #fs .C4 .C-c.today{flex-basis:78%}
 #fs .C2{flex-direction:column}
 #fs .C2 .C-hero{min-height:520px}
@@ -715,7 +729,7 @@ img,video{max-width:100%}
 <div data-dc-tpl="91" data-r="31" style='display: flex; justify-content: space-between; font: 400 11px "Geist Mono"; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(138, 129, 144);'><span data-dc-tpl="92">Инв. № Вс 882/1</span><span data-dc-tpl="93">1961</span></div>
 <span data-dc-tpl="94" style="font: 300 24px / 1.15 Geist; letter-spacing: -0.02em; color: rgb(230, 223, 228);">Спускаемый аппарат «Восток»</span>
 <span data-dc-tpl="95" style="font: 400 14px / 1.55 Geist; color: rgb(163, 153, 168);">Подлинный аппарат, в котором Юрий Гагарин 12 апреля 1961 года совершил первый полёт человека в космос.</span>
-</div></article><article data-dc-tpl="96" style="display: flex; flex-direction: column; border: 1px solid rgb(42, 38, 44); border-radius: 2px; background: rgb(18, 17, 21);"><div data-dc-tpl="97" data-r="32" style="height: 300px; background: rgb(14, 20, 32); display: grid; place-items: center; position: relative;"><span data-dc-tpl="98" data-r="33" style="font: 200 120px / 1 Geist; letter-spacing: -0.06em; color: rgb(38, 50, 74);">1960</span><span data-dc-tpl="99" data-r="34" style='position: absolute; left: 16px; bottom: 14px; font: 400 11px "Geist Mono"; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(142, 155, 179);'>[рендер в работе]</span></div>
+</div></article><article data-dc-tpl="96" style="display: flex; flex-direction: column; border: 1px solid rgb(42, 38, 44); border-radius: 2px; background: rgb(18, 17, 21);"><div data-dc-tpl="97" data-r="32" style="height: 300px; background:#07080A; display: grid; place-items: center; position: relative;;overflow:hidden"><img alt="" loading="lazy" src="../app/g/stamps/11.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/></div>
 <div data-dc-tpl="100" style="padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgb(42, 38, 44);">
 <div data-dc-tpl="101" data-r="35" style='display: flex; justify-content: space-between; font: 400 11px "Geist Mono"; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(138, 129, 144);'><span data-dc-tpl="102">Инв. № Кп 411</span><span data-dc-tpl="103">1960</span></div>
 <span data-dc-tpl="104" style="font: 300 24px / 1.15 Geist; letter-spacing: -0.02em; color: rgb(230, 223, 228);">Катапультируемый контейнер с Белкой и Стрелкой</span>
@@ -725,7 +739,7 @@ img,video{max-width:100%}
 <div data-dc-tpl="110" data-r="37" style='display: flex; justify-content: space-between; font: 400 11px "Geist Mono"; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(138, 129, 144);'><span data-dc-tpl="111">Инв. № Кп 2380/1</span><span data-dc-tpl="112">1965</span></div>
 <span data-dc-tpl="113" style="font: 300 24px / 1.15 Geist; letter-spacing: -0.02em; color: rgb(230, 223, 228);">Скафандр «Беркут»</span>
 <span data-dc-tpl="114" style="font: 400 14px / 1.55 Geist; color: rgb(163, 153, 168);">В этом скафандре Алексей Леонов 18 марта 1965 года впервые вышел в открытый космос.</span>
-</div></article><article data-dc-tpl="115" style="display: flex; flex-direction: column; border: 1px solid rgb(42, 38, 44); border-radius: 2px; background: rgb(18, 17, 21);"><div data-dc-tpl="116" data-r="38" style="height: 300px; background: rgb(14, 20, 32); display: grid; place-items: center; position: relative;"><span data-dc-tpl="117" data-r="39" style="font: 200 120px / 1 Geist; letter-spacing: -0.06em; color: rgb(38, 50, 74);">2004</span><span data-dc-tpl="118" data-r="40" style='position: absolute; left: 16px; bottom: 14px; font: 400 11px "Geist Mono"; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(142, 155, 179);'>[рендер в работе]</span></div>
+</div></article><article data-dc-tpl="115" style="display: flex; flex-direction: column; border: 1px solid rgb(42, 38, 44); border-radius: 2px; background: rgb(18, 17, 21);"><div data-dc-tpl="116" data-r="38" style="height: 300px; background:#07080A; display: grid; place-items: center; position: relative;;overflow:hidden"><img alt="" loading="lazy" src="../app/g/stamps/20.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/></div>
 <div data-dc-tpl="119" style="padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgb(42, 38, 44);">
 <div data-dc-tpl="120" data-r="41" style='display: flex; justify-content: space-between; font: 400 11px "Geist Mono"; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(138, 129, 144);'><span data-dc-tpl="121">Инв. № Кп 3700</span><span data-dc-tpl="122">2004</span></div>
 <span data-dc-tpl="123" style="font: 300 24px / 1.15 Geist; letter-spacing: -0.02em; color: rgb(230, 223, 228);">Космический корабль «Союз»</span>
@@ -841,6 +855,7 @@ img,video{max-width:100%}
     + '<div class="hv-row">' + Object.entries(NAMES).map(([k, n]) => `<button type="button" data-h="${k}">${n}</button>`).join('') + '</div>'
     + '<div class="hv-row"><button type="button" data-t="dark">Тёмный</button><button type="button" data-t="light">Светлый</button></div>';
   document.body.appendChild(ui);
+  ui.classList.add('min'); ui.querySelector('[data-min]').textContent = '+ развернуть';
   const light = () => { if (!kh || !first) return; const on = S.tone === 'light' && S.hero !== 'afisha' && scrollY < (document.querySelector('[data-hero].hv-on') || first).offsetHeight - 60; kh.classList.toggle('kh-light', on); };
   const set = () => {
     document.querySelectorAll('[data-hero]').forEach(s => s.classList.toggle('hv-on', s.dataset.hero === (S.hero === 'afisha' ? 'afisha-dark' : S.hero + '-' + S.tone)));
@@ -1087,25 +1102,28 @@ const whenTxt = (a, p) => a.tbd ? 'даты уточняются' : !a.long ? DW
 function heroTxt4(a) { const p = P, long = (a.note || '').length > 42;
   const cells = [['Когда', whenTxt(a, p)], a.age ? ['Возраст', a.age] : null, !long && a.note ? [a.long ? 'Билет' : 'Где', a.note] : (a.place ? ['Где', a.place] : null)].filter(Boolean);
   return `<span class="hk">${E(a.kind)}</span><h1>${E(a.title)}</h1>${long ? `<p>${E(a.note)}</p>` : '<p></p>'}
-    <dl class="hm">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
-    <div><a class="btn-p" href="${a.href}">${CTA(a)} <span>→</span></a></div>`; }
+    <div class="hrow"><dl class="hm">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl><a class="btn-p" href="${a.href}">${CTA(a)} <span>→</span></a></div>`; }
 function cards4(p, S) {
   return S.map((a, i) => { const tg = TAG(a).join(' ') + (isNow(a, p) ? ' now' : '');
     const top = !a.long ? `<span class="cd"><b>${a.a.getDate()}</b><span>${MON[a.a.getMonth()]}<br>${DW[a.a.getDay()]}${a.time ? ', ' + a.time : ''}</span></span>` : `<span class="cw">${E(whenTxt(a, p))}</span>`;
-    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><img class="tq" src="${a.img}" alt="" loading="lazy"><span class="ck">${E(a.kind)}</span>${top}<b>${E(a.title)}</b></a>`; }).join('');
+    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><img class="tq" src="${a.img}" alt="" loading="lazy">${top}<span class="ck">${E(a.kind)}</span><b>${E(a.title)}</b></a>`; }).join('');
 }
+// постоянная экспозиция и экспонат дня — всегда в ленте и во вкладке «Идёт сейчас»
+function perm(p) { const ex = p.ex;
+  return `<a class="C-c perm" href="map.html" data-t="now exh"><img class="tq" src="../app/g/stamps/12.webp" alt="" loading="lazy"><span class="cw">Входит в\u00a0билет</span><span class="ck">Постоянная экспозиция</span><b>8 залов: от\u00a0первого спутника до\u00a0станции «Мир»</b></a>`
+    + (ex ? `<a class="C-c perm" href="${exLink(ex)}" data-t="now exh"><img class="tq" src="${ex.stamp}" alt="" loading="lazy"><span class="cw">${E(ex.hallName || 'В\u00a0экспозиции')}</span><span class="ck">${p.fact ? 'В\u00a0этот день' : 'Экспонат дня'}</span><b>${E(p.fact ? p.fact.t : ex.title)}</b></a>` : ''); }
 function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
-  const news = p.news.slice(0, 3).map((n) => `<a class="C-c np" href="${n.href}" data-t="news"><span class="ck">Бортжурнал</span><b>${E(n.t)}</b><span class="go">Читать →</span></a>`);
-  const strip = cards4(p, S).split('</a>').filter(Boolean).map((x) => x + '</a>'); strip.splice(Math.min(3, strip.length), 0, news[0]); strip.splice(Math.min(7, strip.length), 0, ...news.slice(1));
+  const news = [`<div class="C-c np" data-t="news"><span class="ck">Бортжурнал</span>${p.news.slice(0, 3).map((n) => `<a href="${n.href}">${E(n.t)}</a>`).join('')}<a class="go" href="news.html">Все записи →</a></div>`];
+  const strip = cards4(p, S).split('</a>').filter(Boolean).map((x) => x + '</a>'); strip.splice(Math.min(3, strip.length), 0, news[0]);
   const n = nextGuide(p);
   const today = `<a class="C-c today" href="${n ? n.g.href : 'visit.html'}"><span class="ck">${p.dayIsToday && p.st.open ? 'Сегодня' : 'Сегодня, ' + DW[p.D.getDay()].toLowerCase() + ' ' + dm(p.D)}</span><b>${E(p.st.big)}</b><small>${E(p.st.small)}</small>${n ? `<span class="nx"><span>Экскурсия ${n.when}, ${n.g.time}</span><span>${n.g.seats} мест</span></span>` : ''}</a>`;
   return `<div class="C4" data-c="1">
     ${p.alert ? `<a class="C4-al" href="${p.alert.href}"><span class="dot"></span><span>${E(p.alert.text)}</span><span class="go">Подробнее →</span></a>` : ''}
-    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div>
-      <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div>
-      <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}</div></section>
-    <div class="C4-h"><h2>Афиша и новости</h2>${chips(p, S).replace(/<\/div>$/, '<button class="chip" data-f="news">Новости<i>' + news.length + '</i></button></div>')}<a class="lnk" href="events.html">Вся афиша →</a></div>
-    <div class="C-strip" id="cstrip">${today}${strip.join('')}<a class="C-c more" href="news.html" data-t="all"><span class="ck">Бортжурнал</span><b>Все новости музея →</b></a></div></div>`; }
+    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div></div>
+      <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}
+        <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div></section>
+    <div class="C4-h"><h2>Афиша и новости</h2><div class="C-f" role="group" aria-label="Фильтр">${[['all', 'Всё'], ['now', 'Идёт сейчас'], ['kids', 'Детям'], ['exh', 'Выставки'], ['news', 'Новости']].map(([k, t]) => `<button class="chip ${k === 'all' ? 'on' : ''}" data-f="${k}" aria-pressed="${k === 'all'}">${t}</button>`).join('')}</div><a class="lnk" href="events.html">Вся афиша →</a></div>
+    <div class="C-strip" id="cstrip">${today}${perm(p)}${strip.join('')}<a class="C-c more" href="events.html" data-t="all"><span class="ck">Афиша</span><b>Вся афиша на&nbsp;месяц →</b></a></div></div>`; }
 function mountC() {
   const root = document.querySelector('[data-c]'); if (!root) return; const S = slides(P), imgs = root.querySelectorAll('.Cs img'), txt = root.querySelector('#ctxt');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 7000, auto = Math.min(4, S.length);
@@ -1188,4 +1206,7 @@ function draw() { const el = document.getElementById('fs'); el.className = 'fs i
 function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar)(\s|$)/.test(c.className||'')&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('kx-in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
 var H=innerHeight;bands().forEach(function(b){var r=b.getBoundingClientRect();if(r.top>H*.9&&!b.querySelector('iframe')){b.classList.add('kx-rv');io.observe(b);}});
-setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script></body></html>
+setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script><script id="fin-fit">(function(){var R=document.documentElement;if(R.hasAttribute('data-resp'))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar|m-only)(\s|$)/.test(c.className||'')&&c.id!=='home-fs'&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var B=null;function fit(){var w=R.clientWidth,z=(w>760&&w<1440)?w/1440:1;B=B||bands();B.forEach(function(b){b.style.zoom=z===1?'':z;});R.style.overflowX=z===1?'':'hidden';}
+fit();addEventListener('resize',fit);})();</script></body></html>

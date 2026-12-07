@@ -181,20 +181,22 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .hk{font:400 15px Geist;color:#A399A8}
 .C4 .C-txt h1{font:300 clamp(40px,3.9vw,66px)/.96 Geist;letter-spacing:-.05em;margin:12px 0 0;text-wrap:balance}
 .C4 .C-txt p{margin:auto 0 0;font-size:16px;line-height:1.45;color:#A399A8;max-width:460px;padding-top:18px}
-.hm{display:flex;margin:18px 0 20px;border-top:1px solid var(--ln)}
-.hm div{padding:10px 18px 0 0;margin-right:18px;border-right:1px solid var(--ln);min-width:0}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:20px;padding-top:14px;border-top:1px solid var(--ln)}
+.hm{display:flex;margin:0}
+.hm div{padding:0 18px 0 0;margin-right:18px;border-right:1px solid var(--ln);min-width:0}
 .hm div:last-child{border-right:0;margin-right:0}
 .hm dt{font:400 10px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
 .hm dd{margin:0;font:400 16px/1.25 Geist;color:var(--ink)}
 .btn-p{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;background:var(--ink);color:#101214;font:500 15px Geist;border-radius:0;transition:background .2s}
 .btn-p span{transition:transform .2s}.btn-p:hover{background:#fff}.btn-p:hover span{transform:translateX(4px)}
-.C4-dots{display:flex;gap:6px;align-items:center}
+.C4-dots{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;display:flex;gap:6px;align-items:center}
 .C4-dots button{position:relative;flex:1;max-width:56px;height:22px;background:none;border:0;cursor:pointer;padding:0}
-.C4-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--ln2)}
+.C4-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(230,223,228,.28)}
 .C4-dots button::after{content:"";position:absolute;left:0;top:10px;height:2px;width:0;background:var(--ink)}
 .C4-dots button.on::after{width:100%}
 .C4-dots button.on.run::after{width:0;animation:cProg var(--dur,7s) linear forwards}
-.C4-dots .mono{margin-left:auto;color:var(--mut)}
+.C4-dots .mono{margin-left:auto;color:#C8C2CF}
+.C4 .Cs::before{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;z-index:1;background:linear-gradient(0deg,rgba(7,8,10,.7),transparent);pointer-events:none}
 .C4 .Cs{position:relative;inset:auto;min-height:100%;background:#07080A;border:1px solid #232027;overflow:hidden}
 .C4 .Cs img,.C4 .Cs img.wide{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:none;transform:scale(1.04)}
 .C4 .Cs img.wide{object-position:82% 24%}
@@ -215,22 +217,25 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C4 .C-c .ck{font:400 13px Geist;color:#A399A8}
 .C4 .C-c .cw{font:400 13px Geist;color:var(--ink)}
 .C4 .C-c .cd{display:flex;gap:8px;align-items:flex-start}
+.C4 .C-c>.ck{margin-top:auto}.C4 .C-c>b{margin-top:4px}.C4 .C-c.today>b{margin-top:auto}
 .C4 .C-c .cd b{font:300 40px/.85 Geist;letter-spacing:-.05em;margin:0}
 .C4 .C-c .cd span{font:400 12px/1.25 Geist;color:#A399A8;padding-top:2px}
-.C4 .C-c>b{font:400 17px/1.22 Geist;margin-top:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.C4 .C-c>b{font:400 17px/1.22 Geist;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .C4 .C-c.tbd .cw{color:var(--mut)}
+.C4 .C-c.perm{border-color:#3D3740;background:#1A181D}
+.C4 .C-c.perm .tq{opacity:1}
 .C4 .C-c .tq{position:absolute;right:14px;top:14px;width:52px;height:52px;object-fit:cover;opacity:.75;transition:opacity .25s}
 .C4 .C-c:hover .tq,.C4 .C-c.on .tq{opacity:1}
 .C4 .C-c .ck,.C4 .C-c .cw,.C4 .C-c .cd{padding-right:60px}
 .C4 .C-c.today{background:var(--ink);color:#101214;border-color:var(--ink);flex-basis:264px}
-.C4 .C-c.today .ck,.C4 .C-c.today small{color:#5A5360}
+.C4 .C-c.today .ck,.C4 .C-c.today small{color:#5A5360}.C4 .C-c.today>.ck{margin-top:0}
 .C4 .C-c.today>b{font:300 28px/1 Geist;letter-spacing:-.04em;-webkit-line-clamp:2}
 .C4 .C-c.today small{font-size:13px}
 .C4 .C-c.today .nx{display:flex;justify-content:space-between;border-top:1px solid #C8C2CF;padding-top:9px;font-size:13px}
 .C4 .C-c.np{background:#F2EDE3;color:#2B2520;border-color:#F2EDE3;padding-left:30px}
 .C4 .C-c.np::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:#C2412D}
-.C4 .C-c.np .ck{color:#C2412D;font:400 11px Plex;letter-spacing:.05em;text-transform:uppercase}
-.C4 .C-c.np>b{font:400 15px/1.3 Plex;letter-spacing:0}
+.C4 .C-c.np .ck{margin-top:0;color:#C2412D;font:400 11px Plex;letter-spacing:.05em;text-transform:uppercase}
+.C4 .C-c.np{flex-basis:380px;gap:0}.C4 .C-c.np>a:not(.go){display:block;font:400 13.5px/1.35 Plex;padding:8px 0;border-bottom:1px solid #DCD3C4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.C4 .C-c.np>a:not(.go):hover{color:#C2412D}.C4 .C-c.np .ck{margin:0 0 4px}.C4 .C-c.np .go{margin-top:auto;padding-top:8px}
 .C4 .C-c.np .go{font:400 11px Plex;color:#6B6158}
 .C4 .C-c.np:hover{border-color:#C2412D}
 .C4 .C-c.more{background:none;border:1px dashed var(--ln2)}
@@ -321,9 +326,9 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
   .C4{padding:10px 16px 16px}.C4-al{font-size:13px;padding-bottom:10px}.C4-al .go{display:none}
   .C4-card{grid-template-columns:1fr;min-height:0;gap:8px;padding:8px}.C4 .Cs{order:-1;height:168px;min-height:0}
   .C4-l{padding:8px 8px 4px;gap:12px}.C4 .C-txt h1{font-size:31px;margin-top:6px}.C4 .C-txt p{display:none}
-  .hm{margin:12px 0 14px}.hm dd{font-size:14px}.hm div{padding-right:12px;margin-right:12px}.btn-p{height:44px;font-size:14px}
+  .hrow{flex-direction:column;align-items:stretch;gap:12px;margin-top:12px;padding-top:10px}.hm dd{font-size:14px}.btn-p{justify-content:space-between}.hm div{padding-right:12px;margin-right:12px}.btn-p{height:44px;font-size:14px}
   .C4-h{flex-wrap:wrap;gap:12px 18px;margin:18px 0 10px}.C4-h h2{font-size:23px;width:100%;margin:0}.C4-h .C-f{width:100%;gap:16px}.C4-h .lnk{display:none}
-  .C4 .C-strip{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}.C4 .C-c{flex-basis:70%;height:160px}.C4 .C-c.today{flex-basis:78%}
+  .C4 .C-strip{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}.C4 .C-c{flex-basis:70%;height:160px}.C4 .C-c.np{flex-basis:86%}.C4 .C-c.today{flex-basis:78%}
   .C2{flex-direction:column}.C2 .C-hero{min-height:520px}.rail{width:auto;max-height:none;border-left:0}.rail-l{max-height:none}.C3 .C-hero{flex-basis:520px}
   .C-strip{padding:0 16px 16px}.C-c{flex-basis:76%}.C-arr{padding:0 16px 14px}.C-arr button{display:none}
   .D-top{grid-template-columns:1fr}.D-main{grid-template-columns:1fr;border-right:0}.D-main .cover{min-height:0;height:200px}
@@ -568,25 +573,28 @@ const whenTxt = (a, p) => a.tbd ? 'даты уточняются' : !a.long ? DW
 function heroTxt4(a) { const p = P, long = (a.note || '').length > 42;
   const cells = [['Когда', whenTxt(a, p)], a.age ? ['Возраст', a.age] : null, !long && a.note ? [a.long ? 'Билет' : 'Где', a.note] : (a.place ? ['Где', a.place] : null)].filter(Boolean);
   return `<span class="hk">${E(a.kind)}</span><h1>${E(a.title)}</h1>${long ? `<p>${E(a.note)}</p>` : '<p></p>'}
-    <dl class="hm">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
-    <div><a class="btn-p" href="${a.href}">${CTA(a)} <span>→</span></a></div>`; }
+    <div class="hrow"><dl class="hm">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl><a class="btn-p" href="${a.href}">${CTA(a)} <span>→</span></a></div>`; }
 function cards4(p, S) {
   return S.map((a, i) => { const tg = TAG(a).join(' ') + (isNow(a, p) ? ' now' : '');
     const top = !a.long ? `<span class="cd"><b>${a.a.getDate()}</b><span>${MON[a.a.getMonth()]}<br>${DW[a.a.getDay()]}${a.time ? ', ' + a.time : ''}</span></span>` : `<span class="cw">${E(whenTxt(a, p))}</span>`;
-    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><img class="tq" src="${a.img}" alt="" loading="lazy"><span class="ck">${E(a.kind)}</span>${top}<b>${E(a.title)}</b></a>`; }).join('');
+    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><img class="tq" src="${a.img}" alt="" loading="lazy">${top}<span class="ck">${E(a.kind)}</span><b>${E(a.title)}</b></a>`; }).join('');
 }
+// постоянная экспозиция и экспонат дня — всегда в ленте и во вкладке «Идёт сейчас»
+function perm(p) { const ex = p.ex;
+  return `<a class="C-c perm" href="map.html" data-t="now exh"><img class="tq" src="../app/g/stamps/12.webp" alt="" loading="lazy"><span class="cw">Входит в\u00a0билет</span><span class="ck">Постоянная экспозиция</span><b>8 залов: от\u00a0первого спутника до\u00a0станции «Мир»</b></a>`
+    + (ex ? `<a class="C-c perm" href="${exLink(ex)}" data-t="now exh"><img class="tq" src="${ex.stamp}" alt="" loading="lazy"><span class="cw">${E(ex.hallName || 'В\u00a0экспозиции')}</span><span class="ck">${p.fact ? 'В\u00a0этот день' : 'Экспонат дня'}</span><b>${E(p.fact ? p.fact.t : ex.title)}</b></a>` : ''); }
 function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
-  const news = p.news.slice(0, 3).map((n) => `<a class="C-c np" href="${n.href}" data-t="news"><span class="ck">Бортжурнал</span><b>${E(n.t)}</b><span class="go">Читать →</span></a>`);
-  const strip = cards4(p, S).split('</a>').filter(Boolean).map((x) => x + '</a>'); strip.splice(Math.min(3, strip.length), 0, news[0]); strip.splice(Math.min(7, strip.length), 0, ...news.slice(1));
+  const news = [`<div class="C-c np" data-t="news"><span class="ck">Бортжурнал</span>${p.news.slice(0, 3).map((n) => `<a href="${n.href}">${E(n.t)}</a>`).join('')}<a class="go" href="news.html">Все записи →</a></div>`];
+  const strip = cards4(p, S).split('</a>').filter(Boolean).map((x) => x + '</a>'); strip.splice(Math.min(3, strip.length), 0, news[0]);
   const n = nextGuide(p);
   const today = `<a class="C-c today" href="${n ? n.g.href : 'visit.html'}"><span class="ck">${p.dayIsToday && p.st.open ? 'Сегодня' : 'Сегодня, ' + DW[p.D.getDay()].toLowerCase() + ' ' + dm(p.D)}</span><b>${E(p.st.big)}</b><small>${E(p.st.small)}</small>${n ? `<span class="nx"><span>Экскурсия ${n.when}, ${n.g.time}</span><span>${n.g.seats} мест</span></span>` : ''}</a>`;
   return `<div class="C4" data-c="1">
     ${p.alert ? `<a class="C4-al" href="${p.alert.href}"><span class="dot"></span><span>${E(p.alert.text)}</span><span class="go">Подробнее →</span></a>` : ''}
-    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div>
-      <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div>
-      <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}</div></section>
-    <div class="C4-h"><h2>Афиша и новости</h2>${chips(p, S).replace(/<\/div>$/, '<button class="chip" data-f="news">Новости<i>' + news.length + '</i></button></div>')}<a class="lnk" href="events.html">Вся афиша →</a></div>
-    <div class="C-strip" id="cstrip">${today}${strip.join('')}<a class="C-c more" href="news.html" data-t="all"><span class="ck">Бортжурнал</span><b>Все новости музея →</b></a></div></div>`; }
+    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div></div>
+      <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}
+        <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div></section>
+    <div class="C4-h"><h2>Афиша и новости</h2><div class="C-f" role="group" aria-label="Фильтр">${[['all', 'Всё'], ['now', 'Идёт сейчас'], ['kids', 'Детям'], ['exh', 'Выставки'], ['news', 'Новости']].map(([k, t]) => `<button class="chip ${k === 'all' ? 'on' : ''}" data-f="${k}" aria-pressed="${k === 'all'}">${t}</button>`).join('')}</div><a class="lnk" href="events.html">Вся афиша →</a></div>
+    <div class="C-strip" id="cstrip">${today}${perm(p)}${strip.join('')}<a class="C-c more" href="events.html" data-t="all"><span class="ck">Афиша</span><b>Вся афиша на&nbsp;месяц →</b></a></div></div>`; }
 function mountC() {
   const root = document.querySelector('[data-c]'); if (!root) return; const S = slides(P), imgs = root.querySelectorAll('.Cs img'), txt = root.querySelector('#ctxt');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 7000, auto = Math.min(4, S.length);
