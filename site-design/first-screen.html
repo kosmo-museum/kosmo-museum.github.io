@@ -91,6 +91,8 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .Cs{position:absolute;inset:0;overflow:hidden;background:#07080A}
 .Cs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:0;transform:scale(1.08);transition:opacity 1.1s ease,transform 9s linear}
 .Cs img.on{opacity:.9;transform:scale(1)}
+.Cs img.wide{left:auto;right:0;width:auto;height:112%;top:-4%;max-width:none;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 22%);transform:translate(3%,-3%) scale(1.04)}.Cs img.wide.on{opacity:1;transform:none}
+@media (max-width:760px){.Cs img.wide{height:40%;top:12%;right:-4%;mask-image:none}}
 .Cs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,18,20,.94) 0,rgba(16,18,20,.6) 40%,rgba(16,18,20,0) 72%),linear-gradient(0deg,var(--bg) 0,rgba(16,18,20,0) 38%)}
 .C-hero{position:relative;flex:1;min-height:520px}
 .C-txt{position:absolute;left:32px;bottom:212px;z-index:2;max-width:960px;display:flex;flex-direction:column;gap:18px}
@@ -348,10 +350,10 @@ const SITE = {
   alerts: [{ show: ['2026-12-01', '2026-12-28'], text: '28 декабря — технический день, музей закрыт', href: 'news.html' }],
   closed: ['2026-12-28'],
   long: [
-    { main: true, kind: 'Новая программа', title: 'Космическая ёлка: миссия «Новый год»', from: '2026-12-14', to: '2026-12-30', age: '6+', note: 'Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.', img: 'assets/02e70aa32034108e6ea7f03e308e4b93.webp', href: 'event.html' },
-    { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7edd9f3ea71be1ab6c0dc1976.webp', href: 'event.html' },
-    { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b69d1da3b16944eb0365ab2c5.webp', href: 'events.html' },
-    { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf66250c26f59a2984fdc1f9818395.webp', href: 'news.html' },
+    { main: true, kind: 'Новая программа', title: 'Космическая ёлка: миссия «Новый год»', from: '2026-12-14', to: '2026-12-30', age: '6+', note: 'Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.', img: 'assets/02e70aa32034108e6ea7f03e308e4b93.webp', cover: 'assets/cover-sputnik.webp', href: 'event.html' },
+    { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7edd9f3ea71be1ab6c0dc1976.webp', cover: 'assets/cover-station.webp', href: 'event.html' },
+    { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b69d1da3b16944eb0365ab2c5.webp', cover: 'assets/cover-cosmonaut.webp', href: 'events.html' },
+    { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf66250c26f59a2984fdc1f9818395.webp', cover: 'assets/cover-lunokhod.webp', href: 'news.html' },
   ],
   news: [
     { t: 'Ежегодная акция «Ночь искусств» прошла в Музее космонавтики', href: 'news.html' },
@@ -407,7 +409,7 @@ function items(C) {
   (C.events || []).forEach((e) => {
     const a = parse(e.day), b = e.until ? parse(e.until) : a;
     const img = e.kind === 'Кино' ? 'assets/15002046693a92e85994acc419a35128.webp' : e.kind === 'Мастер-класс' ? 'assets/1f76ee20c8d34e4a302d12baf5d12b39.webp' : e.kind === 'Выставка' ? 'assets/6aecb3573638c3980aee241868bd83b7.webp' : 'assets/2eeb5973c3a869ffbdd98f63116e71de.webp';
-    out.push({ kind: e.kind, title: e.title, a, b, time: e.time, place: e.place, when: e.until ? 'до ' + dm(b) : DW[a.getDay()] + ' ' + dm(a) + (e.time ? ', ' + e.time : ''), long: !!e.until, img, href: 'event.html', src: 'admin', note: e.place });
+    out.push({ kind: e.kind, title: e.title, a, b, time: e.time, place: e.place, when: e.until ? 'до ' + dm(b) : DW[a.getDay()] + ' ' + dm(a) + (e.time ? ', ' + e.time : ''), long: !!e.until, img, cover: e.kind === 'Кино' ? 'assets/cover-lunokhod.webp' : '', href: 'event.html', src: 'admin', note: e.place });
   });
   return out.map((x) => Object.assign(x, { img: fixImg(x.img) }));
 }
@@ -533,7 +535,7 @@ function cards(p, S, mode) {
 }
 function chips(p, S) { return `<div class="C-f" role="group" aria-label="Фильтр анонсов">${FIL.map(([k, t]) => { const n = k === 'all' ? S.length : S.filter((x) => (k === 'now' ? isNow(x, p) : TAG(x).includes(k))).length; return n || k === 'all' ? `<button class="chip ${k === 'all' ? 'on' : ''}" data-f="${k}" aria-pressed="${k === 'all'}">${t}<i>${n}</i></button>` : ''; }).join('')}</div>`; }
 function heroTxt(a, i, n) { return `<span class="C-k mono"><span class="acc">${E(a.kind)} / ${E(a.lead || a.when)}${a.age ? ' / ' + a.age : ''}</span><span class="ix">${pad(i + 1)} / ${pad(n)}</span></span><h1>${E(a.title)}</h1><p>${E(a.note || a.place || '')}</p><div><a class="btn" href="${a.href}">Подробнее и запись →</a></div>`; }
-function heroBox(p, S) { return `<div class="Cs">${S.map((a, i) => `<img src="${a.img}" alt="" class="${i ? '' : 'on'}">`).join('')}</div>
+function heroBox(p, S) { return `<div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}</div>
       <div class="C-top">${p.alert ? `<a class="pill al" href="${p.alert.href}"><span class="dot"></span>${E(p.alert.text)}</a>` : '<span></span>'}<span class="pill">${stDot(p)}${E(p.st.big)}</span></div>
       <div class="C-txt" id="ctxt">${heroTxt(S[0], 0, S.length)}</div>`; }
 const tail = (p) => `<a class="C-c" href="news.html" data-t="all"><span class="mono mut">Бортжурнал</span><b>${E(p.news[0].t)}</b><small>Все новости →</small></a><a class="C-c more" href="events.html" data-t="all"><span class="mono mut">Афиша</span><b>Вся афиша на месяц →</b></a>`;
