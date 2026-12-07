@@ -16,5 +16,6 @@ def full(m):
 t = re.sub(r"assets/([0-9a-f]{8})[0-9a-f]{24}\.(?:webp|ttf)|assets/([0-9a-f]{8})(?=[')])", full, t)
 t = t.replace('<!--KH-->', '<div class="kh">' + logo + '</div>')
 open('first-screen.html', 'w').write(t)
+open('sobytie.html', 'w').write(t.replace("const V = (Q.get('v') || 'A').toUpperCase();", "const V = 'EV';").replace('<title>Первый экран: варианты группировки</title>', '<title>Событие — Музей космонавтики</title>'))
 open('concepts/first-screens.html', 'w').write(open('_tools/first_screens_board.tpl.html').read())
 print('ok')
