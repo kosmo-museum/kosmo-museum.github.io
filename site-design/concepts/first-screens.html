@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta content="Концепт нового сайта Музея космонавтики: экспонаты, афиша, билеты, залы и гид." name="description"/><meta content="website" property="og:type"/><meta content="Музей космонавтики" property="og:site_name"/><meta content="Первый экран: как сгруппировать анонсы, новости и статус дня — Музей космонавтики" property="og:title"/><meta content="Концепт нового сайта Музея космонавтики: экспонаты, афиша, билеты, залы и гид." property="og:description"/><meta content="https://kosmo-museum.github.io/site-design/og.png" property="og:image"/><meta content="https://kosmo-museum.github.io/site-design/concepts/first-screens.html" property="og:url"/><meta content="summary_large_image" name="twitter:card"/><link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101214'/%3E%3Cellipse cx='32' cy='34' rx='22' ry='9' fill='none' stroke='%23E6DFE4' stroke-width='3' transform='rotate(-24 32 34)'/%3E%3Ccircle cx='45' cy='22' r='6' fill='%23FF4F36'/%3E%3C/svg%3E" rel="icon"/><meta content="#101214" name="theme-color"/><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Первый экран: как сгруппировать анонсы, новости и статус дня — Музей космонавтики</title>
+<style>
+@font-face{font-family:'Geist';src:url(../assets/3c8deaf1f66bde6cd1bf48240be508ff.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(../assets/48b37551829e74e3acf3937d85c061c8.ttf) format('truetype');font-weight:100 900}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B0C0E;color:#E6DFE4;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font:400 11px 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:340px 1fr;height:100vh}
+aside{border-right:1px solid #2A262C;overflow:auto;display:flex;flex-direction:column}
+aside header{padding:24px 24px 18px;border-bottom:1px solid #2A262C}
+aside h1{font:300 30px/1.02 Geist;letter-spacing:-.04em;margin:10px 0 12px}
+aside p{margin:0;color:#A399A8;font-size:13.5px;line-height:1.5}
+.lad{display:flex;flex-direction:column;gap:4px;margin-top:14px;font-size:12.5px;color:#A399A8}
+.lad span{display:flex;gap:10px}.lad i{font-style:normal;color:#5E5764;font-family:'Geist Mono';width:18px}
+.v{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2A262C;color:inherit;padding:16px 24px;cursor:pointer;font:inherit;transition:background .2s}
+.v:hover{background:#121115}
+.v.on{background:#16151A;box-shadow:inset 3px 0 0 #FF4F36}
+.v b{display:block;font:400 19px/1.15 Geist;letter-spacing:-.02em;margin:6px 0 6px}
+.v small{display:block;color:#A399A8;font-size:13px;line-height:1.45}
+.v em{display:block;font-style:normal;color:#8A8190;font-size:12px;margin-top:8px;line-height:1.4}
+main{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #2A262C}
+.seg{display:flex;border:1px solid #3D3740;border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;color:#A399A8;font:400 13px Geist;padding:8px 12px;cursor:pointer}
+.seg button.on{background:#E6DFE4;color:#101214}
+.bar a{font-size:13px;color:#A399A8;margin-left:auto}
+.stage{flex:1;position:relative;overflow:hidden;background:#07080A;display:grid;place-items:center}
+iframe{border:0;background:#101214}
+.stage.desk iframe{position:absolute;top:0;left:0;width:1440px;height:900px;transform-origin:0 0}
+.stage.phone iframe{width:390px;height:844px;border-radius:28px;outline:8px solid #1C1A1F;transform-origin:50% 50%}
+.note{padding:10px 20px;border-top:1px solid #2A262C;color:#8A8190;font-size:12.5px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;height:auto}aside{border-right:0}.stage{height:860px}}
+</style>
+<style id="fin-css">@view-transition{navigation:auto}
+.kh{view-transition-name:kh}
+::view-transition-group(kh){animation:none}
+::view-transition-old(kh),::view-transition-new(kh){animation:none}
+::view-transition-old(root){animation:kxOut .32s cubic-bezier(.5,0,.75,0) both}
+::view-transition-new(root){animation:kxIn .62s cubic-bezier(.16,1,.3,1) both}
+@keyframes kxOut{to{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(2px)}}
+@keyframes kxIn{from{clip-path:inset(18% 0 0 0);transform:translateY(56px);opacity:.2}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+@supports not (view-transition-name:a){body{animation:kxFade .45s ease both}}
+@keyframes kxFade{from{opacity:0;transform:translateY(10px)}}
+.kx-rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.kx-rv.kx-in{opacity:1;transform:none}
+.kx-rv img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.kx-rv:not(.kx-in) img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}body{animation:none!important}.kx-rv,.kx-rv img{opacity:1!important;transform:none!important;transition:none!important}}</style><script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/site-design/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}</script></head>
+<body>
+<div class="wrap">
+<aside>
+<header>
+<span class="mono" style="color:#8A8190">Концепт / первый экран главной</span>
+<h1>Где анонсы, где новости, где «сегодня»</h1>
+<p>Всё, что музей сообщает, меняется с разной скоростью. Поэтому делим по скорости и даём каждому своё место:</p>
+<div class="lad">
+<span><i>01</i>Срочное — закрыто, технический день. Узкая строка, только когда есть</span>
+<span><i>02</i>Статус дня — открыто ли, до скольки, что сегодня</span>
+<span><i>03</i>Главное событие — одно, большое</span>
+<span><i>04</i>Анонсы — всегда на первом экране, 3–5 штук</span>
+<span><i>05</i>Новости — ниже всех, одной строкой или колонкой</span>
+</div>
+<p style="margin-top:14px">Экран собирается сам из админки: события с датой, экскурсии дня, часы, баннер. Переключите день сверху — увидите, как он перестраивается.</p>
+</header>
+<div id="list"></div>
+</aside>
+<main>
+<div class="bar">
+<div class="seg" id="dev"><button class="on" data-d="desk">Компьютер</button><button data-d="phone">Телефон</button></div>
+<div class="seg" id="day"><button class="on" data-day="">Сегодня</button><button data-day="2026-12-10&amp;t=14:20">Чт 10.12, 14:20</button><button data-day="2026-12-12&amp;t=11:30">Сб 12.12, мастер-класс</button><button data-day="2026-12-20&amp;t=16:05">Вс 20.12, ёлка</button></div>
+<a href="../first-screen.html" id="open" target="_blank">Открыть отдельно ↗</a>
+</div>
+<div class="stage desk" id="stage"><iframe id="fr" title="Вариант первого экрана"></iframe></div>
+<div class="note">Даты, часы и события — с сайта музея на 03.12.2026 и из админки гида. Картинки событий — временные, из рендеров экспонатов.</div>
+</main>
+</div>
+<script>
+const VS = [
+  { v: 'A', t: 'Табло', s: 'Жёсткая сетка из ячеек: главное событие слева, колонка «Сегодня» справа, ниже ряд из трёх анонсов и экспонат дня, в самом низу строка новостей.', e: 'Самый понятный и устойчивый: каждая ячейка всегда на месте, пустая — не ломает экран. Хорошая база для продакшена.' },
+  { v: 'B', t: 'Пульт дня', s: 'Экран про сегодняшний день: огромная дата и статус, шкала времени 10:00–21:00 с экскурсиями и событиями, отметка «сейчас». Анонсы — полосой «Скоро».', e: 'Для тех, кто уже собрался. В выходной сам показывает ближайший рабочий день.' },
+  { v: 'C', t: 'Афиша-полоса', s: 'Главное событие на весь экран, поверх — лента карточек: первая белая «Сегодня», дальше анонсы, экспонат дня и последняя новость.', e: 'Самый эффектный. Анонсы и статус всё равно на первом экране, но зависит от хорошей обложки события.' },
+  { v: 'D', t: 'Неделя', s: 'Главное событие сверху, под ним неделя по дням: часы работы, события в клетках, длинные выставки и программы — полосами через дни. Листается по неделям.', e: 'Честнее всего показывает разницу между «идёт месяц» и «один вечер». Удобно планировать визит.' },
+  { v: 'E', t: 'Передовица', s: 'Главная как первая полоса газеты «Бортжурнал»: шапка с датой и номером выпуска, строка статуса, передовая статья, колонки «Скоро» и «Коротко».', e: 'Лучше всего держит много новостей. Продолжает приём «бортжурнал» из системы.' },
+];
+const Q = new URLSearchParams(location.search);
+let V = (Q.get('v') || 'A').toUpperCase(), DEV = 'desk', DAY = '';
+const list = document.getElementById('list'), fr = document.getElementById('fr'), stage = document.getElementById('stage');
+list.innerHTML = VS.map((x) => `<button class="v" data-v="${x.v}"><span class="mono" style="color:#8A8190">Вариант ${x.v}</span><b>${x.t}</b><small>${x.s}</small><em>${x.e}</em></button>`).join('');
+function src() { return '../first-screen.html?v=' + V + (DAY ? '&day=' + DAY : ''); }
+function fit() { if (DEV === 'desk') { const k = Math.min(stage.clientWidth / 1440, stage.clientHeight / 900); fr.style.transform = 'scale(' + k + ')'; fr.style.left = (stage.clientWidth - 1440 * k) / 2 + 'px'; } else { const k = Math.min(1, (stage.clientHeight - 40) / 844); fr.style.transform = 'scale(' + k + ')'; fr.style.left = ''; } }
+function go() {
+  list.querySelectorAll('.v').forEach((b) => b.classList.toggle('on', b.dataset.v === V));
+  stage.className = 'stage ' + DEV; fr.src = src(); document.getElementById('open').href = src(); fit();
+  history.replaceState(null, '', '?v=' + V);
+}
+list.onclick = (e) => { const b = e.target.closest('.v'); if (b) { V = b.dataset.v; go(); } };
+document.getElementById('dev').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; DEV = b.dataset.d; document.querySelectorAll('#dev button').forEach((x) => x.classList.toggle('on', x === b)); go(); };
+document.getElementById('day').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; DAY = b.dataset.day; document.querySelectorAll('#day button').forEach((x) => x.classList.toggle('on', x === b)); go(); };
+addEventListener('resize', fit); go();
+</script>
+<script id="fin-js">(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar)(\s|$)/.test(c.className||'')&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('kx-in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+var H=innerHeight;bands().forEach(function(b){var r=b.getBoundingClientRect();if(r.top>H*.9&&!b.querySelector('iframe')){b.classList.add('kx-rv');io.observe(b);}});
+setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script></body>
+</html>
