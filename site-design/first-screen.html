@@ -167,6 +167,47 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C3 .C-c .bd b{margin-top:auto}
 .C3 .C-c.today{padding:18px;background:var(--ink)}
 .C3 .C-c.more{padding:18px}
+/* C4 — одна большая карточка на общем фоне, под ней афиша и новости одной лентой */
+.C4{position:relative;display:flex;flex-direction:column;gap:0;padding:20px 32px 22px;overflow:hidden;
+  background:radial-gradient(1100px 520px at 82% -10%,rgba(92,104,160,.20),transparent 62%),radial-gradient(900px 420px at -5% 105%,rgba(255,79,54,.07),transparent 60%),#0C0D10}
+.C4::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23E6DFE4'%3E%3Ccircle cx='12' cy='30' r='.7'/%3E%3Ccircle cx='96' cy='12' r='.5'/%3E%3Ccircle cx='170' cy='64' r='.8'/%3E%3Ccircle cx='222' cy='150' r='.5'/%3E%3Ccircle cx='60' cy='120' r='.6'/%3E%3Ccircle cx='132' cy='200' r='.5'/%3E%3Ccircle cx='30' cy='212' r='.7'/%3E%3Ccircle cx='200' cy='228' r='.4'/%3E%3C/g%3E%3C/svg%3E")}
+.C4>*{position:relative}
+.C4-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.C4-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:clamp(360px,50vh,470px);background:rgba(20,18,22,.88);border:1px solid var(--ln);overflow:hidden}
+.C4-l{display:flex;flex-direction:column;justify-content:space-between;padding:30px 32px 24px;gap:20px;min-width:0}
+.C4 .C-txt{position:static;max-width:none;gap:16px}
+.C4 .C-txt h1{font:300 clamp(40px,3.9vw,66px)/.96 Geist;letter-spacing:-.05em}
+.C4 .C-txt p{font-size:16px;color:#A399A8}
+.C4-dots{display:flex;gap:6px;align-items:center}
+.C4-dots button{position:relative;flex:1;max-width:56px;height:22px;background:none;border:0;cursor:pointer;padding:0}
+.C4-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--ln2)}
+.C4-dots button::after{content:"";position:absolute;left:0;top:10px;height:2px;width:0;background:var(--ink)}
+.C4-dots button.on::after{width:100%}
+.C4-dots button.on.run::after{width:0;animation:cProg var(--dur,7s) linear forwards}
+.C4-dots .mono{margin-left:10px;color:var(--mut)}
+.C4 .Cs{position:relative;inset:auto;min-height:100%;background:#07080A}
+.C4 .Cs img,.C4 .Cs img.wide{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:none;transform:scale(1.06)}
+.C4 .Cs img.wide{object-position:88% 22%}
+.C4 .Cs img.on{opacity:1;transform:scale(1)}
+.C4 .Cs::after{background:linear-gradient(90deg,rgba(20,18,22,1) 0,rgba(20,18,22,0) 28%)}
+.C4-h{display:flex;align-items:center;gap:16px;margin:22px 0 12px;flex-wrap:wrap}
+.C4-h .C-f{margin:0;padding:0;position:static}
+.C4-h h2{font:300 28px/1 Geist;letter-spacing:-.035em;margin:0 8px 0 0}
+.C4 .C-strip{margin:0 -32px;padding:0 32px 4px;scroll-padding:0 32px}
+.C4 .C-c small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.C4 .C-c{flex-basis:236px;height:178px;background:rgba(20,18,22,.9)}
+.C4 .C-c:hover,.C4 .C-c.on{transform:translateY(-4px)}
+.C4 .C-c.today{background:rgba(20,18,22,.9);color:var(--ink);border-color:var(--ln2);flex-basis:260px}
+.C4 .C-c.today small,.C4 .C-c.today .mono{color:var(--mut)}
+.C4 .C-c.today .nx{border-color:var(--ln2)}
+.C4 .C-c.today b{font-size:26px}
+.C4 .C-c.np{background:#F2EDE3;color:#2B2520;border-color:#F2EDE3;padding-left:30px}
+.C4 .C-c.np::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:#C2412D}
+.C4 .C-c.np .mono{color:#C2412D;font-family:'Plex'}
+.C4 .C-c.np b{font:500 15px/1.3 Plex;letter-spacing:0}
+.C4 .C-c.np small{color:#6B6158;font-family:'Plex';font-size:11.5px}
+.C4 .C-c.np:hover{border-color:#F2EDE3}
+.C4 .C-c.tbd .mono{color:#A399A8}
 /* ---------- D. НЕДЕЛЯ ---------- */
 .D{display:grid;grid-template-rows:auto auto 1fr}
 .D-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:1px solid var(--ln)}
@@ -250,6 +291,11 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
   .tl-i,.tl-bar{position:static;display:block;width:auto!important;max-width:none;margin:6px 0;white-space:normal}.tl-r .empty{position:static!important}
   .B-soon{display:flex;overflow-x:auto}.B-soon>.mono{display:none}.B-soon a{flex:0 0 70%}
   .C-hero{min-height:560px}.C-txt{left:16px;right:16px;bottom:200px;gap:14px}.C-txt h1{font-size:44px}.C-txt p{font-size:15px}.C-top{left:16px;right:16px;top:14px}.C-f{padding:0 16px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}
+  .C4{padding:12px 16px 16px}.C4-top{margin-bottom:10px}.C4-top .pill{height:32px;font-size:12px}
+  .C4-top .al~.pill{display:none}.C4-card{grid-template-columns:1fr;min-height:0}.C4 .Cs{order:-1;height:160px;min-height:0}.C4 .Cs::after{background:linear-gradient(0deg,rgba(20,18,22,1) 0,rgba(20,18,22,0) 40%)}
+  .C4-l{padding:16px 18px 16px;gap:14px}.C4 .C-txt h1{font-size:31px}.C4 .C-txt p{display:none}.C4 .C-txt{gap:12px}.C4 .C-txt .btn{height:40px}
+  .C4-h{margin:14px 0 10px;gap:8px}.C4-h h2{font-size:22px;width:100%}.C4 .C-c{height:160px}.C4-h .C-f{width:100%;padding:0;flex-wrap:nowrap;overflow-x:auto}.C4-h .lnk{display:none}
+  .C4 .C-strip{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}.C4 .C-c{flex-basis:72%}
   .C2{flex-direction:column}.C2 .C-hero{min-height:520px}.rail{width:auto;max-height:none;border-left:0}.rail-l{max-height:none}.C3 .C-hero{flex-basis:520px}
   .C-strip{padding:0 16px 16px}.C-c{flex-basis:76%}.C-arr{padding:0 16px 14px}.C-arr button{display:none}
   .D-top{grid-template-columns:1fr}.D-main{grid-template-columns:1fr;border-right:0}.D-main .cover{min-height:0;height:200px}
@@ -354,6 +400,10 @@ const SITE = {
     { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7edd9f3ea71be1ab6c0dc1976.webp', cover: 'assets/cover-station.webp', href: 'event.html' },
     { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b69d1da3b16944eb0365ab2c5.webp', cover: 'assets/cover-cosmonaut.webp', href: 'events.html' },
     { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf66250c26f59a2984fdc1f9818395.webp', cover: 'assets/cover-lunokhod.webp', href: 'news.html' },
+    { kind: 'Памятная дата', title: '120 лет со\u00a0дня рождения Сергея Королёва', from: '2027-01-12', to: '2027-01-12', note: '12 января 1907 года родился главный конструктор первого спутника и\u00a0«Востока». [Программа дня — уточнить у\u00a0музея]', img: 'assets/2eeb5973c3a869ffbdd98f63116e71de.webp', href: 'soon.html?s=Королёв' },
+    { tbd: true, kind: 'Акция', title: 'Бесплатно в\u00a0Дом-музей академика С.\u00a0П.\u00a0Королёва', note: 'Мемориальный дом главного конструктора', img: 'assets/88c44f989c5a9ec047758b58400e2cb5.webp', href: 'soon.html?s=Дом-музей Королёва' },
+    { tbd: true, kind: 'Выставка', title: '«Планета SiO2». Космос в\u00a0работах художников по\u00a0стеклу', note: 'Входит в\u00a0билет', img: 'assets/1f76ee20c8d34e4a302d12baf5d12b39.webp', href: 'events.html' },
+    { tbd: true, kind: 'Детям', title: '«Мы поведём тебя в\u00a0музей…»', note: 'Программа для детей', img: 'assets/5a211ab7edd9f3ea71be1ab6c0dc1976.webp', href: 'events.html' },
   ],
   news: [
     { t: 'Ежегодная акция «Ночь искусств» прошла в Музее космонавтики', href: 'news.html' },
@@ -402,6 +452,8 @@ function items(C) {
   const out = [];
   SITE.long.forEach((l) => {
     let a = l.from ? parse(l.from) : null, b = l.to ? parse(l.to) : null, when;
+    if (l.tbd) { out.push(Object.assign({}, l, { a: add(TODAY, 39), b: add(TODAY, 90), when: '[даты уточнить]', long: true, src: 'site' })); return; }
+    if (a && b && +a === +b) { out.push(Object.assign({}, l, { a, b, when: DW[a.getDay()] + ' ' + dm(a), long: false, src: 'site' })); return; }
     if (l.week3) { const w = thirdWeek(TODAY); if (w[1] < TODAY) { const n = thirdWeek(new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 1)); a = n[0]; b = n[1]; } else { a = w[0]; b = w[1]; } when = range(a, b); }
     else when = a ? range(a, b) : 'до ' + dm(b);
     out.push(Object.assign({}, l, { a: a || add(TODAY, -60), b, when, long: true, src: 'site' }));
@@ -416,7 +468,7 @@ function items(C) {
 const IMGS = {};
 function fixImg(p) { if (!p) return p; const k = p.replace('assets/', '').slice(0, 8); return IMGS[k] ? 'assets/' + IMGS[k] : p; }
 function plan(C, db) {
-  const D = TODAY, all = items(C), soon = add(D, 21);
+  const D = TODAY, all = items(C), soon = add(D, 40);
   const active = (x) => x.a <= D && x.b >= D;
   const upcoming = all.filter((x) => x.b >= D && x.a <= soon);
   // срочное: баннер из админки важнее, потом объявления сайта
@@ -518,8 +570,8 @@ function B(p) {
    Обложка — карусель: главное событие и анонсы с картинкой. Сама крутит первые 4, по 7 секунд,
    на наведении карточки сразу показывает её событие; фильтры сужают полосу. */
 const TAG = (x) => { const t = []; const k = (x.kind || '') + ' ' + (x.title || '') + ' ' + (x.place || '') + ' ' + (x.age || '');
-  if (/Мастер-класс|ёлка|6\+|для \d|детей|Детск/.test(k)) t.push('kids'); if (/Выставка/.test(k)) t.push('exh'); if (/Планетарий|Кино/.test(k)) t.push('scr'); if (/Акция|бесплатн/i.test(k + (x.note || ''))) t.push('free'); return t; };
-const FIL = [['all', 'Всё'], ['now', 'Идёт сейчас'], ['kids', 'Детям'], ['exh', 'Выставки'], ['scr', 'Планетарий и кино'], ['free', 'Бесплатно']];
+  if (/Мастер-класс|ёлка|6\+|для \d|детей|Детск|Детям/.test(k)) t.push('kids'); if (/Выставка/.test(k)) t.push('exh'); if (/Планетарий|Кино/.test(k)) t.push('scr'); if (/Акция|бесплатн/i.test(k + (x.note || ''))) t.push('free'); if (/Памятная/.test(k)) t.push('date'); return t; };
+const FIL = [['all', 'Всё'], ['now', 'Идёт сейчас'], ['kids', 'Детям'], ['exh', 'Выставки'], ['scr', 'Планетарий и кино'], ['free', 'Бесплатно'], ['date', 'Памятные даты']];
 function slides(p) { const s = [p.main, ...p.ann].filter((x) => x && x.img); return s.filter((x, i) => s.findIndex((y) => y.title === x.title) === i); }
 function nextGuide(p) { if (!p.dayIsToday || !p.st.open) return p.guides[0] ? { g: p.guides[0], when: dayLabel(p).toLowerCase() } : null; const g = p.guides.find((x) => mins(x.time) > mins(NOWT)); return g ? { g, when: 'сегодня' } : null; }
 function todayCard(p, cls) { const n = nextGuide(p);
@@ -528,7 +580,7 @@ function todayCard(p, cls) { const n = nextGuide(p);
 const isNow = (x, p) => x.a <= p.D && x.b >= p.D;
 function cards(p, S, mode) {
   return S.map((a, i) => { const tg = TAG(a).join(' ') + (isNow(a, p) ? ' now' : '');
-    const big = !a.long ? `<span class="big">${a.a.getDate()}<span>${DW[a.a.getDay()]}${a.time ? ' ' + a.time : ''}</span></span>` : '';
+    const big = !a.long ? `<span class="big">${a.a.getDate()}<span>${a.a.getMonth() !== p.D.getMonth() ? MON[a.a.getMonth()].slice(0, 3) + ' / ' : ''}${DW[a.a.getDay()]}${a.time ? ' ' + a.time : ''}</span></span>` : '';
     if (mode === 'rail') return `<a class="rr" data-i="${i}" data-t="${tg}" href="${a.href}"><img src="${a.img}" alt=""><span><span class="mono mut">${E(a.kind)} / ${E(a.when)}</span><b>${E(a.title)}</b></span></a>`;
     if (mode === 'show') return `<a class="C-c" data-i="${i}" data-t="${tg}" href="${a.href}"><span class="ph"><img src="${a.img}" alt=""></span><span class="bd"><span class="mono mut">${E(a.kind)} / ${E(a.when)}</span><b>${E(a.title)}</b><small>${E(a.note || '')}</small></span></a>`;
     return `<a class="C-c" data-i="${i}" data-t="${tg}" href="${a.href}"><img class="th" src="${a.img}" alt=""><span class="mono mut">${E(a.kind)}${a.long ? ' / ' + E(a.when) : ''}</span>${big}<b>${E(a.title)}</b><small>${E(a.long ? a.note || '' : a.place || a.note || '')}</small></a>`; }).join('');
@@ -551,6 +603,19 @@ function C2(p) { const S = slides(p);
 function C3(p) { const S = slides(p);
   return `<div class="C3" data-c="1"><section class="C-hero">${heroBox(p, S)}</section>${chips(p, S)}
     <div class="C-strip" id="cstrip">${todayCard(p)}${cards(p, S, 'show')}${tail(p)}</div></div>`; }
+/* C4 — одна большая карточка (текст слева, кадр справа) на общем фоне; под ней «Афиша и новости» одной лентой.
+   Новости — бумажные карточки бортжурнала, чтобы их было видно среди событий. */
+function C4(p) { const S = slides(p), N = Math.min(5, S.length);
+  const news = p.news.slice(0, 3).map((n, i) => `<a class="C-c np" href="${n.href}" data-t="news"><span class="mono">Бортжурнал / запись ${pad(i + 1)}</span><b>${E(n.t)}</b><small>Читать →</small></a>`).join('');
+  const st = cards(p, S).replace(/class="C-c"([^>]*)><img class="th" src="[^"]*" alt=""><span class="mono mut">([^<]*)\[даты уточнить\]/g, 'class="C-c tbd"$1><span class="mono mut">$2[даты уточнить]');
+  const strip = st.split('</a>').filter(Boolean); strip.splice(Math.min(3, strip.length), 0, ...news.split('</a>').filter(Boolean).slice(0, 1)); strip.splice(Math.min(7, strip.length), 0, ...news.split('</a>').filter(Boolean).slice(1));
+  return `<div class="C4" data-c="1">
+    <div class="C4-top">${p.alert ? `<a class="pill al" href="${p.alert.href}"><span class="dot"></span>${E(p.alert.text)}</a>` : '<span></span>'}<span class="pill">${stDot(p)}${E(p.st.big)} / ${E(p.st.small)}</span></div>
+    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt(S[0], 0, S.length)}</div>
+      <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono">${N < S.length ? 'ещё ' + (S.length - N) + ' в\u00a0афише ↓' : ''}</span></div></div>
+      <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}</div></section>
+    <div class="C4-h"><h2>Афиша и\u00a0новости</h2>${chips(p, S).replace('<div class="C-f"', '<div class="C-f"').replace(/<\/div>$/, '<button class="chip" data-f="news">Новости<i>' + Math.min(3, p.news.length) + '</i></button></div>')}<a class="lnk" style="margin-left:auto" href="events.html">Вся афиша →</a></div>
+    <div class="C-strip" id="cstrip">${todayCard(p)}${strip.map((x) => x + '</a>').join('')}<a class="C-c more" href="news.html" data-t="all"><span class="mono mut">Бортжурнал</span><b>Все новости музея →</b></a></div></div>`; }
 function mountC() {
   const root = document.querySelector('[data-c]'); if (!root) return; const S = slides(P), imgs = root.querySelectorAll('.Cs img'), txt = root.querySelector('#ctxt');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 7000, auto = Math.min(4, S.length);
@@ -610,7 +675,7 @@ function E_(p) {
     </div></div>`;
 }
 
-const R = { A, B, C: C_, C2, C3, D: D_, E: E_ };
+const R = { A, B, C: C_, C2, C3, C4, D: D_, E: E_ };
 let P = null;
 function draw() { const el = document.getElementById('fs'); el.className = 'fs in'; el.innerHTML = (R[V] || A)(P); mountC(); }
 (async () => {
