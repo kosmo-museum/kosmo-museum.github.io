@@ -284,7 +284,7 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .hv4-q{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .hv4-q a{padding:16px 20px 16px 0;margin-right:20px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}
 .hv4-q a:last-child{border-right:0;margin-right:0}
-.hv4-q b{font:400 15px Geist;transition:color .2s}.hv4-q span{font-size:12.5px;color:var(--mut)}.hv4-q a:hover b{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hv4-q .qi{color:var(--ink);margin-bottom:8px}.hv4-q b{font:400 15px Geist;transition:color .2s}.hv4-q span{font-size:12.5px;color:var(--mut)}.hv4-q a:hover b{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.hv4-q{grid-template-columns:1fr}.hv4-q a{border-right:0;margin-right:0;border-bottom:1px solid var(--ln);padding:12px 0}}
 .hv4-s{display:flex;align-items:center;gap:8px;font-size:13px;color:#A399A8;margin-top:auto;padding-top:8px}
 .wk4 .D-wk{border:1px solid var(--ln)}
@@ -743,7 +743,7 @@ function VISIT(p) {
       <div><span class="hv4-k">Билеты</span><b>Онлайн через «Мосбилет»</b><p>Билет приходит в телефон. Для льготы и Пушкинской карты возьмите документ.</p><a class="btn-p" href="tickets.html">Выбрать билеты <span>→</span></a></div>
       <div><span class="hv4-k">Гид в телефоне</span><b>«Музей в кармане»</b><p>Карта залов, аудиогид и марки за экспонаты. Работает в браузере, без установки.</p><a class="lnk" href="../app/">Открыть гид →</a></div>
     </div>
-    <nav class="hv4-q" aria-label="Быстрые ссылки">${[['pushkin.html', 'Пушкинская карта', 'для 14–22 лет'], ['events.html', 'Музейная неделя', 'бесплатный вход в\u00a0третью неделю месяца'], ['excursions.html', 'Заказать экскурсию', 'для групп'], ['visit.html', 'Доступная среда', 'программа «Единство непохожих»'], ['education.html', 'Образование', 'программы музея']].map(([h, t, d]) => `<a href="${h}"><b>${t} →</b><span>${d}</span></a>`).join('')}</nav></div>`;
+    <nav class="hv4-q" aria-label="Быстрые ссылки">${[['pushkin.html', 'Пушкинская карта', 'для 14–22 лет', 'card'], ['events.html', 'Музейная неделя', 'бесплатный вход в\u00a0третью неделю месяца', 'afisha'], ['excursions.html', 'Заказать экскурсию', 'для групп', 'group'], ['visit.html', 'Доступная среда', 'программа «Единство непохожих»', 'access'], ['education.html', 'Образование', 'программы музея', 'kids']].map(([h, t, d, ic]) => `<a href="${h}"><svg class="qi" width="22" height="22" aria-hidden="true"><use href="assets/icons.svg#i-${ic}"/></svg><b>${t} →</b><span>${d}</span></a>`).join('')}</nav></div>`;
 }
 let WKH = 0;
 function WEEK(p) {
