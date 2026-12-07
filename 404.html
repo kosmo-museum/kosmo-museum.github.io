@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Страница не найдена — Музей космонавтики</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Geist';src:url(/site-design/assets/3c8deaf1f66bde6cd1bf48240be508ff.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/site-design/assets/48b37551829e74e3acf3937d85c061c8.ttf) format('truetype');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101214;color:#E6DFE4;font:400 17px/1.55 'Geist',system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid #2A262C}
+header b{font:500 13px/1.1 'Geist';letter-spacing:.08em;text-transform:uppercase}
+.k{font:400 12px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.k i{width:8px;height:8px;border-radius:50%;background:#FF4F36;animation:b 1.2s steps(2) infinite}
+@keyframes b{50%{opacity:.15}}
+main{position:relative;flex:1;display:grid;align-content:center;gap:22px;padding:64px 32px;overflow:hidden}
+.giant{position:absolute;right:-30px;bottom:-60px;font:300 clamp(200px,34vw,520px)/.8 'Geist';letter-spacing:-.07em;color:#1A181D;pointer-events:none;user-select:none}
+/* трасса: орбита, с которой аппарат «сошёл» */
+.orbit{position:absolute;right:6%;top:12%;width:min(46vw,620px);aspect-ratio:1;border:1px dashed #3D3740;border-radius:50%;pointer-events:none}
+.orbit::after{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#FF4F36;box-shadow:0 0 0 6px rgba(255,79,54,.18);animation:drift 9s ease-in infinite}
+@keyframes drift{0%{transform:translate(0,0)}70%{transform:translate(140px,-60px);opacity:1}100%{transform:translate(220px,-90px);opacity:0}}
+h1{position:relative;margin:0;font:300 clamp(48px,8vw,112px)/.9 'Geist';letter-spacing:-.05em;max-width:900px}
+p{position:relative;margin:0;color:#A399A8;max-width:560px}
+nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+nav a{height:48px;padding:0 18px;border:1px solid #3D3740;border-radius:4px;display:flex;align-items:center;font:500 15px 'Geist';background:#101214}
+nav a:hover{border-color:#E6DFE4}
+nav a.main{background:#FF4F36;border-color:#FF4F36;color:#101214}
+footer{padding:18px 32px;border-top:1px solid #2A262C}
+@media (max-width:760px){header,main,footer{padding-left:16px;padding-right:16px}.orbit{display:none}}
+@media (prefers-reduced-motion:reduce){.k i,.orbit::after{animation:none}}
+</style>
+</head>
+<body>
+<header><a href="/site-design/"><b>Музей<br>космонавтики</b></a><span class="k">Код 404</span></header>
+<main>
+  <span class="giant" aria-hidden="true">404</span>
+  <span class="orbit" aria-hidden="true"></span>
+  <span class="k"><i></i>Сигнал потерян / <span id="path"></span></span>
+  <h1>Такой страницы на&nbsp;орбите нет</h1>
+  <p>Возможно, ссылка устарела или в&nbsp;адресе опечатка. Вернитесь на&nbsp;главную или выберите, куда лететь дальше.</p>
+  <nav>
+    <a class="main" href="/site-design/">На главную</a>
+    <a href="/site-design/catalog.html">Экспонаты</a>
+    <a href="/site-design/tickets.html">Билеты</a>
+    <a href="/site-design/map.html">Карта музея</a>
+    <a href="/app/">Гид «Музей в кармане»</a>
+  </nav>
+</main>
+<footer><span class="k">Проспект Мира, 111 / м.&nbsp;ВДНХ</span></footer>
+<script>try { document.getElementById('path').textContent = decodeURIComponent(location.pathname).slice(0, 60); } catch (e) {}</script>
+</body>
+</html>
