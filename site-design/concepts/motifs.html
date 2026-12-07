@@ -14,7 +14,20 @@ button,input,textarea,select{font-family:inherit}
 @keyframes sig{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+</style><style id="fin-css">@view-transition{navigation:auto}
+.kh{view-transition-name:kh}
+::view-transition-group(kh){animation:none}
+::view-transition-old(kh),::view-transition-new(kh){animation:none}
+::view-transition-old(root){animation:kxOut .32s cubic-bezier(.5,0,.75,0) both}
+::view-transition-new(root){animation:kxIn .62s cubic-bezier(.16,1,.3,1) both}
+@keyframes kxOut{to{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(2px)}}
+@keyframes kxIn{from{clip-path:inset(18% 0 0 0);transform:translateY(56px);opacity:.2}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+@supports not (view-transition-name:a){body{animation:kxFade .45s ease both}}
+@keyframes kxFade{from{opacity:0;transform:translateY(10px)}}
+.kx-rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.kx-rv.kx-in{opacity:1;transform:none}
+.kx-rv img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.kx-rv:not(.kx-in) img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}body{animation:none!important}.kx-rv,.kx-rv img{opacity:1!important;transform:none!important;transition:none!important}}</style><script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/site-design/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}</script></head>
 <body>
 <div id="dc-root"><div class="sc-host" data-sc-name="Motifs"><div data-dc-tpl="2" style="font-family: Geist, system-ui, sans-serif; color: rgb(230, 223, 228); background: rgb(16, 18, 20);"><section data-dc-tpl="3" style="padding: 72px 32px 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;">
 <div data-dc-tpl="4" style="display: flex; flex-direction: column; gap: 18px;"><span data-dc-tpl="5" style="font: 500 11px Geist; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255, 79, 54);">Система / второй слой</span><h1 data-dc-tpl="6" style="margin: 0px; font: 300 96px / 0.92 Geist; letter-spacing: -0.05em;">Дело, журнал,<br data-dc-tpl="7"/>штемпель, трасса</h1></div>
@@ -128,4 +141,8 @@ button,input,textarea,select{font-family:inherit}
 <div data-dc-tpl="299" style="margin-top: auto; display: flex; gap: 8px;"><span data-dc-tpl="300" style="height: 40px; padding: 0px 16px; border-radius: 4px; background: rgb(230, 223, 228); color: rgb(16, 18, 20); display: flex; align-items: center; font: 500 14px Geist;">Приём</span><span data-dc-tpl="301" style='height: 40px; padding: 0px 14px; border-radius: 4px; border: 1px solid rgb(61, 55, 64); display: flex; align-items: center; font: 400 13px "Geist Mono";'>−15</span><span data-dc-tpl="302" style='height: 40px; padding: 0px 14px; border-radius: 4px; border: 1px solid rgb(61, 55, 64); display: flex; align-items: center; font: 400 13px "Geist Mono";'>1.25×</span></div>
 </div>
 <div data-dc-tpl="303" style="padding: 28px 36px;"><div data-dc-tpl="304" style='font: 400 12px "Geist Mono"; letter-spacing: 0.06em; color: rgb(107, 98, 112); padding-bottom: 12px; border-bottom: 1px solid rgb(42, 38, 44);'>РАСШИФРОВКА / ТРЕК 02 / «ВОСТОК»</div><div data-dc-tpl="305" style="display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 8px 0px;"><span data-dc-tpl="306" style='font: 400 12px "Geist Mono"; color: rgb(107, 98, 112);'>00:00</span><span data-dc-tpl="307" style="font: 400 19px / 1.45 Geist; color: rgb(107, 98, 112);">Это спускаемый аппарат корабля «Восток».</span></div><div data-dc-tpl="308" style="display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 8px 0px;"><span data-dc-tpl="309" style='font: 400 12px "Geist Mono"; color: rgb(255, 79, 54);'>00:09</span><span data-dc-tpl="310" style="font: 400 19px / 1.45 Geist; color: rgb(230, 223, 228);">Именно в таком шаре двенадцатого апреля 1961 года Юрий Гагарин совершил первый полёт человека в космос.</span></div><div data-dc-tpl="311" style="display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 8px 0px;"><span data-dc-tpl="312" style='font: 400 12px "Geist Mono"; color: rgb(107, 98, 112);'>00:18</span><span data-dc-tpl="313" style="font: 400 19px / 1.45 Geist; color: rgb(107, 98, 112);">Полёт длился сто восемь минут — один виток вокруг Земли.</span></div></div></div></div></section></div></div></div>
-<script defer="" src="../kx.js"></script></body></html>
+<script defer="" src="../kx.js"></script><script id="fin-js">(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar)(\s|$)/.test(c.className||'')&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('kx-in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+var H=innerHeight;bands().forEach(function(b){var r=b.getBoundingClientRect();if(r.top>H*.9&&!b.querySelector('iframe')){b.classList.add('kx-rv');io.observe(b);}});
+setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script></body></html>
