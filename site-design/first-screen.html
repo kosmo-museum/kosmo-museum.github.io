@@ -244,7 +244,7 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 /* ---------- марка в карточке события ---------- */
 @font-face{font-family:'W3SIP';src:url(../app/g/stamps/w3sip.woff2) format('woff2');font-display:swap}
 .C4 .Cs.stmp{background:radial-gradient(120% 90% at 70% 40%,#1B1A20 0,#0B0C0E 70%)}
-.Cs.stmp .sl{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;transition:opacity .7s ease}
+.Cs.stmp .sl{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:10px 0 40px;opacity:0;transition:opacity .7s ease}
 .Cs.stmp .sl.on{opacity:1}
 .stp{position:relative;height:86%;width:auto;aspect-ratio:3/4;padding:11px;background:#EFE8DA;transform:rotate(-2.2deg) translateY(8px);transition:transform 1.2s cubic-bezier(.16,1,.3,1);
   -webkit-mask:radial-gradient(circle at 6px 6px,#0000 4px,#000 4.6px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;
@@ -261,7 +261,11 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .pm text{fill:#C2412D;stroke:none;font:500 8.6px 'Geist Mono';letter-spacing:.13em}
 .pm .pm-d{font:500 15px 'Geist Mono';letter-spacing:.02em}.pm .pm-k{font:500 6.5px 'Geist Mono';letter-spacing:.2em}
 .C4 .C-c .tq{-webkit-mask:radial-gradient(circle at 3px 3px,#0000 1.9px,#000 2.3px) -3px -3px/6px 6px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;mask:radial-gradient(circle at 3px 3px,#0000 1.9px,#000 2.3px) -3px -3px/6px 6px,linear-gradient(#000 0 0) content-box;mask-composite:add;padding:4px;background:#EFE8DA;width:44px;height:58px;object-fit:cover}
-@media (max-width:760px){.C4 .Cs.stmp{height:300px!important}.stp{height:88%}.stp-t{font-size:22px;bottom:34px}.pm{width:30%;left:4%;bottom:6%}}
+/* убираем дубли: тема и год уже есть в тексте карточки */
+.stp-s{display:none}.stp-t{bottom:24px}
+@media (max-width:760px){.C4 .Cs.stmp{height:260px!important}.Cs.stmp .sl{padding:10px 0 30px}.stp{height:92%;padding:8px;transform:none!important}.C4 .Cs.stmp .stp img{left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+  .stp-m,.pm,.C4-dots .mono{display:none}.stp-n{right:16px;top:12px;font-size:24px}.stp-t{left:16px;bottom:16px;font-size:20px}
+  .C4 .Cs::before{display:none}.C4-dots{left:50%;right:auto;transform:translateX(-50%);bottom:8px;width:140px}}
 /* ---------- главная: визит и неделя ---------- */
 .hv4,.wk4{padding:96px 32px 0}
 .hv4-h{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
