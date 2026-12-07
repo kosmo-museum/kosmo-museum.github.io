@@ -19,7 +19,7 @@ MENU = [
         ('Образование', 'education.html')],
      ('Аудиогид', 'Голосом космонавта — вместе с билетом', 'audioguide.html')),
     ('items', 'Коллекция', 'catalog.html', [
-        ('Экспонаты', 'catalog.html'), ('Залы', 'hall.html'), ('Карта музея', 'map.html'),
+        ('Экспонаты', 'catalog.html'), ('Залы', 'zal.html'), ('Карта музея', 'map.html'),
         ('«Восток» Гагарина', 'exhibit-vostok.html'), ('Первый спутник', 'exhibit-sputnik.html')],
      ('Спецпроект', 'Луноход-1 — 301 день на Луне', 'lunokhod/')),
     ('about', 'Музей', 'history.html', [
