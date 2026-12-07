@@ -156,6 +156,15 @@ def apply(root):
     for f in files:
         html = open(f).read()
         s = BeautifulSoup(html, 'lxml')
+        pfx = '../' if f.startswith('concepts/') else ''
+        cur = s.select_one('.kh')
+        if cur:   # шапка уже новая — пересобираем на месте (после правки MENU)
+            logo = str(cur.find('svg', attrs={'aria-label': 'Музей космонавтики'}))
+            for n in s.select('.kh-full, #kh-css, #kh-js'): n.decompose()
+            cur.replace_with(BeautifulSoup(build(logo, ACTIVE.get(os.path.basename(f), ''), pfx), 'html.parser'))
+            s.head.append(BeautifulSoup(CSS, 'html.parser')); s.body.append(BeautifulSoup(JS.replace('PFX', pfx), 'html.parser'))
+            out = str(s); open(f, 'w').write(out if out.lower().startswith('<!doctype') else '<!doctype html>\n' + out); done += 1
+            continue
         old = None
         for hd in s.find_all('header'):
             if hd.find('svg', attrs={'aria-label': 'Музей космонавтики'}) and hd.find(string=re.compile('Меню')):
@@ -164,7 +173,10 @@ def apply(root):
         logo = str(old.find('svg', attrs={'aria-label': 'Музей космонавтики'}))
         # снять старую обёртку sticky и старое меню
         wrap = old
-        while wrap.parent and wrap.parent.name == 'div' and len([c for c in wrap.parent.children if getattr(c, 'name', None)]) <= 2 and 'sticky' not in (wrap.get('style') or ''):
+        # поднимаемся только по обёрткам, где кроме шапки лежит лишь её же меню (role=dialog)
+        while wrap.parent and wrap.parent.name == 'div' and 'sticky' not in (wrap.get('style') or ''):
+            others = [c for c in wrap.parent.children if getattr(c, 'name', None) and c is not wrap]
+            if any(c.get('role') != 'dialog' and not c.find(attrs={'role': 'dialog'}) for c in others): break
             wrap = wrap.parent
         pfx = '../' if f.startswith('concepts/') else ''
         for n in s.select('#kh-css, #kh-js'): n.decompose()
