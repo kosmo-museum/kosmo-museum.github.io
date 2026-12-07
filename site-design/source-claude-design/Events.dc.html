@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Афиша на главной — три варианта</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+  <section style="padding:96px 32px 120px;border-bottom:1px solid #2A262C">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
+      <div><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Вариант A · Бенто</div><h2 style="margin:16px 0 0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Что сейчас<br>в&nbsp;музее</h2></div>
+      <div role="group" aria-label="Фильтр" style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height:40px;padding:0 16px;border-radius:4px;border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};cursor:pointer;font:400 14px 'Geist'">{{c.l}}</button></sc-for>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+      <a href="#" style="grid-column:span 2;grid-row:span 2;position:relative;border-radius:4px;overflow:hidden;min-height:560px;background:#16151A">
+        <img src="/_blob/6aecb3573638c3980aee241868bd83b7" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85">
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+        <span style="position:absolute;left:24px;top:22px;display:flex;gap:8px"><span style="padding:5px 9px;border-radius:3px;background:{{accent}};color:#101214;font:500 10px 'Geist';letter-spacing:.06em;text-transform:uppercase">Новинка</span><span style="padding:5px 9px;border-radius:3px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);font:500 10px 'Geist';letter-spacing:.06em;text-transform:uppercase">Праздник</span></span>
+        <span style="position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#C8C2CF">[ДАТЫ] · [ЗАЛ]</span><span style="font:300 44px/1 'Geist';letter-spacing:-.03em">Космическая ёлка: миссия «Новый год»</span></span>
+      </a><a href="#" style="position:relative;border-radius:4px;overflow:hidden;min-height:272px;background:#16151A;display:flex;flex-direction:column;justify-content:flex-end">
+        <img src="/_blob/1f76ee20c8d34e4a302d12baf5d12b39" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,0) 30%,rgba(16,18,20,.9) 100%)"></span>
+        <span style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#C8C2CF">Выставка · [ДАТЫ]</span><span style="font:400 20px/1.15 'Geist'">«Планета SiO2. Космос в работах отечественных художников»</span></span>
+      </a><a href="#" style="position:relative;border-radius:4px;overflow:hidden;min-height:272px;background:#16151A;display:flex;flex-direction:column;justify-content:flex-end">
+        <img src="/_blob/70bf66250c26f59a2984fdc1f9818395" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,0) 30%,rgba(16,18,20,.9) 100%)"></span>
+        <span style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#C8C2CF">Выставка · [ДАТЫ]</span><span style="font:400 20px/1.15 'Geist'">«От энергии мечты к энергии космоса»</span></span>
+      </a><a href="#" style="position:relative;border-radius:4px;overflow:hidden;min-height:272px;background:#16151A;display:flex;flex-direction:column;justify-content:flex-end">
+        <img src="/_blob/15002046693a92e85994acc419a35128" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,0) 30%,rgba(16,18,20,.9) 100%)"></span>
+        <span style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#C8C2CF">Планетарий · до 31 декабря</span><span style="font:400 20px/1.15 'Geist'">Космический планетарий</span></span>
+      </a><a href="#" style="position:relative;border-radius:4px;overflow:hidden;min-height:272px;background:#16151A;display:flex;flex-direction:column;justify-content:flex-end">
+        <img src="/_blob/2eeb5973c3a869ffbdd98f63116e71de" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,0) 30%,rgba(16,18,20,.9) 100%)"></span>
+        <span style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#C8C2CF">Акция · [ДАТЫ]</span><span style="font:400 20px/1.15 'Geist'">Бесплатно в Дом-музей академика С.&nbsp;П.&nbsp;Королёва</span></span>
+      </a>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:12px"><span style="font:400 12px 'Geist Mono';color:#8A8190">Главное событие крупно, четыре следующих вокруг. Порядок задаёт админка.</span><a href="#" style="font:500 13px 'Geist';text-transform:uppercase;color:{{accent}}">Вся афиша →</a></div>
+  </section>
+
+  <section style="padding:96px 0 120px 32px;border-bottom:1px solid #2A262C">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:0 32px 40px 0">
+      <div><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Вариант B · Лента по&nbsp;дням</div><h2 style="margin:16px 0 0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Декабрь<br>в&nbsp;музее</h2></div>
+      <span style="font:400 12px 'Geist Mono';color:#8A8190">Колесо мыши листает вбок, как лента истории</span>
+    </div>
+    <div onWheel="{{wheel}}" style="display:flex;overflow-x:auto;padding:0 32px 12px 0;scrollbar-width:thin"><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Вт 1 дек</span></div></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Ср 2 дек</span></div></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid {{accent}}"><span style="width:9px;height:9px;border-radius:50%;background:{{accent}}"></span><span style="font:400 13px 'Geist Mono';color:#E6DFE4">Чт 3 дек · сегодня</span></div><a href="#" style="display:flex;flex-direction:column;gap:10px;margin-top:22px"><div style="aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#16151A"><img src="/_blob/15002046693a92e85994acc419a35128" alt="" style="width:100%;height:100%;object-fit:cover"></div><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Планетарий</span><span style="font:400 17px/1.2 'Geist'">Космический планетарий</span></a></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Пт 4 дек</span></div><a href="#" style="display:flex;flex-direction:column;gap:10px;margin-top:22px"><div style="aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#16151A"><img src="/_blob/6aecb3573638c3980aee241868bd83b7" alt="" style="width:100%;height:100%;object-fit:cover"></div><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Праздник</span><span style="font:400 17px/1.2 'Geist'">Космическая ёлка: миссия «Новый год»</span></a></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Сб 5 дек</span></div></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Вс 6 дек</span></div><a href="#" style="display:flex;flex-direction:column;gap:10px;margin-top:22px"><div style="aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#16151A"><img src="/_blob/02e70aa32034108e6ea7f03e308e4b93" alt="" style="width:100%;height:100%;object-fit:cover"></div><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Детям</span><span style="font:400 17px/1.2 'Geist'">«Мы поведём тебя в музей…»</span></a></div><div style="flex:none;width:220px;padding:0 20px 0 0;opacity:.45;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Пн 7 дек · выходной</span></div><p style="margin:22px 0 0;font:400 13px 'Geist';color:#8A8190">Музей закрыт</p></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Вт 8 дек</span></div></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Ср 9 дек</span></div><a href="#" style="display:flex;flex-direction:column;gap:10px;margin-top:22px"><div style="aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#16151A"><img src="/_blob/2eeb5973c3a869ffbdd98f63116e71de" alt="" style="width:100%;height:100%;object-fit:cover"></div><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Акция</span><span style="font:400 17px/1.2 'Geist'">Бесплатно в Дом-музей академика С.&nbsp;П.&nbsp;Королёва</span></a></div><div style="flex:none;width:220px;padding:0 20px 0 0;"><div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1.5px solid #3D3740"><span style="width:9px;height:9px;border-radius:50%;background:#3D3740"></span><span style="font:400 13px 'Geist Mono';color:#A399A8">Чт 10 дек</span></div></div></div>
+  </section>
+
+  <section style="padding:96px 32px 120px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
+      <div><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Вариант C · Афиша-список</div><h2 style="margin:16px 0 0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Афиша</h2></div>
+      <span style="font:400 12px 'Geist Mono';color:#8A8190">Наведи на строку&nbsp;— справа кадр события</span>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:999 1 760px;min-width:0;border-bottom:1px solid #2A262C"><button type="button" onMouseEnter="{{hov0}}" onFocus="{{hov0}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">до 7 февраля</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Выставка</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">«Звезда Гая Северина»</span><span style="font:400 13px 'Geist';color:#A399A8">Выставочный зал</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button><button type="button" onMouseEnter="{{hov1}}" onFocus="{{hov1}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">[ДАТЫ]</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Праздник</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Космическая ёлка: миссия «Новый год»</span><span style="font:400 13px 'Geist';color:#A399A8">[ЗАЛ]</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button><button type="button" onMouseEnter="{{hov2}}" onFocus="{{hov2}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">[ДАТЫ]</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Выставка</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">«Планета SiO2. Космос в работах отечественных художников»</span><span style="font:400 13px 'Geist';color:#A399A8">[ЗАЛ]</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button><button type="button" onMouseEnter="{{hov3}}" onFocus="{{hov3}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">[ДАТЫ]</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Выставка</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">«От энергии мечты к энергии космоса»</span><span style="font:400 13px 'Geist';color:#A399A8">[ЗАЛ]</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button><button type="button" onMouseEnter="{{hov4}}" onFocus="{{hov4}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">до 31 декабря</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Планетарий</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Космический планетарий</span><span style="font:400 13px 'Geist';color:#A399A8">Планетарий</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button><button type="button" onMouseEnter="{{hov5}}" onFocus="{{hov5}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">[ДАТЫ]</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Акция</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Бесплатно в Дом-музей академика С.&nbsp;П.&nbsp;Королёва</span><span style="font:400 13px 'Geist';color:#A399A8">1-я Останкинская ул.</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button><button type="button" onMouseEnter="{{hov6}}" onFocus="{{hov6}}" style="display:grid;grid-template-columns:180px 130px minmax(0,1fr) 200px 40px;align-items:baseline;gap:20px;width:100%;padding:22px 0;border:0;border-top:1px solid #2A262C;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+          <span style="font:400 13px 'Geist Mono';color:#C8C2CF">[ДАТЫ]</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Детям</span><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">«Мы поведём тебя в музей…»</span><span style="font:400 13px 'Geist';color:#A399A8">Детский центр</span><span style="font:400 18px 'Geist';color:#A399A8">→</span>
+        </button></div>
+      <div style="flex:1 1 300px;position:sticky;top:24px;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#16151A"><img src="{{cImg}}" alt="{{cName}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    </div>
+  </section>
+  <footer style="padding:24px 32px;border-top:1px solid #2A262C;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">События&nbsp;— с&nbsp;сайта музея на&nbsp;03.12.2026, даты в&nbsp;скобках сверить. Кадры&nbsp;— заглушки из&nbsp;серии марок гида.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":2900}}'>
+const EV = [{"img": "/_blob/7ba66a1b69d1da3b16944eb0365ab2c5", "n": "«Звезда Гая Северина»"}, {"img": "/_blob/6aecb3573638c3980aee241868bd83b7", "n": "Космическая ёлка: миссия «Новый год»"}, {"img": "/_blob/1f76ee20c8d34e4a302d12baf5d12b39", "n": "«Планета SiO2. Космос в работах отечественных художников»"}, {"img": "/_blob/70bf66250c26f59a2984fdc1f9818395", "n": "«От энергии мечты к энергии космоса»"}, {"img": "/_blob/15002046693a92e85994acc419a35128", "n": "Космический планетарий"}, {"img": "/_blob/2eeb5973c3a869ffbdd98f63116e71de", "n": "Бесплатно в Дом-музей академика С. П. Королёва"}, {"img": "/_blob/02e70aa32034108e6ea7f03e308e4b93", "n": "«Мы поведём тебя в музей…»"}];
+const CH = ['Все', 'Выставки', 'Детям', 'Планетарий', 'Бесплатно'];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {}; const accent = this.props.accent ?? '#FF4F36';
+    const c = st.c || 0, h = st.h || 0;
+    const out = { accent,
+      chips: CH.map((l, i) => ({ l, on: String(i === c), bg: i === c ? '#E6DFE4' : 'transparent', fg: i === c ? '#101214' : '#E6DFE4', bd: i === c ? '#E6DFE4' : '#3D3740', pick: () => this.setState({ c: i }) })),
+      wheel: (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; },
+      cImg: EV[h].img, cName: EV[h].n };
+    EV.forEach((_, k) => { out['hov' + k] = () => this.setState({ h: k }); });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

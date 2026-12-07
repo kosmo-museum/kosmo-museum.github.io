@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Светлая · Музей космонавтики — главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#EDE8EB}
+a{color:inherit;text-decoration:none}a:hover{opacity:.75}
+</style>
+</helmet>
+<div data-tone="light" style="font-family:'Geist',system-ui,sans-serif;color:#141216;background:#EDE8EB;min-width:0">
+
+<div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="" hint-size="100%,80px"></dc-import></div>
+
+<section id="top" data-tone="dark" style="color:#E6DFE4;position:relative;height:880px;margin-top:-96px;overflow:hidden;background:#101214">
+  <sc-for list="{{slides}}" as="s" hint-placeholder-count="3">
+    <img src="{{s.img}}" alt="{{s.alt}}" aria-hidden="{{s.hid}}" style="position:absolute;right:0;top:0;width:68%;height:100%;object-fit:cover;object-position:{{s.pos}};opacity:{{s.op}};transform:scale({{s.sc}});transition:opacity 1.2s ease,transform 7s linear">
+  </sc-for>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#101214 30%,rgba(16,18,20,.55) 52%,rgba(16,18,20,0) 75%),linear-gradient(0deg,#101214 0%,rgba(16,18,20,0) 30%)"></div>
+  <div style="position:relative;height:100%;box-sizing:border-box;padding:170px 32px 48px;display:flex;flex-direction:column;justify-content:space-between;max-width:760px">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">{{slideKick}}</div>
+      <h1 style="margin:0;font:300 clamp(56px,6.2vw,96px)/.95 'Geist';letter-spacing:-.045em">{{slideTitle}}</h1>
+      <p style="margin:0;max-width:520px;font:400 19px/1.5 'Geist';color:#C8C2CF">{{slideText}}</p>
+      <a href="{{slideHref}}" style="align-self:flex-start;font:500 15px 'Geist';color:#E6DFE4;border-bottom:1px solid #6B6270;padding-bottom:4px">{{slideCta}} →</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;align-items:center;gap:10px;font:400 15px 'Geist';color:#C8C2CF"><span style="width:8px;height:8px;border-radius:50%;background:#5BD38A"></span>{{todayTill}} · Проспект Мира, 111 · м.&nbsp;ВДНХ</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="Tickets.dc.html" style="height:56px;padding:0 28px;border-radius:4px;background:{{accent}};color:#101214;font:600 15px 'Geist';display:flex;align-items:center">Купить билет</a>
+        <a href="#visit" style="height:56px;padding:0 24px;border-radius:4px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);font:500 15px 'Geist';display:flex;align-items:center">Как добраться</a>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;right:32px;bottom:48px;display:flex;align-items:center;gap:14px">
+    <span style="font:400 13px 'Geist Mono';color:#A399A8">{{slideNum}}</span>
+    <div style="display:flex;gap:6px" aria-hidden="true"><sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><span style="width:{{d.w}}px;height:3px;border-radius:2px;background:{{d.bg}};transition:width .4s"></span></sc-for></div>
+    <button type="button" onClick="{{prevSlide}}" aria-label="Предыдущая тема" style="width:44px;height:44px;border-radius:4px;border:1px solid #3D3740;background:rgba(16,18,20,.5);color:#E6DFE4;cursor:pointer">←</button>
+    <button type="button" onClick="{{nextSlide}}" aria-label="Следующая тема" style="width:44px;height:44px;border-radius:4px;border:1px solid #3D3740;background:rgba(16,18,20,.5);color:#E6DFE4;cursor:pointer">→</button>
+  </div>
+</section>
+
+<section id="quick" aria-label="Быстрые разделы" style="padding:0 32px 120px"><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px"><a href="Tickets.dc.html" style="min-height:150px;padding:22px;border-radius:4px;background:#F8F5F7;border:1px solid #DDD6DB;display:flex;flex-direction:column;justify-content:space-between;gap:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF4F36" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 18px/1.15 'Geist'">Билеты и цены</span><span style="font:400 13px/1.35 'Geist';color:#5A515F">от 500 ₽, льготы</span></span></a><a href="Excursions.dc.html" style="min-height:150px;padding:22px;border-radius:4px;background:#F8F5F7;border:1px solid #DDD6DB;display:flex;flex-direction:column;justify-content:space-between;gap:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF4F36" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M16 4l4 2-4 2"/><path d="M16 4v8"/></svg><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 18px/1.15 'Geist'">Экскурсии с гидом</span><span style="font:400 13px/1.35 'Geist';color:#5A515F">обзорные и тематические</span></span></a><a href="Map.dc.html" style="min-height:150px;padding:22px;border-radius:4px;background:#F8F5F7;border:1px solid #DDD6DB;display:flex;flex-direction:column;justify-content:space-between;gap:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF4F36" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2.5 6 2.5 6-2.5v14l-6 2.5-6-2.5-6 2.5z"/><path d="M9 3.5v14M15 6v14"/></svg><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 18px/1.15 'Geist'">Залы и карта</span><span style="font:400 13px/1.35 'Geist';color:#5A515F">два этажа, 9 залов</span></span></a><a href="#items" style="min-height:150px;padding:22px;border-radius:4px;background:#F8F5F7;border:1px solid #DDD6DB;display:flex;flex-direction:column;justify-content:space-between;gap:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF4F36" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 18px/1.15 'Geist'">Главные экспонаты</span><span style="font:400 13px/1.35 'Geist';color:#5A515F">«Восток», ПС-1, «Луноход»</span></span></a><a href="AudioGuide.dc.html" style="min-height:150px;padding:22px;border-radius:4px;background:#F8F5F7;border:1px solid #DDD6DB;display:flex;flex-direction:column;justify-content:space-between;gap:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF4F36" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 18px/1.15 'Geist'">Аудиогид</span><span style="font:400 13px/1.35 'Geist';color:#5A515F">голос космонавта Лавейкина</span></span></a><a href="Shop.dc.html" style="min-height:150px;padding:22px;border-radius:4px;background:#F8F5F7;border:1px solid #DDD6DB;display:flex;flex-direction:column;justify-content:space-between;gap:18px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF4F36" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.2 1 2.4M11.5 3.5c0 1.2 1 1.2 1 2.4"/></svg><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 18px/1.15 'Geist'">Кафе и магазин</span><span style="font:400 13px/1.35 'Geist';color:#5A515F">«Взлёт», книги, «Первый»</span></span></a></div></section>
+<section id="afisha" style="padding:0 32px 120px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px">
+    <h2 style="margin:0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Сейчас в&nbsp;музее</h2>
+    <a href="Events.dc.html" style="font:500 15px 'Geist';color:{{accent}}">Вся афиша →</a>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start">
+    <a href="Excursion.dc.html" style="display:flex;flex-direction:column;gap:0">
+      <span style="position:relative;display:block;height:470px;border-radius:2px;overflow:hidden;background:#07080A"><img src="/_blob/02e70aa32034108e6ea7f03e308e4b93" alt="" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:20px;top:18px;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#E6DFE4;opacity:.8">Новая программа</span></span>
+      <span style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:22px 0 0;border-bottom:1px solid #CFC6CC;padding-bottom:22px">
+        <span style="display:flex;flex-direction:column;gap:12px"><span style="display:flex;gap:10px;font:400 12px 'Geist Mono';letter-spacing:.03em;text-transform:uppercase;color:#6C6371"><span>Детям 6+</span><span style="color:#BDB3BA">·</span><span>60 мин</span><span style="color:#BDB3BA">·</span><span style="color:{{accent}}">14–30 декабря</span></span><span style="font:300 44px/1.02 'Geist';letter-spacing:-.035em;color:#141216">Космическая ёлка: миссия «Новый год»</span></span>
+        <span style="height:52px;padding:0 22px;border-radius:4px;background:#141216;color:#EDE8EB;display:flex;align-items:center;font:600 14px 'Geist';white-space:nowrap">Забронировать</span>
+      </span>
+    </a>
+    <div style="display:flex;flex-direction:column;border-bottom:1px solid #CFC6CC"><a href="Event.dc.html" style="display:grid;grid-template-columns:170px minmax(0,1fr) 28px;gap:24px;align-items:center;padding:20px 0;border-top:1px solid #CFC6CC">
+      <span style="display:block;height:116px;border-radius:2px;overflow:hidden;background:#07080A"><img src="/_blob/2eeb5973c3a869ffbdd98f63116e71de" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:10px;font:400 12px 'Geist Mono';letter-spacing:.03em;color:#6C6371;text-transform:uppercase"><span>Планетарий · 12+</span><span style="color:#BDB3BA">·</span><span style="color:#141216">до 31 декабря</span></span><span style="font:400 22px/1.2 'Geist';letter-spacing:-.01em;color:#141216">«Гайя Генезис» — первый полёт от первого лица</span><span style="font:400 14px 'Geist';color:#6C6371">Билет отдельно от входного</span></span>
+      <span style="font:400 20px 'Geist';color:#141216">→</span></a><a href="Event.dc.html" style="display:grid;grid-template-columns:170px minmax(0,1fr) 28px;gap:24px;align-items:center;padding:20px 0;border-top:1px solid #CFC6CC">
+      <span style="display:block;height:116px;border-radius:2px;overflow:hidden;background:#07080A"><img src="/_blob/7ba66a1b69d1da3b16944eb0365ab2c5" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:10px;font:400 12px 'Geist Mono';letter-spacing:.03em;color:#6C6371;text-transform:uppercase"><span>Выставка</span><span style="color:#BDB3BA">·</span><span style="color:#141216">до 7 февраля</span></span><span style="font:400 22px/1.2 'Geist';letter-spacing:-.01em;color:#141216">«Звезда Гая Северина»</span><span style="font:400 14px 'Geist';color:#6C6371">Входит в билет</span></span>
+      <span style="font:400 20px 'Geist';color:#141216">→</span></a><a href="Event.dc.html" style="display:grid;grid-template-columns:170px minmax(0,1fr) 28px;gap:24px;align-items:center;padding:20px 0;border-top:1px solid #CFC6CC">
+      <span style="display:block;height:116px;border-radius:2px;overflow:hidden;background:#07080A"><img src="/_blob/1f76ee20c8d34e4a302d12baf5d12b39" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:10px;font:400 12px 'Geist Mono';letter-spacing:.03em;color:#6C6371;text-transform:uppercase"><span>Выставка</span><span style="color:#BDB3BA">·</span><span style="color:#141216">[даты]</span></span><span style="font:400 22px/1.2 'Geist';letter-spacing:-.01em;color:#141216">«Планета SiO2». Космос в работах художников по стеклу</span><span style="font:400 14px 'Geist';color:#6C6371">Входит в билет</span></span>
+      <span style="font:400 20px 'Geist';color:#141216">→</span></a><a href="Tickets.dc.html#free" style="display:grid;grid-template-columns:170px minmax(0,1fr) 28px;gap:24px;align-items:center;padding:20px 0;border-top:1px solid #CFC6CC">
+      <span style="display:block;height:116px;border-radius:2px;overflow:hidden;background:#07080A"><img src="/_blob/70bf66250c26f59a2984fdc1f9818395" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;gap:10px;font:400 12px 'Geist Mono';letter-spacing:.03em;color:#6C6371;text-transform:uppercase"><span>Бесплатно</span><span style="color:#BDB3BA">·</span><span style="color:#141216">3-я неделя месяца</span></span><span style="font:400 22px/1.2 'Geist';letter-spacing:-.01em;color:#141216">Московская музейная неделя</span><span style="font:400 14px 'Geist';color:#6C6371">Билет оформить заранее</span></span>
+      <span style="font:400 20px 'Geist';color:#141216">→</span></a></div>
+  </div>
+</section>
+<section id="excursions" style="padding:120px 32px;border-top:1px solid #D4CCD1">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
+    <div><h2 style="margin:0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Экскурсии</h2><p style="margin:18px 0 0;max-width:520px;font:400 18px/1.5 'Geist';color:#5A515F">С&nbsp;экскурсоводом музея: для семьи, школьного класса или сборной группы.</p></div>
+    <a href="Excursions.dc.html" style="font:500 15px 'Geist';color:{{accent}}">Все программы →</a>
+  </div>
+  <div style="border-top:1px solid #D4CCD1">
+    <a href="Excursion.dc.html" style="display:grid;grid-template-columns:72px minmax(0,1fr) 140px 160px 200px 32px;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid #D4CCD1">
+      <span style="font:300 28px 'Geist';color:{{accent}}">6+</span>
+      <span style="display:flex;flex-direction:column;gap:6px"><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Космическая ёлка: миссия «Новый год»</span><span style="font:400 15px 'Geist';color:#5A515F">Сказка о спасении Нового года с робо-собакой Звёздочкой</span></span>
+      <span style="font:400 15px 'Geist';color:#3A3440">60 мин</span><span style="font:400 15px 'Geist';color:#3A3440">до 20 детей</span><span style="font:400 15px 'Geist'">от 16 000 ₽ за группу</span><span style="color:{{accent}};font:400 20px 'Geist'">→</span>
+    </a>
+    <a href="Excursion.dc.html" style="display:grid;grid-template-columns:72px minmax(0,1fr) 140px 160px 200px 32px;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid #D4CCD1">
+      <span style="font:300 28px 'Geist';color:#5A515F">7+</span>
+      <span style="display:flex;flex-direction:column;gap:6px"><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Обзорная экскурсия (семейная)</span><span style="font:400 15px 'Geist';color:#5A515F">Главные залы и подлинники за один визит</span></span>
+      <span style="font:400 15px 'Geist';color:#3A3440">[ВРЕМЯ]</span><span style="font:400 15px 'Geist';color:#3A3440">семья</span><span style="font:400 15px 'Geist'">от 4 500 ₽</span><span style="color:{{accent}};font:400 20px 'Geist'">→</span>
+    </a>
+    <a href="Excursion.dc.html" style="display:grid;grid-template-columns:72px minmax(0,1fr) 140px 160px 200px 32px;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid #D4CCD1">
+      <span style="font:300 28px 'Geist';color:#5A515F">18+</span>
+      <span style="display:flex;flex-direction:column;gap:6px"><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Профессия: инженер</span><span style="font:400 15px 'Geist';color:#5A515F">Как устроены корабли — глазами конструкторов</span></span>
+      <span style="font:400 15px 'Geist';color:#3A3440">[ВРЕМЯ]</span><span style="font:400 15px 'Geist';color:#3A3440">группа</span><span style="font:400 15px 'Geist'">от 6 000 ₽</span><span style="color:{{accent}};font:400 20px 'Geist'">→</span>
+    </a>
+    <a href="Excursion.dc.html" style="display:grid;grid-template-columns:72px minmax(0,1fr) 140px 160px 200px 32px;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid #D4CCD1">
+      <span style="font:300 28px 'Geist';color:#5A515F">10+</span>
+      <span style="display:flex;flex-direction:column;gap:6px"><span style="font:300 30px/1.1 'Geist';letter-spacing:-.02em">Обзорная для сборных групп</span><span style="font:400 15px 'Geist';color:#5A515F">В Московскую музейную неделю</span></span>
+      <span style="font:400 15px 'Geist';color:#3A3440">[ВРЕМЯ]</span><span style="font:400 15px 'Geist';color:#3A3440">сборная группа</span><span style="font:400 15px 'Geist'">от 200 ₽</span><span style="color:{{accent}};font:400 20px 'Geist'">→</span>
+    </a>
+  </div>
+  <p style="margin:20px 0 0;font:400 14px 'Geist';color:#6C6371">Заявки и&nbsp;вопросы: +7&nbsp;499&nbsp;750-23-00, доб.&nbsp;1017</p>
+</section>
+<section id="news" style="padding:120px 32px;border-top:1px solid #D4CCD1;display:flex;flex-wrap:wrap;gap:48px">
+  <div style="flex:1 1 300px">
+    <h2 style="margin:0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Новости</h2>
+    <a href="News.dc.html" style="display:inline-block;margin-top:24px;font:500 15px 'Geist';color:{{accent}}">Все новости →</a>
+  </div>
+  <div style="flex:2 1 640px;display:flex;flex-direction:column">
+    <a href="News.dc.html" style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid #D4CCD1">
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font:400 14px 'Geist';color:#3A3440">1 декабря</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Визит</span></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font:300 26px/1.2 'Geist';letter-spacing:-.01em">График работы на&nbsp;декабрь</span><span style="font:400 15px/1.5 'Geist';color:#5A515F">28 декабря — технический день: в&nbsp;этот понедельник музей закрыт.</span></span>
+    </a>
+    <a href="News.dc.html" style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid #D4CCD1">
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font:400 14px 'Geist';color:#3A3440">24 октября</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6C6371">Хроника</span></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font:300 26px/1.2 'Geist';letter-spacing:-.01em">Музей космонавтики — лауреат в&nbsp;номинации «Лучший музей Москвы»</span><span style="font:400 15px/1.5 'Geist';color:#5A515F">Премия Минкультуры за&nbsp;вклад в&nbsp;программу «Пушкинская карта».</span></span>
+    </a>
+    <a href="News.dc.html" style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid #D4CCD1">
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font:400 14px 'Geist';color:#3A3440">4 ноября</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6C6371">Хроника</span></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font:300 26px/1.2 'Geist';letter-spacing:-.01em">«Ночь искусств» прошла в&nbsp;Музее космонавтики</span><span style="font:400 15px/1.5 'Geist';color:#5A515F">Ко&nbsp;Дню народного единства музей подготовил большую программу.</span></span>
+    </a>
+  </div>
+</section>
+<section id="items" data-tone="dark" style="background:#141216;color:#EDE8EB;padding:120px 32px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:48px">
+    <h2 style="margin:0;font:300 48px/1 'Geist';letter-spacing:-.035em">Подлинники</h2>
+    <div style="font:500 12px 'Geist';letter-spacing:.06em;color:#877D8A;text-transform:uppercase">3.0 · Экспонаты</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+      <a href="{{it.href}}" style="flex:1 1 380px;display:flex;flex-direction:column;gap:0;color:inherit">
+        <div style="display:flex;align-items:center;gap:12px;font:500 22px 'Geist';padding-bottom:14px;border-bottom:1.5px solid #EDE8EB"><span style="width:9px;height:9px;border-radius:50%;background:#EDE8EB"></span>{{it.name}}</div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #38323D;font:400 15px 'Geist'"><span>Инв. №</span><span style="color:#6C6371">/</span><span style="font:500 12px 'Geist';text-transform:uppercase">{{it.inv}}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #38323D;font:400 15px 'Geist'"><span>Зал</span><span style="color:#6C6371">/</span><span style="font:500 12px 'Geist';text-transform:uppercase">{{it.hall}}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #38323D;font:400 15px 'Geist'"><span>Год</span><span style="color:#6C6371">/</span><span style="font:400 12px 'Geist Mono'">{{it.year}}</span></div>
+        <div style="margin-top:16px;height:280px;border-radius:4px;background:{{it.bg}};overflow:hidden;display:grid;place-items:center">
+          <img src="{{it.img}}" alt="{{it.name}}" style="width:100%;height:100%;object-fit:{{it.fit}}">
+        </div>
+        <span style="margin-top:12px;font:500 12px 'Geist';text-transform:uppercase;color:{{it.linkColor}}">{{it.link}}</span>
+      </a>
+    </sc-for>
+  </div>
+</section>
+<section id="expo" data-tone="dark" style="background:#141216;color:#EDE8EB;padding:120px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+  <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:40px;max-width:420px">
+    <div style="font:500 12px 'Geist';letter-spacing:.06em;color:#877D8A;text-transform:uppercase">2.0 · Экспозиция</div>
+    <h2 style="margin:0;font:300 48px/1 'Geist';letter-spacing:-.035em">Станция «Мир».<br>В&nbsp;неё можно зайти</h2>
+    <div style="display:flex;gap:18px">
+      <span style="font:600 16px 'Geist';color:{{accent}};width:22px">A.</span>
+      <div><div style="font:500 17px 'Geist'">Базовый блок</div><p style="margin:6px 0 0;font:400 15px/1.5 'Geist';color:#8E877F">Запущен в&nbsp;феврале 1986&nbsp;года. Станция проработала почти 15&nbsp;лет.</p></div>
+    </div>
+    <div style="display:flex;gap:18px">
+      <span style="font:600 16px 'Geist';color:{{accent}};width:22px">B.</span>
+      <div><div style="font:500 17px 'Geist'">Внутри</div><p style="margin:6px 0 0;font:400 15px/1.5 'Geist';color:#8E877F">Каюты, рабочие места, стол и&nbsp;санузел&nbsp;— как у&nbsp;экипажа на&nbsp;орбите.</p></div>
+    </div>
+    <div style="font:400 12px 'Geist Mono';color:#877D8A">Вс 2724 · Зал «Космический дом на&nbsp;орбите»</div>
+  </div>
+  <div style="flex:999 1 560px;position:relative;min-width:0">
+    <img src="/_blob/10c64b6abc53bb67999395452c587f9a" alt="Станция «Мир», 3D-модель" style="width:100%;max-height:640px;object-fit:contain;display:block">
+    <span style="position:absolute;left:46%;top:40%;width:52px;height:52px;border-radius:50%;background:{{accent}};color:#EDE8EB;display:grid;place-items:center;font:600 18px 'Geist';box-shadow:0 0 0 8px rgba(255,79,54,.18)">A</span>
+    <span style="position:absolute;left:62%;top:30%;width:52px;height:52px;border-radius:50%;background:#EDE8EB;color:#141216;display:grid;place-items:center;font:600 18px 'Geist'">B</span>
+  </div>
+</section>
+<section id="halls" style="padding:120px 32px;display:flex;flex-wrap:wrap;gap:48px">
+  <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:18px">
+    <div style="font:500 12px 'Geist';letter-spacing:.06em;color:#5A515F;text-transform:uppercase">2.1 · Залы</div>
+    <p style="margin:0;font:300 34px/1.15 'Geist';letter-spacing:-.02em;color:#5A515F;max-width:420px">От&nbsp;первого спутника до&nbsp;МКС. <span style="color:#141216">Одна история в&nbsp;залах музея.</span></p>
+  </div>
+  <div style="flex:2 1 640px;display:flex;flex-direction:column">
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;font:500 22px 'Geist'">Утро космической эры<span style="font:400 12px 'Geist Mono';color:#6C6371">01</span></a>
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;font:500 22px 'Geist'">Творцы<span style="font:400 12px 'Geist Mono';color:#6C6371">02</span></a>
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;font:500 22px 'Geist'">Космический дом на&nbsp;орбите<span style="font:400 12px 'Geist Mono';color:#6C6371">03</span></a>
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;font:500 22px 'Geist'">Исследования Луны и&nbsp;планет<span style="font:400 12px 'Geist Mono';color:#6C6371">04</span></a>
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;font:500 22px 'Geist'">Международное сотрудничество<span style="font:400 12px 'Geist Mono';color:#6C6371">05</span></a>
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;font:500 22px 'Geist'">Космонавтика&nbsp;— человечеству<span style="font:400 12px 'Geist Mono';color:#6C6371">06</span></a>
+    <a href="#items" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-top:1px solid #D4CCD1;border-bottom:1px solid #D4CCD1;font:500 22px 'Geist'">Международный космический парк<span style="font:400 12px 'Geist Mono';color:#6C6371">07</span></a>
+  </div>
+  <div style="flex:1 1 100%;position:relative;height:520px;border-radius:6px;overflow:hidden;margin-top:24px">
+    <img src="/_blob/55c053c2de65d8a0b89bb304a60a4623" alt="Спускаемый аппарат «Восток», 3D-рендер" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%">
+    <div style="position:absolute;left:32px;bottom:28px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap">
+      <span style="font:300 28px 'Geist';letter-spacing:-.02em">Спускаемый аппарат «Восток»</span>
+      <span style="font:400 12px 'Geist Mono';color:#3A3440">Вс 882/1 · 12 апреля 1961</span>
+    </div>
+  </div>
+</section>
+<section id="app" style="position:relative;padding:120px 32px;background:radial-gradient(60% 80% at 75% 50%,#E7E1E5 0%,#EDE8EB 70%);border-top:1px solid #D4CCD1;border-bottom:1px solid #D4CCD1;display:flex;flex-wrap:wrap;gap:56px;align-items:center;overflow:hidden">
+  <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:24px">
+    <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Гид в&nbsp;телефоне · бесплатно</div>
+    <h2 style="margin:0;font:300 clamp(58px,7.2vw,112px)/.88 'Geist';letter-spacing:-.05em">Музей<br>в&nbsp;кармане</h2>
+    <p style="margin:0;max-width:480px;font:400 19px/1.5 'Geist';color:#3A3440">Белка проведёт по&nbsp;залам, расскажет у&nbsp;каждого экспоната и&nbsp;поставит марку в&nbsp;космический паспорт. Открывается в&nbsp;браузере, ничего не&nbsp;нужно устанавливать.</p>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:8px">
+      <span style="display:flex;flex-direction:column;gap:4px"><span style="font:300 40px 'Geist'">45 мин</span><span style="font:400 14px 'Geist';color:#5A515F">маршрут «Главное»</span></span>
+      <span style="display:flex;flex-direction:column;gap:4px"><span style="font:300 40px 'Geist'">3D</span><span style="font:400 14px 'Geist';color:#5A515F">карта двух этажей</span></span>
+      <span style="display:flex;flex-direction:column;gap:4px"><span style="font:300 40px 'Geist'">33</span><span style="font:400 14px 'Geist';color:#5A515F">марки в&nbsp;паспорт</span></span>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px">
+      <a href="https://kosmo-museum.github.io/app/" style="height:56px;padding:0 26px;border-radius:4px;background:{{accent}};color:#EDE8EB;font:600 15px 'Geist';display:flex;align-items:center">Открыть гид</a>
+      <span style="display:flex;align-items:center;gap:12px;font:400 14px/1.35 'Geist';color:#5A515F"><span style="width:56px;height:56px;border-radius:4px;background:#141216;color:#EDE8EB;display:grid;place-items:center;font:500 10px 'Geist'">QR</span>Или наведи камеру<br>телефона</span>
+    </div>
+  </div>
+  <div style="flex:1 1 440px;position:relative;height:620px;display:flex;justify-content:center;align-items:center">
+    <span style="position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid #D4CCD1"></span>
+    <span style="position:absolute;width:680px;height:680px;border-radius:50%;border:1px solid #E3DDE1"></span>
+    <div style="position:relative;width:290px;aspect-ratio:390/844;border-radius:40px;padding:10px;background:#E3DDE1;border:1px solid #BDB3BA;box-shadow:0 40px 120px rgba(0,0,0,.6);transform:rotate(-4deg)"><img src="/_blob/07a94d4eccefb73b64d80312c2294d86" alt="Экран «Сегодня» в&nbsp;гиде" style="width:100%;height:100%;object-fit:cover;border-radius:31px;display:block"></div>
+    <div style="position:absolute;right:4%;bottom:10%;width:190px;aspect-ratio:390/844;border-radius:28px;padding:7px;background:#E3DDE1;border:1px solid #BDB3BA;transform:rotate(6deg);box-shadow:0 30px 80px rgba(0,0,0,.6)"><img src="/_blob/344e73fdcf931f08d757923692bd615b" alt="Космический паспорт в&nbsp;гиде" style="width:100%;height:100%;object-fit:cover;border-radius:22px;display:block"></div>
+  </div>
+</section>
+<section id="visit" style="padding:120px 32px 80px">
+  <div style="position:relative;height:560px;border-radius:6px;overflow:hidden">
+    <img src="/_blob/706a1ce69f0d76b841803639df47c06e" alt="МКС над горизонтом Земли, 3D-рендер" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%">
+    <div style="position:absolute;left:32px;top:28px;font:500 12px 'Geist';letter-spacing:.06em;color:#3A3440;text-transform:uppercase">Визит</div>
+    <h2 style="position:absolute;left:32px;bottom:24px;margin:0;font:300 clamp(51px,7.2vw,96px)/.9 'Geist';letter-spacing:-.05em">До&nbsp;встречи<br>у&nbsp;ракеты</h2>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:48px;margin-top:48px">
+    <div style="flex:1 1 380px">
+      <div style="display:flex;align-items:center;gap:12px;font:500 22px 'Geist';padding-bottom:14px;border-bottom:1.5px solid #141216"><span style="width:9px;height:9px;border-radius:50%;background:{{accent}}"></span>Билеты</div>
+      <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #D4CCD1;font:400 16px 'Geist'"><span>Взрослый</span><span style="font:400 13px 'Geist Mono'">500 ₽</span></div>
+      <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #D4CCD1;font:400 16px 'Geist'"><span>Учащиеся колледжей</span><span style="font:400 13px 'Geist Mono'">350 ₽</span></div>
+      <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #D4CCD1;font:400 16px 'Geist'"><span>Пенсионеры</span><span style="font:400 13px 'Geist Mono'">300 ₽</span></div>
+      <p style="margin:12px 0 0;font:400 11px 'Geist Mono';color:#6C6371">Цены кассы Мосбилета на&nbsp;14.11.2026 — сверить</p>
+    </div>
+    <div style="flex:1 1 380px">
+      <div style="display:flex;align-items:center;gap:12px;font:500 22px 'Geist';padding-bottom:14px;border-bottom:1.5px solid #141216"><span style="width:9px;height:9px;border-radius:50%;background:#141216"></span>Как добраться</div>
+      <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #D4CCD1;font:400 16px 'Geist'"><span>Адрес</span><span style="font:400 13px 'Geist Mono'">Проспект Мира, 111</span></div>
+      <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #D4CCD1;font:400 16px 'Geist'"><span>Метро</span><span style="font:400 13px 'Geist Mono'">ВДНХ</span></div>
+      <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #D4CCD1;font:400 16px 'Geist'"><span>Часы работы</span><span style="font:400 13px 'Geist Mono'">Вт, Ср, Пт, Вс 10–19 · Чт, Сб 10–21 · Пн выходной</span></div>
+    </div>
+    <div style="flex:1 1 280px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px">
+      <a href="Tickets.dc.html" style="padding:22px 24px;border-radius:4px;background:{{accent}};color:#EDE8EB;font:600 16px 'Geist';text-transform:uppercase;display:flex;justify-content:space-between">Купить билет<span aria-hidden="true">→</span></a>
+      <a href="#visit" style="padding:22px 24px;border-radius:10px;border:1px solid #BDB3BA;font:500 16px 'Geist';text-transform:uppercase;display:flex;justify-content:space-between">Скачать гид<span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<section id="team" style="padding:120px 32px;border-top:1px solid #D4CCD1">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px">
+    <h2 style="margin:0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">Экипаж музея</h2>
+    <p style="margin:0;max-width:420px;font:400 18px/1.5 'Geist';color:#5A515F">Хранители, экскурсоводы, реставраторы и&nbsp;методисты&nbsp;— те, кто каждый день готовит музей к&nbsp;встрече с&nbsp;вами.</p><a href="Team.dc.html" style="font:500 15px 'Geist';color:{{accent}}">Весь экипаж →</a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px">
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Директор музея</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Главный хранитель</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Научный сотрудник</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Реставратор</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Экскурсовод</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Методист детского центра</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Куратор выставок</div></figcaption></figure>
+    <figure style="margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px"><span style="position:relative;display:block;width:168px;height:168px;flex:none"><span aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:radial-gradient(70% 70% at 40% 30%,#D4CCD1,#F8F5F7);display:grid;place-items:center;font:300 33px 'Geist';color:#5A515F">[ФОТО]</span><svg viewBox="0 0 120 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="60" cy="60" r="54" fill="none" stroke="#BDB3BA" stroke-width="10"/><circle cx="60" cy="60" r="59" fill="none" stroke="#D4CCD1" stroke-width="1"/><circle cx="60" cy="60" r="48.5" fill="none" stroke="#A79DA5" stroke-width="1"/><circle cx="114.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="114.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="106.8" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="87.0" r="1.6" fill="#6C6371"/><circle cx="6.0" cy="60.0" r="1.6" fill="#6C6371"/><circle cx="13.2" cy="33.0" r="1.6" fill="#6C6371"/><circle cx="33.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="60.0" cy="6.0" r="1.6" fill="#6C6371"/><circle cx="87.0" cy="13.2" r="1.6" fill="#6C6371"/><circle cx="106.8" cy="33.0" r="1.6" fill="#6C6371"/></svg></span><figcaption><div style="font:400 20px 'Geist'">[Имя Фамилия]</div><div style="margin-top:6px;font:400 14px 'Geist';color:#5A515F">Инженер экспозиции</div></figcaption></figure>
+  </div>
+</section>
+<section id="partners" style="padding:72px 32px;border-top:1px solid #D4CCD1">
+  <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6C6371;margin-bottom:28px">Партнёры и&nbsp;проекты</div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#D4CCD1;border:1px solid #D4CCD1"><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Департамент культуры города Москвы<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Культура Москвы<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Мосбилет<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Роскосмос<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">ТАСС<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Культура. Гранты России<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Лица Победы<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span><span style="min-height:96px;padding:18px;background:#EDE8EB;display:flex;align-items:center;justify-content:center;text-align:center;font:400 15px/1.3 'Geist';color:#5A515F">Кадровый центр Департамента культуры<br><span style="font:400 10px 'Geist';color:#877D8A">[логотип]</span></span>
+  </div>
+</section>
+<div id="foot"><dc-import name="Footer" hint-size="100%,600px"></dc-import></div>
+
+<sc-if value="{{showCookie}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="Куки" style="position:fixed;left:24px;bottom:24px;z-index:40;width:min(400px,calc(100vw - 48px));border-radius:16px;background:rgba(248,245,247,.94);backdrop-filter:blur(18px);border:1px solid #C9C0C6;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+  <div style="display:flex;align-items:center;gap:14px">
+    <div style="display:flex;flex:none">
+      <img src="/_blob/4c8acbb45cf7da824768a0b8e2bd686c" alt="Белка" style="width:56px;height:56px;border-radius:30%;border:2px solid {{accent}};object-fit:cover">
+      <img src="/_blob/1605da6bd00de030c1f1609b79ae597b" alt="Стрелка" style="width:56px;height:56px;border-radius:30%;border:2px solid #C9C0C6;object-fit:cover;margin-left:-14px">
+    </div>
+    <div>
+      <div style="font:500 10px 'Geist';letter-spacing:.06em;color:{{accent}};text-transform:uppercase">Белка и&nbsp;Стрелка на&nbsp;связи</div>
+      <div style="margin-top:4px;font:500 17px/1.2 'Geist'">Можно мы&nbsp;возьмём куки?</div>
+    </div>
+  </div>
+  <p style="margin:0;font:400 14px/1.5 'Geist';color:#4D4552">Они помогают сайту помнить твой билет, маршрут и&nbsp;прогресс в&nbsp;паспорте. Без них останется только самое нужное для работы сайта. <a href="#foot" style="color:#141216;text-decoration:underline">Подробнее</a></p>
+  <div style="display:flex;gap:8px">
+    <button type="button" onClick="{{acceptCookie}}" style="flex:1;height:46px;border-radius:10px;border:0;background:{{accent}};color:#EDE8EB;font:600 13px 'Geist';text-transform:uppercase;cursor:pointer">Принять все</button>
+    <button type="button" onClick="{{acceptCookie}}" style="flex:1;height:46px;border-radius:10px;border:1px solid #BDB3BA;background:none;color:#141216;font:500 13px 'Geist';text-transform:uppercase;cursor:pointer">Только нужные</button>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#141216"]},"$preview":{"width":1440,"height":10400}}'>
+const SLIDES = [{"k": "Новая программа · 14–30 декабря", "t": "Космическая ёлка: миссия «Новый год»", "x": "Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.", "h": "Excursion.dc.html", "c": "Забронировать", "img": "/_blob/02e70aa32034108e6ea7f03e308e4b93", "pos": "40% 50%"}, {"k": "Бесплатно · каждая третья неделя месяца", "t": "Московская музейная неделя", "x": "Вход в музей и Дом-музей Королёва по бесплатным билетам. Оформите их заранее в «Мосбилете».", "h": "Tickets.dc.html#free", "c": "Как попасть", "img": "/_blob/70bf66250c26f59a2984fdc1f9818395", "pos": "50% 50%"}, {"k": "Планетарий · новинка 12+", "t": "«Гайя Генезис»", "x": "Первый полёт человека от первого лица: иммерсивный фильм к 65-летию полёта Гагарина.", "h": "Event.dc.html", "c": "Сеансы и билеты", "img": "/_blob/2eeb5973c3a869ffbdd98f63116e71de", "pos": "50% 55%"}, {"k": "Важно · 28 декабря", "t": "Технический день", "x": "В понедельник, 28 декабря, музей не работает. Весь график на декабрь — в новостях.", "h": "News.dc.html", "c": "График работы", "img": "/_blob/5a211ab7edd9f3ea71be1ab6c0dc1976", "pos": "50% 50%"}];
+class Component extends DCLogic {
+  componentDidMount() {
+    this.onTone = () => { try { const hit = document.elementsFromPoint(60, 50).find(n => n.dataset && n.dataset.tone); const light = !!hit && hit.dataset.tone === 'light'; if (light !== !!(this.state || {}).navLight) this.setState({ navLight: light }); } catch (e) {} };
+    document.addEventListener('scroll', this.onTone, true); window.addEventListener('scroll', this.onTone); this.onTone();
+    this.slideT = setInterval(() => { if (!this.hold) this.setState({ slide: (((this.state || {}).slide || 0) + 1) % SLIDES.length }); }, 7000);
+    if (this.__cdm) this.__cdm();
+  }
+  componentWillUnmount() { clearInterval(this.slideT); document.removeEventListener('scroll', this.onTone, true); window.removeEventListener('scroll', this.onTone); if (this.__cwu) this.__cwu(); }
+  renderVals() {
+    const _d = new Date().getDay(); const todayTill = _d === 1 ? 'Сегодня выходной' : 'Сегодня до ' + ((_d === 4 || _d === 6) ? '21:00' : '19:00');
+    const dark = '#F2EEF0', light = '#2A252E';
+    const st=this.state||{};
+    const news=[{tag:'Музей',title:'[Новость: изменение графика работы]'},{tag:'Выставка',title:'[Новость: открытие выставки]'},{tag:'Детям',title:'[Новость: программа на каникулы]'},{tag:'Наука',title:'[Новость: лекция или встреча с космонавтом]'}];
+    const navLight = !!(this.state || {}).navLight;
+    return {
+      todayTill,
+      slides: SLIDES.map((x, i) => { const on = i === (st.slide || 0); return { img: x.img, alt: x.t, pos: x.pos, op: on ? 1 : 0, hid: String(!on), sc: on ? 1.06 : 1 }; }),
+      slideKick: SLIDES[st.slide || 0].k, slideTitle: SLIDES[st.slide || 0].t, slideText: SLIDES[st.slide || 0].x, slideHref: SLIDES[st.slide || 0].h, slideCta: SLIDES[st.slide || 0].c,
+      slideNum: String((st.slide || 0) + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0'),
+      dots: SLIDES.map((_, i) => ({ w: i === (st.slide || 0) ? 36 : 14, bg: i === (st.slide || 0) ? (this.props.accent ?? '#FF4F36') : '#BDB3BA' })),
+      prevSlide: () => { this.hold = true; this.setState({ slide: ((st.slide || 0) - 1 + SLIDES.length) % SLIDES.length }); },
+      nextSlide: () => { this.hold = true; this.setState({ slide: ((st.slide || 0) + 1) % SLIDES.length }); },
+
+      navBg: navLight ? 'rgba(255,255,255,.42)' : 'rgba(255,255,255,.15)', navFg: navLight ? '#282828' : '#141216', navLine: navLight ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.18)',
+      menuOpen: !!st.menuOpen,
+      showCookie: !st.cookieDone,
+      acceptCookie: () => this.setState({ cookieDone: true }),
+      news,
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      accent: this.props.accent ?? '#FF4F36',
+      items: [
+        { name: 'Спутник ПС-1', inv: 'Гик 26', hall: 'Утро космической эры', year: '1957', img: '/_blob/02e70aa32034108e6ea7f03e308e4b93', bg: dark, fit: 'cover', href: 'Sputnik.dc.html' },
+        { name: '«Восток»', inv: 'Вс 882/1', hall: 'Утро космической эры', year: '1961', img: '/_blob/2eeb5973c3a869ffbdd98f63116e71de', bg: dark, fit: 'cover', href: 'Vostok.dc.html' },
+        { name: '«Луноход-1»', inv: 'Кп 1101', hall: 'Исследования Луны и планет', year: '1970', img: '/_blob/15002046693a92e85994acc419a35128', bg: dark, fit: 'cover' },
+        { name: '«Марс-3»', inv: 'Вс 670', hall: 'Исследования Луны и планет', year: '1971', img: '/_blob/51c7234f2533706330a1dc618ada010c', bg: dark, fit: 'cover' },
+        { name: 'Станция «Мир»', inv: 'Вс 2724', hall: 'Космический дом на орбите', year: '1986', img: '/_blob/70bf66250c26f59a2984fdc1f9818395', bg: dark, fit: 'contain' },
+        { name: 'МКС', inv: 'Кп 3748', hall: 'Международное сотрудничество', year: '—', img: '/_blob/706a1ce69f0d76b841803639df47c06e', bg: dark, fit: 'cover' }
+      ].map(it => ({ ...it, href: it.href || '#items', link: it.href ? 'История экспоната →' : 'Страница скоро', linkColor: it.href ? (this.props.accent ?? '#FF4F36') : '#6C6371' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

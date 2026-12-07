@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Образование — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+@font-face{font-family:'Plex';src:url(/_blob/1e89dc4cac31afab2ace3cdd911e2c84) format('truetype');font-weight:400}
+@font-face{font-family:'Plex';src:url(/_blob/121b967f2faeffebc0e9afc74d15a171) format('truetype');font-weight:500}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button,input,textarea,select{font-family:inherit}
+@keyframes sig{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+<div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="" hint-size="100%,80px"></dc-import></div>
+
+<section data-tone="light" style="position:relative;min-height:720px;margin-top:-80px;overflow:hidden;background:#ECE7EA;color:#141216;background-image:linear-gradient(rgba(20,18,22,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,18,22,.05) 1px,transparent 1px);background-size:32px 32px">
+  <svg viewBox="0 0 700 620" width="700" height="620" aria-hidden="true" style="position:absolute;right:-40px;top:40px"><g fill="none" stroke="#141216" stroke-opacity=".55" stroke-width="1">
+  <path d="M350 60 L380 150 L380 470 L320 470 L320 150 Z"/><path d="M320 150 H380 M320 210 H380 M320 400 H380"/>
+  <path d="M320 470 L280 540 H320 M380 470 L420 540 H380"/><path d="M335 470 L340 520 H360 L365 470"/>
+  <path d="M440 60 V540" stroke-dasharray="2 4"/><path d="M432 60 H448 M432 540 H448"/>
+  <path d="M250 150 H310" /><circle cx="250" cy="150" r="3" fill="#141216"/>
+  <circle cx="350" cy="300" r="190" stroke-dasharray="1 6"/><ellipse cx="350" cy="300" rx="300" ry="90" stroke-opacity=".3"/>
+</g><g font-family="Plex" font-size="12" fill="#141216" fill-opacity=".7"><text x="452" y="304">L</text><text x="160" y="146">головной обтекатель</text><text x="24" y="604">ЛИСТ 1 · СХЕМА РАКЕТЫ · УЧЕБНЫЙ ЧЕРТЁЖ</text></g></svg>
+  <div style="position:relative;padding:190px 32px 64px;max-width:760px;display:flex;flex-direction:column;gap:22px">
+    <div style="display:flex;align-items:center;gap:14px;font:400 13px 'Geist Mono';color:#5A515F"><span style="color:#141216">Образование</span><span style="width:24px;height:1px;background:#BDB3BA"></span><span>для школ, семей и&nbsp;учителей</span></div>
+    <h1 style="margin:0;font:300 104px/.9 'Geist';letter-spacing:-.055em">Учиться под&nbsp;ракетой</h1>
+    <p style="margin:0;max-width:520px;font:400 19px/1.5 'Geist';color:#3A3440">Исследования в&nbsp;экспозиции, музейные уроки, олимпиады и&nbsp;встречи с&nbsp;космонавтами. Выберите, кто вы&nbsp;— покажем ваше.</p>
+    <div role="tablist" aria-label="Для кого" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+      <sc-for list="{{auds}}" as="a" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{a.on}}" onClick="{{a.pick}}" style="height:48px;padding:0 20px;border-radius:4px;border:1px solid {{a.bd}};background:{{a.bg}};color:{{a.fg}};cursor:pointer;font:500 15px 'Geist'">{{a.l}}</button></sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:90px 32px 40px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px"><h2 style="margin:0;font:300 64px/1 'Geist';letter-spacing:-.045em">{{audTitle}}</h2><span style="font:400 14px 'Geist Mono';color:#8A8190">{{count}}</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+    <sc-for list="{{progs}}" as="p" hint-placeholder-count="6"><a href="#form" style="display:flex;flex-direction:column;gap:14px;min-height:200px;padding:22px;border:1px solid #2A262C;border-radius:4px;background:#141318"><span style="display:flex;justify-content:space-between;font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190;padding-bottom:10px;border-bottom:1px solid #2A262C"><span>{{p.k}}</span><span>{{p.n}}</span></span><span style="font:300 26px/1.12 'Geist';letter-spacing:-.02em;color:#E6DFE4">{{p.t}}</span><span style="font:400 14px/1.5 'Geist';color:#A399A8">{{p.d}}</span><span style="margin-top:auto;font:500 14px 'Geist';color:{{accent}}">{{p.cta}} →</span></a></sc-for>
+  </div>
+  <p style="margin:20px 0 0;font:400 14px/1.5 'Geist';color:#6B6270">Программы — с&nbsp;сайта музея. Возраст, длительность и&nbsp;привязка к&nbsp;предметам придут из&nbsp;админки.</p>
+</section>
+
+<section id="form" style="padding:80px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+  <div style="flex:1 1 400px;display:flex;flex-direction:column;gap:18px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:{{accent}}">Одна заявка на&nbsp;всё</span><h2 style="margin:0;font:300 54px/1 'Geist';letter-spacing:-.04em">Привести класс</h2><p style="margin:0;max-width:440px;font:400 17px/1.55 'Geist';color:#A399A8">Выберите программу или оставьте поле пустым&nbsp;— методист подберёт по&nbsp;возрасту и&nbsp;теме урока и&nbsp;перезвонит, чтобы согласовать дату.</p></div>
+  <div style="flex:1 1 560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#A399A8">Школа<input placeholder="" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:#16151A;color:#E6DFE4;font:400 16px 'Geist'"></label><label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#A399A8">Класс<input placeholder="" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:#16151A;color:#E6DFE4;font:400 16px 'Geist'"></label><label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#A399A8">Программа<input placeholder="Подберите сами" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:#16151A;color:#E6DFE4;font:400 16px 'Geist'"></label><label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#A399A8">Желаемая дата<input placeholder="" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:#16151A;color:#E6DFE4;font:400 16px 'Geist'"></label><label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#A399A8">Телефон или e-mail<input placeholder="" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:#16151A;color:#E6DFE4;font:400 16px 'Geist'"></label>
+    <button type="button" style="grid-column:1/-1;height:56px;border-radius:4px;border:0;background:{{accent}};color:#101214;font:600 15px 'Geist';cursor:pointer">Отправить заявку</button>
+  </div>
+</section>
+
+<section style="padding:80px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px">
+  <div style="display:flex;flex-direction:column;gap:28px"><h2 style="margin:0;font:300 54px/1 'Geist';letter-spacing:-.04em">Методисты</h2>
+    <div style="display:flex;gap:22px;align-items:center"><span style="position:relative;display:block;width:110px;height:110px;flex:none"><svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true" style="position:absolute;inset:0"><circle cx="60" cy="60" r="58" fill="none" stroke="#3D3740" stroke-width="2"/><circle cx="60" cy="60" r="45" fill="none" stroke="#3D3740" stroke-width="1"/><circle cx="114.0" cy="60.0" r="2.2" fill="#3D3740"/><circle cx="106.8" cy="87.0" r="2.2" fill="#3D3740"/><circle cx="87.0" cy="106.8" r="2.2" fill="#3D3740"/><circle cx="60.0" cy="114.0" r="2.2" fill="#3D3740"/><circle cx="33.0" cy="106.8" r="2.2" fill="#3D3740"/><circle cx="13.2" cy="87.0" r="2.2" fill="#3D3740"/><circle cx="6.0" cy="60.0" r="2.2" fill="#3D3740"/><circle cx="13.2" cy="33.0" r="2.2" fill="#3D3740"/><circle cx="33.0" cy="13.2" r="2.2" fill="#3D3740"/><circle cx="60.0" cy="6.0" r="2.2" fill="#3D3740"/><circle cx="87.0" cy="13.2" r="2.2" fill="#3D3740"/><circle cx="106.8" cy="33.0" r="2.2" fill="#3D3740"/></svg><span style="position:absolute;inset:14%;border-radius:50%;background:#1E1C21;display:grid;place-items:center;font:300 27px 'Geist';color:#A399A8">АХ</span></span><div style="display:flex;flex-direction:column;gap:6px"><span style="font:400 21px 'Geist'">Анна Храброва</span><span style="font:400 14px/1.5 'Geist';color:#A399A8">Заместитель заведующего отделом научно-методической работы, главный методист. Разработчик детских музейно-образовательных программ.</span></div></div>
+    <div style="display:flex;gap:22px;align-items:center"><span style="position:relative;display:block;width:110px;height:110px;flex:none"><svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true" style="position:absolute;inset:0"><circle cx="60" cy="60" r="58" fill="none" stroke="#3D3740" stroke-width="2"/><circle cx="60" cy="60" r="45" fill="none" stroke="#3D3740" stroke-width="1"/><circle cx="114.0" cy="60.0" r="2.2" fill="#3D3740"/><circle cx="106.8" cy="87.0" r="2.2" fill="#3D3740"/><circle cx="87.0" cy="106.8" r="2.2" fill="#3D3740"/><circle cx="60.0" cy="114.0" r="2.2" fill="#3D3740"/><circle cx="33.0" cy="106.8" r="2.2" fill="#3D3740"/><circle cx="13.2" cy="87.0" r="2.2" fill="#3D3740"/><circle cx="6.0" cy="60.0" r="2.2" fill="#3D3740"/><circle cx="13.2" cy="33.0" r="2.2" fill="#3D3740"/><circle cx="33.0" cy="13.2" r="2.2" fill="#3D3740"/><circle cx="60.0" cy="6.0" r="2.2" fill="#3D3740"/><circle cx="87.0" cy="13.2" r="2.2" fill="#3D3740"/><circle cx="106.8" cy="33.0" r="2.2" fill="#3D3740"/></svg><span style="position:absolute;inset:14%;border-radius:50%;background:#1E1C21;display:grid;place-items:center;font:300 27px 'Geist';color:#A399A8">ЛЛ</span></span><div style="display:flex;flex-direction:column;gap:6px"><span style="font:400 21px 'Geist'">Людмила Лакиза</span><span style="font:400 14px/1.5 'Geist';color:#A399A8">Заведующий отделом научной популяризации. Магистр факультета космических исследований МГУ, разработчик экскурсий и&nbsp;интерактивных программ.</span></div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0 0 12px;font:300 54px/1 'Geist';letter-spacing:-.04em">Что говорят школы</h2>
+    <div style="padding:18px 20px;border:1px solid #2A262C;border-radius:4px;display:flex;flex-direction:column;gap:10px"><span style="display:flex;justify-content:space-between;font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190"><span>Школа № 2094</span><span>Клятва кадетов</span></span><span style="font:300 24px/1.25 'Geist';letter-spacing:-.01em">«Мероприятие было продумано до&nbsp;мелочей!»</span></div><div style="padding:18px 20px;border:1px solid #2A262C;border-radius:4px;display:flex;flex-direction:column;gap:10px"><span style="display:flex;justify-content:space-between;font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190"><span>Школа № 2123</span><span>«Движение Первых»</span></span><span style="font:300 24px/1.25 'Geist';letter-spacing:-.01em">«Остались очень и&nbsp;очень довольны!»</span></div><div style="padding:18px 20px;border:1px solid #2A262C;border-radius:4px;display:flex;flex-direction:column;gap:10px"><span style="display:flex;justify-content:space-between;font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190"><span>Школа № 1552</span><span>«МИР»</span></span><span style="font:300 24px/1.25 'Geist';letter-spacing:-.01em">«…с&nbsp;успехом защитили свои первые исследования»</span></div>
+  </div>
+</section>
+<p style="margin:0;padding:0 32px 100px;font:400 13px 'Geist';color:#6B6270">Фото методистов — по&nbsp;согласию музея; пока иллюминаторы с&nbsp;инициалами. Отзывы — короткие выдержки с&nbsp;сайта музея.</p>
+<footer style="padding:28px 32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:400 13px 'Geist';color:#8A8190">
+  <span>Музей космонавтики · Проспект Мира, 111 · +7&nbsp;499&nbsp;750-23-00</span><span>Концепт · студия Perasperadastra</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"audience":{"editor":"select","default":"teacher","options":["teacher","classes","events","family","online"]},"$preview":{"width":1440,"height":2600}}'>
+const AUD = [["teacher", "Учителю", [["«Учебный день в музее»", "Урок в экспозиции", "Учитель проводит занятие в залах музея"], ["Музейные уроки", "В музее · онлайн", "Например, «Начальные сведения из стереометрии»"], ["«МИР: музейная исследовательская работа»", "Исследование", "Школьник изучает экспонаты и защищает работу на музейной конференции"], ["Олимпиада «Музеи. Парки. Усадьбы»", "Олимпиада", "Для дошкольников и школьников"], ["Экскурсии по возрастам", "Экскурсия", "Обзорные и тематические программы"]]], ["classes", "Космическим классам", [["Посвящение в космические классы", "Церемония", "На экспозиции музея"], ["«Мой наставник — космонавт»", "Встреча", "С Героями России и Советского Союза"], ["«Встреча с лидером»", "Встреча", "С лидерами мнений и представителями профильных профессий"], ["Учебный день для предпрофессиональных классов", "Урок в экспозиции", ""], ["Инженерная экскурсия «Мама, я технарь!»", "Экскурсия", ""], ["Трансляции запусков «Союзов»", "Трансляция", "Старт экипажа в реальном времени в стенах музея"]]], ["events", "Организаторам", [["Посвящение в «Орлята России» и «Движение Первых»", "Церемония", "Площадка, оборудование и сопровождение"], ["Клятва кадетов и посвящение в юнармейцы", "Церемония", ""]]], ["family", "Семьям", [["Детские мастер-классы", "Мастер-класс", ""], ["«Играй в Москву: Созвездие шифров»", "Семейный маршрут", "С Музеем криптографии и RUSSPASS"], ["«Увидеть космос на Земле»", "Инклюзия", "Для незрячих и слабовидящих детей, с тактильными сборно-разборными экспонатами"]]], ["online", "Онлайн", [["3D-модель станции «Марс-2»", "3D", ""], ["«Музейно-образовательный модулятор»", "Платформа", "Электронная образовательная платформа музея"], ["«Урок в музее»", "Видео", "Видеофрагменты уроков"], ["Шоу «Они среди нас»", "Шоу", "О профессиях покорителей космоса"], ["«Космический урок 2.0. Перезагрузка»", "Шоу", "С «Роскосмосом» и прямым подключением к МКС"], ["История космонавтики в почтовых марках", "Проект", ""]]]];
+const CTA = { teacher: 'Записать класс', classes: 'Оставить заявку', events: 'Запросить площадку', family: 'Записаться', online: 'Открыть' };
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {}; const a = st.a || this.props.audience || 'teacher'; const cur = AUD.find(x => x[0] === a) || AUD[0];
+    const n = cur[2].length; const w = (n % 10 === 1 && n % 100 !== 11) ? 'программа' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'программы' : 'программ';
+    return { accent: this.props.accent ?? '#FF4F36', audTitle: cur[1], count: n + ' ' + w,
+      auds: AUD.map(([k, l]) => { const on = k === a; return { l, on: String(on), bg: on ? '#141216' : 'transparent', fg: on ? '#ECE7EA' : '#141216', bd: on ? '#141216' : '#BDB3BA', pick: () => this.setState({ a: k }) }; }),
+      progs: cur[2].map(([t, k, d], i) => ({ t, k, d, n: String(i + 1).padStart(2, '0'), cta: CTA[cur[0]] })) };
+  }
+}
+</script>
+</body>
+</html>

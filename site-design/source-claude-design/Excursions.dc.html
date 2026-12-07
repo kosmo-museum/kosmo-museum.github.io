@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Экскурсии — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+button,input,textarea,select{font-family:inherit}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+  <div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="excursions" hint-size="100%,80px"></dc-import></div>
+
+  <section style="padding:72px 32px 40px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:760px"><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190;color:{{accent}}">Экскурсии и программы</div><h1 style="margin:0;font:300 clamp(58px,7.2vw,112px)/.88 'Geist';letter-spacing:-.05em">С экскурсоводом по&nbsp;залам</h1></div>
+    <div role="group" aria-label="Для кого" style="display:flex;gap:24px;font:400 17px 'Geist'"><sc-for list="{{auds}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="padding:0 0 8px;border:0;border-bottom:1px solid {{a.bd}};background:none;color:{{a.fg}};cursor:pointer;font:inherit">{{a.l}}</button></sc-for></div>
+  </section>
+
+  <section style="padding:0 32px 32px">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2A262C;border:1px solid #2A262C;border-radius:4px;overflow:hidden">
+      <a href="#" style="padding:24px;background:#101214;display:flex;flex-direction:column;gap:6px"><span style="font:400 19px 'Geist'">Индивидуально</span><span style="font:400 14px 'Geist';color:#A399A8">Сборная группа или экскурсия только для вас →</span></a>
+      <a href="#" style="padding:24px;background:#101214;display:flex;flex-direction:column;gap:6px"><span style="font:400 19px 'Geist'">Группой</span><span style="font:400 14px 'Geist';color:#A399A8">Своя группа, удобная дата и время →</span></a>
+      <a href="#school" style="padding:24px;background:#101214;display:flex;flex-direction:column;gap:6px"><span style="font:400 19px 'Geist'">Школе</span><span style="font:400 14px 'Geist';color:#A399A8">Заявка от учителя, программы по возрастам →</span></a>
+    </div>
+  </section>
+
+  <section style="padding:24px 32px 110px">
+    <sc-for list="{{progs}}" as="p" hint-placeholder-count="6">
+      <a href="{{p.href}}" style="display:grid;grid-template-columns:320px minmax(0,1fr) 220px;gap:40px;align-items:center;padding:28px 0;border-top:1px solid #2A262C">
+        <span style="position:relative;display:block;height:200px;border-radius:4px;overflow:hidden;background:#07080A"><img src="{{p.img}}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:{{p.pos}};filter:{{p.filt}};display:block"></span>
+        <span style="display:flex;flex-direction:column;gap:12px"><span style="font:400 14px 'Geist';color:{{p.kc}}">{{p.k}}</span><span style="font:300 36px/1.08 'Geist';letter-spacing:-.02em">{{p.t}}</span><span style="max-width:620px;font:400 16px/1.55 'Geist';color:#A399A8">{{p.d}}</span><span style="font:400 14px 'Geist';color:#6B6270">{{p.audL}}</span></span>
+        <span style="justify-self:end;font:500 15px 'Geist';color:{{accent}}">Даты и&nbsp;запись →</span>
+      </a>
+    </sc-for>
+    <p style="margin:24px 0 0;font:400 14px/1.5 'Geist';color:#8A8190">Длительность, возраст и&nbsp;цены у&nbsp;каждой программы свои&nbsp;— они на&nbsp;странице программы и&nbsp;подтягиваются из&nbsp;админки. Описания и&nbsp;разметка «для кого» черновые, сверить с&nbsp;отделом экскурсий.</p>
+  </section>
+
+  <section id="school" data-tone="light" style="background:#E6DFE4;color:#101214;padding:110px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:18px"><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190;color:#55554F">Для учителей</div><h2 style="margin:0;font:300 54px/1 'Geist';letter-spacing:-.04em">Привести класс</h2><p style="margin:0;max-width:460px;font:400 17px/1.55 'Geist';color:#4A444E">Оставьте заявку&nbsp;— сотрудник музея подберёт программу по&nbsp;возрасту и&nbsp;теме урока и&nbsp;перезвонит, чтобы согласовать дату.</p></div>
+    <div style="flex:1 1 520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#4A444E">Школа<input style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #BDB3BA;background:#F2EDF0;font:400 16px 'Geist'"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#4A444E">Класс<input style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #BDB3BA;background:#F2EDF0;font:400 16px 'Geist'"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#4A444E">Сколько человек<input inputmode="numeric" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #BDB3BA;background:#F2EDF0;font:400 16px 'Geist'"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#4A444E">Желаемая дата<input type="date" style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #BDB3BA;background:#F2EDF0;font:400 16px 'Geist'"></label>
+      <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font:400 13px 'Geist';color:#4A444E">Телефон или e-mail<input style="height:50px;padding:0 14px;border-radius:4px;border:1px solid #BDB3BA;background:#F2EDF0;font:400 16px 'Geist'"></label>
+      <button type="button" style="grid-column:1/-1;height:56px;border-radius:4px;border:0;background:#101214;color:#E6DFE4;font:600 15px 'Geist';cursor:pointer">Отправить заявку</button>
+    </div>
+  </section>
+  <footer style="padding:28px 32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:400 13px 'Geist';color:#8A8190">
+    <span>Музей космонавтики · Проспект Мира, 111 · +7&nbsp;499&nbsp;750-23-00</span><span>Концепт · студия Perasperadastra</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"audience":{"editor":"select","default":"all","options":["all","adult","family","school"]},"$preview":{"width":1440,"height":3600}}'>
+const PR = [{"t": "Обзорная экскурсия", "k": "Обзорная", "aud": ["adult", "family", "school"], "img": "/_blob/70bf66250c26f59a2984fdc1f9818395", "d": "Главные залы и экспонаты: от первого спутника до станции «Мир». Лучший старт, если вы в музее впервые.", "href": "Excursion.dc.html", "por": false}, {"t": "Навстречу звёздам: герои и открытия", "k": "Тематическая", "aud": ["adult", "school"], "img": "/_blob/7ba66a1b69d1da3b16944eb0365ab2c5", "d": "Истории людей, которые открыли космос: конструкторы, космонавты, инженеры.", "href": "Excursion.dc.html", "por": false}, {"t": "Первая космическая", "k": "Тематическая", "aud": ["school"], "img": "/_blob/02e70aa32034108e6ea7f03e308e4b93", "d": "Как работает ракета и что такое первая космическая скорость — на примерах из экспозиции.", "href": "Excursion.dc.html", "por": false}, {"t": "Космос возможностей", "k": "Тематическая", "aud": ["school"], "img": "/_blob/15002046693a92e85994acc419a35128", "d": "Профессии космической отрасли сегодня: кто делает спутники, ракеты и станции.", "href": "Excursion.dc.html", "por": false}, {"t": "Семейная экскурсия", "k": "Для семей", "aud": ["family"], "img": "/_blob/88c44f989c5a9ec047758b58400e2cb5", "d": "Маршрут для взрослых и детей вместе: с вопросами, заданиями и интерактивом.", "href": "Excursion.dc.html", "por": false}, {"t": "Профессия: инженер", "k": "Профориентация", "aud": ["school"], "img": "/_blob/6aecb3573638c3980aee241868bd83b7", "d": "Как придумывают и испытывают космическую технику. Для старшеклассников.", "href": "Excursion.dc.html", "por": false}, {"t": "Космическая ёлка: миссия «Новый год»", "k": "Сезонная · 14–30 декабря", "aud": ["family", "school"], "img": "/_blob/02e70aa32034108e6ea7f03e308e4b93", "d": "Новогодняя программа в экспозиции для детей 6+. 60 минут, группа до 20 человек.", "href": "Excursion.dc.html", "por": false}, {"t": "Сборные экскурсии", "k": "По расписанию", "aud": ["adult", "family"], "img": "/_blob/5a211ab7edd9f3ea71be1ab6c0dc1976", "d": "Если вас один или двое: присоединяйтесь к группе в назначенное время, билет — на одного.", "href": "Excursion.dc.html", "por": false}, {"t": "Мемориальный дом-музей академика С. П. Королёва", "k": "Филиал", "aud": ["adult", "school"], "img": "/_blob/37c54fa07238a8dbcedaaa1575d7a3b3", "d": "Дом, где жил и работал Главный конструктор. Отдельный билет и своё расписание.", "href": "Excursion.dc.html", "por": true}];
+const AUD = [["all", "Все"], ["adult", "Взрослым"], ["family", "С детьми"], ["school", "Школам и группам"]];
+const AUDL = { adult: 'Взрослым', family: 'С детьми', school: 'Школам' };
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {}; const accent = this.props.accent ?? '#FF4F36'; const a = st.a || this.props.audience || 'all';
+    return { accent,
+      auds: AUD.map(([k, l]) => ({ l, on: String(k === a), fg: k === a ? '#E6DFE4' : '#8A8190', bd: k === a ? '#E6DFE4' : 'transparent', pick: () => this.setState({ a: k }) })),
+      progs: PR.filter(p => a === 'all' || p.aud.includes(a)).map(p => ({ ...p, kc: p.k.startsWith('Сезонная') ? accent : '#8A8190', audL: p.aud.map(x => AUDL[x]).join(' · '), pos: p.por ? 'center 20%' : 'center', filt: p.por ? 'grayscale(1) contrast(1.05)' : 'none' })) };
+  }
+}
+</script>
+</body>
+</html>

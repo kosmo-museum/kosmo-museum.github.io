@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Билеты — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.75}
+button{font-family:inherit}
+summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+  <div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="visit" hint-size="100%,80px"></dc-import></div>
+
+  <section style="padding:40px 32px 32px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190"><a href="Main.dc.html">Главная</a> / Билеты</div>
+      <h1 style="margin:16px 0 0;font:300 56px/1 'Geist';letter-spacing:-.04em">Билеты</h1>
+    </div>
+    <p style="margin:0;max-width:440px;font:400 16px/1.5 'Geist';color:#C8C2CF">Соберите визит здесь, а&nbsp;оплатите на&nbsp;mos.ru в&nbsp;сервисе «Мосбилет»&nbsp;— музей продаёт билеты через него.</p>
+  </section>
+
+  <section id="buy" style="padding:0 32px 120px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+    <div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <div style="padding:28px;border-radius:6px;border:1px solid #2A262C;background:#16151A">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px"><h2 style="margin:0;font:300 30px 'Geist';letter-spacing:-.02em"><span style="font:400 12px 'Geist Mono';color:{{accent}};margin-right:14px">01</span>Когда</h2><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Ближайшие 7 дней</span></div>
+        <div role="group" aria-label="День визита" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+            <button type="button" onClick="{{d.pick}}" disabled="{{d.off}}" aria-pressed="{{d.on}}" style="min-height:92px;padding:12px 10px;border-radius:4px;border:1px solid {{d.bd}};background:{{d.bg}};color:{{d.fg}};cursor:{{d.cur}};display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left">
+              <span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase">{{d.wd}}</span>
+              <span style="font:300 28px/1 'Geist';letter-spacing:-.03em">{{d.num}}</span>
+              <span style="font:500 10px 'Geist';text-transform:uppercase">{{d.note}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding:28px;border-radius:6px;border:1px solid #2A262C;background:#16151A">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px"><h2 style="margin:0;font:300 30px 'Geist';letter-spacing:-.02em"><span style="font:400 12px 'Geist Mono';color:{{accent}};margin-right:14px">02</span>Что посмотреть</h2><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Можно несколько</span></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <sc-for list="{{things}}" as="t" hint-placeholder-count="6">
+            <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height:120px;padding:18px;border-radius:4px;border:1px solid {{t.bd}};background:{{t.bg}};color:#E6DFE4;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:left">
+              <span style="display:flex;justify-content:space-between;width:100%;gap:12px"><span style="font:500 19px/1.2 'Geist'">{{t.name}}</span><span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:4px;border:1.5px solid {{t.bd}};background:{{t.box}};color:#101214;display:grid;place-items:center;font:700 12px 'Geist'">{{t.mark}}</span></span>
+              <span style="font:400 13px/1.4 'Geist';color:#A399A8">{{t.desc}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding:28px;border-radius:6px;border:1px solid #2A262C;background:#16151A">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h2 style="margin:0;font:300 30px 'Geist';letter-spacing:-.02em"><span style="font:400 12px 'Geist Mono';color:{{accent}};margin-right:14px">03</span>Кто идёт</h2><a href="#free" style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Все льготы →</a></div>
+        <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #24212A">
+            <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font:500 18px 'Geist'">{{p.name}}</span><span style="font:400 12px 'Geist Mono';color:#A399A8">{{p.price}}</span></span>
+            <button type="button" onClick="{{p.dec}}" aria-label="Убрать: {{p.name}}" style="width:44px;height:44px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:400 20px 'Geist'">−</button>
+            <span style="width:28px;text-align:center;font:500 20px 'Geist'">{{p.n}}</span>
+            <button type="button" onClick="{{p.inc}}" aria-label="Добавить: {{p.name}}" style="width:44px;height:44px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:400 20px 'Geist'">+</button>
+          </div>
+        </sc-for>
+        <p style="margin:14px 0 0;font:400 11px 'Geist Mono';color:#8A8190">Цены кассы «Мосбилета» на&nbsp;14.11.2026&nbsp;— сверить перед запуском</p>
+      </div>
+    </div>
+
+    <aside aria-label="Ваш визит" style="flex:1 1 340px;position:sticky;top:96px;padding:28px;border-radius:6px;background:#E6DFE4;color:#101214;display:flex;flex-direction:column;gap:18px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6B6270">Ваш визит</div>
+      <div style="font:300 34px/1 'Geist';letter-spacing:-.03em">{{sumDay}}</div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{sumLines}}" as="s" hint-placeholder-count="3">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #CBC2CA;font:400 15px 'Geist'"><span>{{s.l}}</span><span style="font:400 13px 'Geist Mono'">{{s.r}}</span></div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;padding:14px 0 0;border-top:1.5px solid #101214;font:600 18px 'Geist'"><span>Входные билеты</span><span>{{total}}</span></div>
+      </div>
+      <a href="https://bilet.mos.ru" style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:4px;background:{{accent}};color:#101214;font:600 14px 'Geist';text-transform:uppercase">Оплатить на&nbsp;mos.ru<span>↗</span></a>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font:400 13px/1.45 'Geist';color:#3D3740">
+        <li style="display:flex;gap:10px"><span style="font:500 11px 'Geist Mono';color:#C23A22">1</span>Откроется «Мосбилет» с&nbsp;этим событием&nbsp;— выберите тот&nbsp;же день и&nbsp;категории.</li>
+        <li style="display:flex;gap:10px"><span style="font:500 11px 'Geist Mono';color:#C23A22">2</span>Войдите через mos.ru&nbsp;— с&nbsp;полной или стандартной учётной записью личные данные заново вводить не&nbsp;нужно.</li>
+        <li style="display:flex;gap:10px"><span style="font:500 11px 'Geist Mono';color:#C23A22">3</span>Билет придёт [КУДА&nbsp;— СВЕРИТЬ]. На&nbsp;входе покажите QR-код.</li>
+      </ol>
+      <sc-if value="{{hasExtras}}" hint-placeholder-val="{{ false }}">
+        <div style="padding:14px;border-radius:4px;background:#DDD5DB;font:400 13px/1.45 'Geist';color:#3D3740">«Орион», аудиогид и&nbsp;занятия продаются в&nbsp;«Мосбилете» отдельными событиями&nbsp;— после оплаты входа откроем их по&nbsp;очереди.</div>
+      </sc-if>
+    </aside>
+  </section>
+
+  <section id="free" style="background:#E6DFE4;color:#101214;padding:120px 32px;display:flex;flex-wrap:wrap;gap:48px">
+    <div style="flex:1 1 320px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6B6270">2.0 · Льготы</div>
+      <h2 style="margin:20px 0 0;font:300 48px/1 'Geist';letter-spacing:-.04em">Бесплатно и&nbsp;со&nbsp;скидкой</h2>
+    </div>
+    <div style="flex:2 1 600px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div style="padding:24px;border-radius:6px;background:#F1ECEF;display:flex;flex-direction:column;gap:10px"><div style="font:500 22px 'Geist'">Школьники Москвы</div><div style="font:400 15px/1.5 'Geist';color:#544D56">Бесплатно. [ДОКУМЕНТ&nbsp;— СВЕРИТЬ]</div></div>
+      <div style="padding:24px;border-radius:6px;background:#F1ECEF;display:flex;flex-direction:column;gap:10px"><div style="font:500 22px 'Geist'">Бесплатные дни</div><div style="font:400 15px/1.5 'Geist';color:#544D56">Музей объявляет их в&nbsp;новостях. Вход по&nbsp;электронному билету из&nbsp;«Мосбилета» через Mos ID.</div></div>
+      <div style="padding:24px;border-radius:6px;background:#F1ECEF;display:flex;flex-direction:column;gap:10px"><div style="font:500 22px 'Geist'">Пушкинская карта</div><div style="font:400 15px/1.5 'Geist';color:#544D56">Есть программы по&nbsp;Пушкинской карте&nbsp;— список в&nbsp;разделе «Образование». [Что входит&nbsp;— сверить]</div></div>
+      <div style="padding:24px;border-radius:6px;background:#F1ECEF;display:flex;flex-direction:column;gap:10px"><div style="font:500 22px 'Geist'">Другие категории</div><div style="font:400 15px/1.5 'Geist';color:#544D56">Полный перечень&nbsp;— в&nbsp;документе музея о&nbsp;льготах, действует с&nbsp;1&nbsp;декабря 2026&nbsp;года.</div></div>
+    </div>
+  </section>
+
+  <section id="before" style="padding:120px 32px;display:flex;flex-wrap:wrap;gap:48px">
+    <div style="flex:1 1 320px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">3.0 · Перед визитом</div>
+      <h2 style="margin:20px 0 0;font:300 48px/1 'Geist';letter-spacing:-.04em">Частые вопросы</h2>
+    </div>
+    <div style="flex:2 1 600px;border-bottom:1px solid #2A262C"><details style="border-top:1px solid #2A262C;padding:20px 0"><summary style="cursor:pointer;font:500 20px 'Geist';list-style:none;display:flex;justify-content:space-between;gap:16px">Нужно ли распечатывать билет?<span aria-hidden="true" style="color:{{accent}}">+</span></summary><p style="margin:14px 0 0;max-width:720px;font:400 16px/1.55 'Geist';color:#C8C2CF">[ОТВЕТ МУЗЕЯ: QR-код с экрана телефона или распечатка]</p></details><details style="border-top:1px solid #2A262C;padding:20px 0"><summary style="cursor:pointer;font:500 20px 'Geist';list-style:none;display:flex;justify-content:space-between;gap:16px">Можно ли вернуть или поменять дату?<span aria-hidden="true" style="color:{{accent}}">+</span></summary><p style="margin:14px 0 0;max-width:720px;font:400 16px/1.55 'Geist';color:#C8C2CF">Возврат оформляется через форму на сайте музея, вопросы&nbsp;— на&nbsp;OrgMK@culture.mos.ru. Правила для входных и&nbsp;экскурсионных билетов разные.</p></details><details style="border-top:1px solid #2A262C;padding:20px 0"><summary style="cursor:pointer;font:500 20px 'Geist';list-style:none;display:flex;justify-content:space-between;gap:16px">Нет учётной записи mos.ru — что делать?<span aria-hidden="true" style="color:{{accent}}">+</span></summary><p style="margin:14px 0 0;max-width:720px;font:400 16px/1.55 'Geist';color:#C8C2CF">[ОТВЕТ МУЗЕЯ: регистрация на mos.ru или покупка в кассе музея]</p></details><details style="border-top:1px solid #2A262C;padding:20px 0"><summary style="cursor:pointer;font:500 20px 'Geist';list-style:none;display:flex;justify-content:space-between;gap:16px">Где подтвердить льготу?<span aria-hidden="true" style="color:{{accent}}">+</span></summary><p style="margin:14px 0 0;max-width:720px;font:400 16px/1.55 'Geist';color:#C8C2CF">[ОТВЕТ МУЗЕЯ: документ на входе / в кассе]</p></details><details style="border-top:1px solid #2A262C;padding:20px 0"><summary style="cursor:pointer;font:500 20px 'Geist';list-style:none;display:flex;justify-content:space-between;gap:16px">Сколько времени закладывать на визит?<span aria-hidden="true" style="color:{{accent}}">+</span></summary><p style="margin:14px 0 0;max-width:720px;font:400 16px/1.55 'Geist';color:#C8C2CF">Главное — около 45 минут, весь музей — около 2&nbsp;часов. Маршруты по времени есть в гиде «Музей в кармане».</p></details><details style="border-top:1px solid #2A262C;padding:20px 0"><summary style="cursor:pointer;font:500 20px 'Geist';list-style:none;display:flex;justify-content:space-between;gap:16px">Можно ли с коляской и на кресле-коляске?<span aria-hidden="true" style="color:{{accent}}">+</span></summary><p style="margin:14px 0 0;max-width:720px;font:400 16px/1.55 'Geist';color:#C8C2CF">Да. По&nbsp;всей экспозиции можно проехать на&nbsp;кресле-коляске, есть этикетки шрифтом Брайля, часть экспонатов можно потрогать, а&nbsp;обзорную экскурсию адаптируют для посетителей с&nbsp;инвалидностью.</p></details></div>
+  </section>
+
+  <section style="padding:0 32px 120px;display:flex;flex-wrap:wrap;gap:24px">
+    <a href="Map.dc.html" style="flex:1 1 280px;min-height:200px;padding:28px;border-radius:6px;border:1px solid #322D35;display:flex;flex-direction:column;justify-content:space-between"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Как добраться</span><span><span style="display:block;font:300 28px/1.1 'Geist'">Проспект Мира,&nbsp;111 · м.&nbsp;ВДНХ</span><span style="display:block;margin-top:10px;font:500 13px 'Geist';text-transform:uppercase;color:{{accent}}">Карта музея ↗</span></span></a>
+    <a href="Main.dc.html#foot" style="flex:1 1 280px;min-height:200px;padding:28px;border-radius:6px;border:1px solid #322D35;display:flex;flex-direction:column;justify-content:space-between"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Группам и&nbsp;школам</span><span><span style="display:block;font:300 28px/1.1 'Geist'">Экскурсии и&nbsp;занятия по&nbsp;заявке</span><span style="display:block;margin-top:10px;font:500 13px 'Geist';text-transform:uppercase;color:{{accent}}">Оставить заявку ↗</span></span></a>
+    <a href="Main.dc.html#foot" style="flex:1 1 280px;min-height:200px;padding:28px;border-radius:6px;border:1px solid #322D35;display:flex;flex-direction:column;justify-content:space-between"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Доступная среда</span><span><span style="display:block;font:300 28px/1.1 'Geist'">Маршрут без лестниц и&nbsp;помощь на&nbsp;входе</span><span style="display:block;margin-top:10px;font:500 13px 'Geist';text-transform:uppercase;color:{{accent}}">Подробнее ↗</span></span></a>
+  </section>
+
+  <footer style="padding:32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">
+    <span>Продажа билетов&nbsp;— сервис «Мосбилет» на&nbsp;mos.ru</span><span>Концепт · студия Perasperadastra</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":3300}}'>
+const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const THINGS = [
+  ['main', 'Основная экспозиция и выставки', 'Все залы музея и временные выставки', true],
+  ['audio', 'С аудиогидом', 'Рассказ голосом космонавта Александра Лавейкина', false],
+  ['orion', 'Тренажёр «Орион»', 'Билет на 1, 2, 3 или 4 человек', false],
+  ['tour', 'Экскурсия', 'Обзорная или тематическая: «Первая космическая», «Космос возможностей»', false],
+  ['korolev', 'Дом-музей С. П. Королёва', 'Отдельное здание, 1-я Останкинская улица', false],
+  ['complex', 'Комплексный билет', 'Музей космонавтики и Дом-музей Королёва', false]
+];
+const PEOPLE = [['adult', 'Взрослый', 500], ['college', 'Учащиеся колледжей', 350], ['senior', 'Пенсионеры', 300], ['school', 'Школьники Москвы', 0]];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const accent = this.props.accent ?? '#FF4F36';
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const list = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; });
+    const firstOpen = list.findIndex(d => d.getDay() !== 1);
+    const di = st.day ?? firstOpen;
+    const days = list.map((d, i) => {
+      const off = d.getDay() === 1, on = i === di;
+      return { wd: i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : WD[d.getDay()], num: String(d.getDate()), note: off ? 'Выходной' : ([4, 6].includes(d.getDay()) ? '10–21' : '10–19'), off, on: String(on),
+        bg: on ? accent : 'transparent', fg: on ? '#101214' : off ? '#4A444E' : '#E6DFE4', bd: on ? accent : '#322D35', cur: off ? 'not-allowed' : 'pointer',
+        pick: () => { if (!off) this.setState({ day: i }); } };
+    });
+    const sel = st.sel || { main: true };
+    const things = THINGS.map(([k, name, desc]) => { const on = !!sel[k];
+      return { name, desc, on: String(on), bd: on ? accent : '#322D35', bg: on ? 'rgba(255,79,54,.08)' : 'transparent', box: on ? accent : 'transparent', mark: on ? '✓' : '',
+        pick: () => this.setState({ sel: { ...sel, [k]: !on } }) }; });
+    const cnt = st.cnt || { adult: 1 };
+    const people = PEOPLE.map(([k, name, price]) => ({ name, price: price ? price + ' ₽' : 'Бесплатно', n: String(cnt[k] || 0),
+      inc: () => this.setState({ cnt: { ...cnt, [k]: Math.min(9, (cnt[k] || 0) + 1) } }),
+      dec: () => this.setState({ cnt: { ...cnt, [k]: Math.max(0, (cnt[k] || 0) - 1) } }) }));
+    const d = list[di] || list[0];
+    const sumLines = [];
+    PEOPLE.forEach(([k, name, price]) => { if (cnt[k]) sumLines.push({ l: name + ' × ' + cnt[k], r: price ? (price * cnt[k]) + ' ₽' : '0 ₽' }); });
+    THINGS.forEach(([k, name]) => { if (sel[k] && k !== 'main') sumLines.push({ l: name, r: '[ЦЕНА]' }); });
+    const total = PEOPLE.reduce((a, [k, , p]) => a + p * (cnt[k] || 0), 0);
+    return { accent, days, things, people, sumLines,
+      sumDay: (di === 0 ? 'Сегодня, ' : '') + d.getDate() + '\u00a0' + MON[d.getMonth()],
+      total: sel.main ? total + ' ₽' : '—',
+      hasExtras: Object.keys(sel).some(k => k !== 'main' && sel[k]) };
+  }
+}
+</script>
+</body>
+</html>

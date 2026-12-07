@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Магазин — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.75}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+  <div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="" hint-size="100%,80px"></dc-import><div style="display:flex;align-items:center;gap:22px;padding:10px 32px;background:rgba(16,18,20,.86);backdrop-filter:blur(14px);border-bottom:1px solid #2A262C;font:500 13px 'Geist';text-transform:uppercase"><a href="#shop">Каталог</a><a href="#cafe">Кафе «Взлёт»</a><span style="flex:1"></span><a href="#cart" style="display:flex;align-items:center;gap:10px;color:{{accent}}">Корзина<span style="min-width:22px;height:22px;border-radius:11px;background:{{accent}};color:#101214;display:grid;place-items:center;font:500 11px 'Geist Mono'">{{cartN}}</span></a></div></div>
+
+  <section style="padding:56px 32px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190"><a href="Main.dc.html">Главная</a> / Магазин</div>
+      <h1 style="margin:20px 0 0;font:300 clamp(58px,7.2vw,112px)/.88 'Geist';letter-spacing:-.05em">Магазин<br>музея</h1>
+    </div>
+    <p style="margin:0;max-width:440px;font:400 19px/1.5 'Geist';color:#C8C2CF">Книги из&nbsp;издательства музея, коллекция одежды «Первый» и&nbsp;космическая еда. Заберите на&nbsp;кассе в&nbsp;день визита или закажите доставку [СВЕРИТЬ].</p>
+  </section>
+
+  <section id="shop" style="padding:0 32px 120px">
+    <div role="group" aria-label="Категории" style="display:flex;flex-wrap:wrap;gap:8px;padding-bottom:24px;border-bottom:1px solid #2A262C;margin-bottom:32px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height:40px;padding:0 16px;border-radius:4px;border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};cursor:pointer;font:400 14px 'Geist'">{{c.label}}<span style="font:400 11px 'Geist Mono';margin-left:8px;opacity:.6">{{c.n}}</span></button>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px">
+      <sc-for list="{{items}}" as="p" hint-placeholder-count="8">
+        <article style="display:flex;flex-direction:column;gap:14px">
+          <div style="position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#24212A 0%,#16151A 75%)">
+            <sc-if value="{{p.img}}" hint-placeholder-val="{{ false }}"><img src="{{p.img}}" alt="{{p.name}}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+            <sc-if value="{{p.noImg}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:16px;bottom:14px;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6B6270">[Фото товара]</span></sc-if>
+            <sc-if value="{{p.tag}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:14px;top:14px;padding:5px 9px;border-radius:3px;background:{{p.tagBg}};color:#101214;font:500 10px 'Geist';letter-spacing:.06em;text-transform:uppercase">{{p.tag}}</span></sc-if>
+          </div>
+          <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">{{p.cat}}</div>
+          <div style="font:400 20px/1.2 'Geist';letter-spacing:-.01em;margin-top:-6px">{{p.name}}</div>
+          <p style="margin:-4px 0 0;font:400 14px/1.45 'Geist';color:#A399A8">{{p.desc}}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto">
+            <span style="font:400 15px 'Geist Mono'">[Цена]</span>
+            <button type="button" onClick="{{p.toggle}}" aria-pressed="{{p.inCart}}" style="height:40px;padding:0 14px;border-radius:4px;border:1px solid {{p.bbd}};background:{{p.bbg}};color:{{p.bfg}};cursor:pointer;font:500 12px 'Geist';text-transform:uppercase">{{p.btn}}</button>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <p style="margin:40px 0 0;font:400 11px 'Geist Mono';color:#8A8190">Товары&nbsp;— по&nbsp;ассортименту музея из&nbsp;гида «Музей в&nbsp;кармане»; фото, цены и&nbsp;наличие даст магазин</p>
+  </section>
+
+  <section id="cart" style="padding:0 32px 96px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:28px;border-radius:6px;background:#E6DFE4;color:#101214">
+      <div style="flex:1 1 320px"><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#544D56">Корзина</div><div style="margin-top:10px;font:300 34px/1.05 'Geist';letter-spacing:-.02em">{{cartLine}}</div></div>
+      <div style="flex:1 1 320px;font:400 14px/1.5 'Geist';color:#544D56">Самовывоз на&nbsp;кассе в&nbsp;вестибюле в&nbsp;день визита. Покажите номер заказа на&nbsp;кассе. [Доставка по&nbsp;России&nbsp;— сверить]</div>
+      <a href="#cart" style="padding:18px 22px;border-radius:4px;background:{{accent}};color:#101214;font:600 14px 'Geist';text-transform:uppercase">Оформить заказ →</a>
+    </div>
+  </section>
+
+  <section id="cafe" style="padding:120px 32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:1 1 380px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">( Кафе )</div>
+      <h2 style="margin:20px 0 0;font:300 clamp(51px,6.4vw,90px)/.9 'Geist';letter-spacing:-.045em">«Взлёт»</h2>
+      <p style="margin:24px 0 0;max-width:460px;font:400 18px/1.5 'Geist';color:#C8C2CF">Рядом с&nbsp;залом «Международное сотрудничество». Завтраки, ланчи и&nbsp;детское меню, а&nbsp;в&nbsp;вестибюле&nbsp;— автоматы с&nbsp;космической едой.</p>
+      <div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a href="Map.dc.html" style="padding:16px 20px;border-radius:4px;border:1px solid #3D3740;font:500 13px 'Geist';text-transform:uppercase">На&nbsp;карте ↗</a><a href="#cafe" style="padding:16px 20px;border-radius:4px;border:1px solid #3D3740;font:500 13px 'Geist';text-transform:uppercase">Меню [PDF ресторана]</a></div>
+    </div>
+    <div style="flex:1 1 480px;aspect-ratio:4/3;border-radius:4px;background:radial-gradient(90% 70% at 50% 40%,#24212A 0%,#16151A 75%);position:relative"><span style="position:absolute;left:18px;bottom:16px;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6B6270">[Фото кафе]</span></div>
+  </section>
+
+  <footer style="padding:32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">
+    <span>Магазин и&nbsp;кафе Музея космонавтики</span><span>Концепт · студия Perasperadastra</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":3200}}'>
+const P = [{"c": "books", "n": "«Королёв. Горизонт событий»", "d": "Письма Королёва жене, 1947–1965. Особая обложка&nbsp;— только в&nbsp;музее", "t": "Хит"}, {"c": "first", "n": "Футболка «Первый»", "d": "Капсула к&nbsp;60-летию полёта Гагарина", "t": ""}, {"c": "books", "n": "«Гагарин. Удивительная история первого полёта»", "d": "Как готовили и&nbsp;как прошёл полёт", "t": ""}, {"c": "food", "n": "Космическая еда KOSMOPIT", "d": "В&nbsp;тубах, как на&nbsp;орбите. Автоматы&nbsp;— в&nbsp;вестибюле", "t": ""}, {"c": "first", "n": "Пуловер «Первый»", "d": "С&nbsp;ремешками и&nbsp;карабинами", "t": "Новинка"}, {"c": "books", "n": "«Космическая эра. Истории покорения космоса»", "d": "О&nbsp;людях, которые сделали первые полёты", "t": ""}, {"c": "first", "n": "Шоппер «Первый»", "d": "Плотная ткань, ремешки", "t": ""}, {"c": "kids", "n": "«Приключения Буравчика в&nbsp;Музее космонавтики»", "d": "Книга для детей: вопросы космонавту", "t": ""}, {"c": "cards", "n": "Открытки из&nbsp;фондов музея", "d": "По&nbsp;каталогу открыток музея", "t": ""}, {"c": "books", "n": "«Космонавтика на&nbsp;карте Москвы»", "d": "Путеводитель по&nbsp;космическим местам города", "t": ""}, {"c": "cards", "n": "Набор «Марки экспонатов»", "d": "10 открыток с&nbsp;кадрами из&nbsp;гида: от&nbsp;ПС-1 до&nbsp;«Бурана»", "t": "Идея студии"}];
+const CATS = [["all", "Всё"], ["books", "Книги"], ["first", "Коллекция «Первый»"], ["food", "Космическая еда"], ["cards", "Открытки и&nbsp;плакаты"], ["kids", "Детям"]];
+const IMG = { 10: '/_blob/02e70aa32034108e6ea7f03e308e4b93' };
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {}; const accent = this.props.accent ?? '#FF4F36';
+    const cat = st.cat || 'all'; const cart = st.cart || {};
+    const name = (k) => (CATS.find(c => c[0] === k) || ['', ''])[1].replace(/&nbsp;/g, '\u00a0');
+    const clean = (t) => t.replace(/&nbsp;/g, '\u00a0');
+    const items = P.map((p, i) => ({ ...p, i })).filter(p => cat === 'all' || p.c === cat).map(p => { const on = !!cart[p.i];
+      return { name: clean(p.n), desc: clean(p.d), cat: name(p.c), tag: p.t, tagBg: p.t === 'Идея студии' ? '#A399A8' : accent, img: p.t === 'Идея студии' ? IMG[10] : '', noImg: p.t !== 'Идея студии',
+        inCart: String(on), btn: on ? 'В корзине ✓' : 'В корзину', bbg: on ? accent : 'transparent', bfg: on ? '#101214' : '#E6DFE4', bbd: on ? accent : '#3D3740',
+        toggle: () => this.setState({ cart: { ...cart, [p.i]: !on } }) }; });
+    const cats = CATS.map(([k, l]) => { const on = k === cat; return { label: clean(l), n: String(k === 'all' ? P.length : P.filter(p => p.c === k).length), on: String(on),
+      bg: on ? '#E6DFE4' : 'transparent', fg: on ? '#101214' : '#E6DFE4', bd: on ? '#E6DFE4' : '#3D3740', pick: () => this.setState({ cat: k }) }; });
+    const n = Object.values(cart).filter(Boolean).length;
+    return { accent, items, cats, cartN: String(n), cartLine: n ? (n + ' ' + (n === 1 ? 'товар' : n < 5 ? 'товара' : 'товаров') + ' · самовывоз') : 'Пока пусто' };
+  }
+}
+</script>
+</body>
+</html>

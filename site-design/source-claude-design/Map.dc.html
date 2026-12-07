@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Музей космонавтики — карта</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.75}
+button{font-family:inherit}
+.sh-vo{background-image:url(/_blob/366c00d09e5a1d915e58cbecd577c37c)}
+.sh-sp{background-image:url(/_blob/c11f2b06fc295ade48534dc7888f7425)}
+</style>
+<style>@keyframes twk{0%,100%{opacity:.35}50%{opacity:1}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214;height:100vh;min-height:760px;display:flex;flex-direction:column">
+  <div style="position:relative;z-index:30;flex:none"><dc-import name="Header" active="map" hint-size="100%,80px"></dc-import></div>
+  <div style="flex:1;display:flex;min-height:0;overflow:hidden">
+    <sc-if value="{{noEx}}" hint-placeholder-val="{{ true }}">
+    <aside style="flex:1 1 360px;max-width:420px;height:100%;padding:28px 32px;border-right:1px solid #24212A;display:flex;flex-direction:column;gap:22px;overflow:auto;box-sizing:border-box">
+      <div>
+        <div style="font:500 11px 'Geist';letter-spacing:.06em;color:#8A8190;text-transform:uppercase">Интерактивная карта</div>
+        <h1 style="margin:10px 0 0;font:300 41px/1 'Geist';letter-spacing:-.04em">Карта музея</h1>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:10px;background:#1A181D;border:1px solid #2A262C"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="#A399A8" stroke-width="1.5"/><path d="M12.5 12.5L16 16" stroke="#A399A8" stroke-width="1.5"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Поиск по карте</span><input type="search" placeholder="Найти экспонат или удобство" style="flex:1;background:none;border:0;outline:0;color:#E6DFE4;font:400 15px 'Geist'"></label>
+      <div role="group" aria-label="Этаж" style="display:flex;padding:4px;border-radius:10px;background:#1A181D;border:1px solid #2A262C">
+        <sc-for list="{{floors}}" as="f" hint-placeholder-count="2">
+          <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex:1;height:40px;border:0;border-radius:7px;cursor:pointer;font:500 13px 'Geist';text-transform:uppercase;background:{{f.bg}};color:{{f.fg}}">{{f.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div style="font:500 11px 'Geist';letter-spacing:.06em;color:#8A8190;text-transform:uppercase;padding-bottom:10px;border-bottom:1.5px solid #E6DFE4">Залы этажа</div>
+        <sc-for list="{{hallList}}" as="h" hint-placeholder-count="5">
+          <button type="button" onClick="{{h.pick}}" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border:0;border-bottom:1px solid #2A262C;background:none;cursor:pointer;text-align:left;color:{{h.fg}};font:{{h.font}}"><span>{{h.name}}</span><span style="font:400 11px 'Geist Mono';color:#8A8190">{{h.count}}</span></button>
+        </sc-for>
+      </div>
+      <sc-if value="{{hasHall}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <p style="margin:0 0 10px;font:400 14px/1.5 'Geist';color:#A399A8">{{hallDesc}}</p>
+          <sc-for list="{{exList}}" as="e" hint-placeholder-count="5">
+            <button type="button" onClick="{{e.pick}}" style="display:flex;gap:12px;align-items:baseline;padding:8px 10px;border:0;border-radius:8px;background:{{e.bg}};cursor:pointer;text-align:left;color:#E6DFE4;font:400 15px 'Geist'"><span style="font:400 11px 'Geist Mono';color:{{e.numColor}};width:22px;flex:none">{{e.num}}</span>{{e.name}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </aside>
+    </sc-if>
+    <main style="flex:{{mainFlex}};min-width:0;position:relative;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span style="font:500 11px 'Geist';letter-spacing:.06em;color:#8A8190;text-transform:uppercase;margin-right:6px">{{floorTitle}}</span>
+        <span style="flex:1"></span>
+        <span style="display:flex;align-items:center;gap:6px;font:400 12px 'Geist';color:#A399A8"><span style="width:10px;height:10px;border-radius:50%;background:{{accent}}"></span>Экспонат</span>
+        <a href="Main.dc.html#app" style="margin-left:12px;font:500 12px 'Geist';text-transform:uppercase;color:{{accent}}">Открыть в гиде ↗</a>
+      </div>
+      <div style="position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;border:1px solid #24212A;background:radial-gradient(80% 70% at 50% 60%,#0C0D11 0%,#050608 100%);overflow:hidden;isolation:isolate">
+        <div aria-hidden="true" style="position:absolute;inset:0;-webkit-mask-image:radial-gradient(60% 55% at 52% 55%,transparent 30%,#000 75%);mask-image:radial-gradient(60% 55% at 52% 55%,transparent 30%,#000 75%)"><span style="position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:663px 970px 0 0px rgba(230,223,228,0.45),308px 404px 0 0px rgba(230,223,228,0.45),1333px 49px 0 0px rgba(230,223,228,0.45),148px 840px 0 0px rgba(230,223,228,0.45),1097px 96px 0 0px rgba(230,223,228,0.45),748px 596px 0 0px rgba(230,223,228,0.45),118px 931px 0 0px rgba(230,223,228,0.45),1039px 219px 0 0px rgba(230,223,228,0.45),76px 88px 0 0px rgba(230,223,228,0.45),888px 428px 0 0px rgba(230,223,228,0.45),143px 246px 0 0px rgba(230,223,228,0.45),185px 564px 0 0px rgba(230,223,228,0.45),869px 60px 0 0px rgba(230,223,228,0.45),1158px 126px 0 0px rgba(230,223,228,0.45),457px 645px 0 0px rgba(230,223,228,0.45),1284px 596px 0 0px rgba(230,223,228,0.45),126px 590px 0 0px rgba(230,223,228,0.45),1199px 406px 0 0px rgba(230,223,228,0.45),101px 999px 0 0px rgba(230,223,228,0.45),452px 47px 0 0px rgba(230,223,228,0.45),1140px 879px 0 0px rgba(230,223,228,0.45),272px 296px 0 0px rgba(230,223,228,0.45),858px 147px 0 0px rgba(230,223,228,0.45),1107px 120px 0 0px rgba(230,223,228,0.45),1169px 315px 0 0px rgba(230,223,228,0.45),1147px 835px 0 0px rgba(230,223,228,0.45),1396px 185px 0 0px rgba(230,223,228,0.45),211px 595px 0 0px rgba(230,223,228,0.45),1169px 654px 0 0px rgba(230,223,228,0.45),384px 381px 0 0px rgba(230,223,228,0.45),199px 560px 0 0px rgba(230,223,228,0.45),1458px 64px 0 0px rgba(230,223,228,0.45),1155px 61px 0 0px rgba(230,223,228,0.45),1267px 210px 0 0px rgba(230,223,228,0.45),1016px 696px 0 0px rgba(230,223,228,0.45),1088px 437px 0 0px rgba(230,223,228,0.45),1591px 321px 0 0px rgba(230,223,228,0.45),953px 599px 0 0px rgba(230,223,228,0.45),928px 370px 0 0px rgba(230,223,228,0.45),613px 254px 0 0px rgba(230,223,228,0.45),368px 715px 0 0px rgba(230,223,228,0.45),1597px 249px 0 0px rgba(230,223,228,0.45),167px 588px 0 0px rgba(230,223,228,0.45),614px 537px 0 0px rgba(230,223,228,0.45),1013px 896px 0 0px rgba(230,223,228,0.45),703px 746px 0 0px rgba(230,223,228,0.45),919px 294px 0 0px rgba(230,223,228,0.45),1247px 74px 0 0px rgba(230,223,228,0.45),241px 524px 0 0px rgba(230,223,228,0.45),856px 168px 0 0px rgba(230,223,228,0.45),1550px 350px 0 0px rgba(230,223,228,0.45),311px 955px 0 0px rgba(230,223,228,0.45),1001px 431px 0 0px rgba(230,223,228,0.45),80px 985px 0 0px rgba(230,223,228,0.45),1368px 79px 0 0px rgba(230,223,228,0.45),1565px 571px 0 0px rgba(230,223,228,0.45),1173px 808px 0 0px rgba(230,223,228,0.45),642px 348px 0 0px rgba(230,223,228,0.45),1423px 358px 0 0px rgba(230,223,228,0.45),1217px 508px 0 0px rgba(230,223,228,0.45),1187px 816px 0 0px rgba(230,223,228,0.45),934px 70px 0 0px rgba(230,223,228,0.45),191px 967px 0 0px rgba(230,223,228,0.45),552px 485px 0 0px rgba(230,223,228,0.45),1427px 680px 0 0px rgba(230,223,228,0.45),133px 62px 0 0px rgba(230,223,228,0.45),1497px 718px 0 0px rgba(230,223,228,0.45),634px 662px 0 0px rgba(230,223,228,0.45),1183px 697px 0 0px rgba(230,223,228,0.45),912px 291px 0 0px rgba(230,223,228,0.45),1467px 395px 0 0px rgba(230,223,228,0.45),1369px 355px 0 0px rgba(230,223,228,0.45),46px 963px 0 0px rgba(230,223,228,0.45),945px 363px 0 0px rgba(230,223,228,0.45),344px 625px 0 0px rgba(230,223,228,0.45),239px 505px 0 0px rgba(230,223,228,0.45),120px 223px 0 0px rgba(230,223,228,0.45),1573px 294px 0 0px rgba(230,223,228,0.45),264px 756px 0 0px rgba(230,223,228,0.45),507px 407px 0 0px rgba(230,223,228,0.45),800px 938px 0 0px rgba(230,223,228,0.45),1016px 82px 0 0px rgba(230,223,228,0.45),340px 459px 0 0px rgba(230,223,228,0.45),822px 562px 0 0px rgba(230,223,228,0.45),569px 904px 0 0px rgba(230,223,228,0.45),280px 838px 0 0px rgba(230,223,228,0.45),881px 884px 0 0px rgba(230,223,228,0.45),1126px 285px 0 0px rgba(230,223,228,0.45),1446px 425px 0 0px rgba(230,223,228,0.45),734px 699px 0 0px rgba(230,223,228,0.45),779px 980px 0 0px rgba(230,223,228,0.45),472px 154px 0 0px rgba(230,223,228,0.45),169px 180px 0 0px rgba(230,223,228,0.45),309px 237px 0 0px rgba(230,223,228,0.45),1348px 238px 0 0px rgba(230,223,228,0.45),24px 496px 0 0px rgba(230,223,228,0.45),1206px 186px 0 0px rgba(230,223,228,0.45),538px 288px 0 0px rgba(230,223,228,0.45),8px 149px 0 0px rgba(230,223,228,0.45),858px 547px 0 0px rgba(230,223,228,0.45),756px 624px 0 0px rgba(230,223,228,0.45),1159px 326px 0 0px rgba(230,223,228,0.45),257px 707px 0 0px rgba(230,223,228,0.45),1055px 973px 0 0px rgba(230,223,228,0.45),1264px 670px 0 0px rgba(230,223,228,0.45),1384px 757px 0 0px rgba(230,223,228,0.45),110px 467px 0 0px rgba(230,223,228,0.45),1597px 974px 0 0px rgba(230,223,228,0.45),1393px 817px 0 0px rgba(230,223,228,0.45),1145px 401px 0 0px rgba(230,223,228,0.45),815px 408px 0 0px rgba(230,223,228,0.45),807px 106px 0 0px rgba(230,223,228,0.45),986px 649px 0 0px rgba(230,223,228,0.45),820px 63px 0 0px rgba(230,223,228,0.45),390px 68px 0 0px rgba(230,223,228,0.45),427px 451px 0 0px rgba(230,223,228,0.45),332px 112px 0 0px rgba(230,223,228,0.45),696px 615px 0 0px rgba(230,223,228,0.45),107px 104px 0 0px rgba(230,223,228,0.45),0px 580px 0 0px rgba(230,223,228,0.45),309px 549px 0 0px rgba(230,223,228,0.45),207px 971px 0 0px rgba(230,223,228,0.45),744px 628px 0 0px rgba(230,223,228,0.45),52px 72px 0 0px rgba(230,223,228,0.45),425px 628px 0 0px rgba(230,223,228,0.45),770px 152px 0 0px rgba(230,223,228,0.45),1299px 258px 0 0px rgba(230,223,228,0.45),711px 616px 0 0px rgba(230,223,228,0.45),745px 485px 0 0px rgba(230,223,228,0.45),251px 118px 0 0px rgba(230,223,228,0.45),999px 477px 0 0px rgba(230,223,228,0.45),983px 495px 0 0px rgba(230,223,228,0.45),638px 87px 0 0px rgba(230,223,228,0.45),295px 104px 0 0px rgba(230,223,228,0.45),1535px 350px 0 0px rgba(230,223,228,0.45),1516px 271px 0 0px rgba(230,223,228,0.45),980px 848px 0 0px rgba(230,223,228,0.45),1417px 165px 0 0px rgba(230,223,228,0.45),1057px 23px 0 0px rgba(230,223,228,0.45),420px 973px 0 0px rgba(230,223,228,0.45),1081px 370px 0 0px rgba(230,223,228,0.45),300px 706px 0 0px rgba(230,223,228,0.45),1112px 936px 0 0px rgba(230,223,228,0.45),55px 776px 0 0px rgba(230,223,228,0.45),1081px 305px 0 0px rgba(230,223,228,0.45),1316px 884px 0 0px rgba(230,223,228,0.45),186px 712px 0 0px rgba(230,223,228,0.45),534px 530px 0 0px rgba(230,223,228,0.45),751px 930px 0 0px rgba(230,223,228,0.45),342px 364px 0 0px rgba(230,223,228,0.45),1580px 228px 0 0px rgba(230,223,228,0.45),1090px 554px 0 0px rgba(230,223,228,0.45),1595px 514px 0 0px rgba(230,223,228,0.45),675px 651px 0 0px rgba(230,223,228,0.45),456px 627px 0 0px rgba(230,223,228,0.45),1553px 873px 0 0px rgba(230,223,228,0.45),399px 825px 0 0px rgba(230,223,228,0.45),490px 837px 0 0px rgba(230,223,228,0.45),820px 757px 0 0px rgba(230,223,228,0.45),464px 204px 0 0px rgba(230,223,228,0.45),1060px 504px 0 0px rgba(230,223,228,0.45),728px 748px 0 0px rgba(230,223,228,0.45),59px 28px 0 0px rgba(230,223,228,0.45),572px 483px 0 0px rgba(230,223,228,0.45),530px 198px 0 0px rgba(230,223,228,0.45),1418px 619px 0 0px rgba(230,223,228,0.45),705px 457px 0 0px rgba(230,223,228,0.45),1480px 357px 0 0px rgba(230,223,228,0.45),746px 82px 0 0px rgba(230,223,228,0.45),451px 104px 0 0px rgba(230,223,228,0.45)"></span><span style="position:absolute;left:0;top:0;width:1px;height:1px;box-shadow:464px 481px 0 0.5px rgba(230,223,228,0.75),402px 345px 0 0.5px rgba(230,223,228,0.75),418px 494px 0 0.5px rgba(230,223,228,0.75),1278px 921px 0 0.5px rgba(230,223,228,0.75),1249px 860px 0 0.5px rgba(230,223,228,0.75),3px 490px 0 0.5px rgba(230,223,228,0.75),1337px 352px 0 0.5px rgba(230,223,228,0.75),1317px 86px 0 0.5px rgba(230,223,228,0.75),1352px 122px 0 0.5px rgba(230,223,228,0.75),795px 801px 0 0.5px rgba(230,223,228,0.75),1457px 768px 0 0.5px rgba(230,223,228,0.75),408px 489px 0 0.5px rgba(230,223,228,0.75),365px 444px 0 0.5px rgba(230,223,228,0.75),1302px 340px 0 0.5px rgba(230,223,228,0.75),177px 820px 0 0.5px rgba(230,223,228,0.75),1478px 405px 0 0.5px rgba(230,223,228,0.75),948px 411px 0 0.5px rgba(230,223,228,0.75),1522px 969px 0 0.5px rgba(230,223,228,0.75),173px 742px 0 0.5px rgba(230,223,228,0.75),325px 174px 0 0.5px rgba(230,223,228,0.75),260px 28px 0 0.5px rgba(230,223,228,0.75),309px 604px 0 0.5px rgba(230,223,228,0.75),953px 825px 0 0.5px rgba(230,223,228,0.75),1343px 149px 0 0.5px rgba(230,223,228,0.75),1252px 846px 0 0.5px rgba(230,223,228,0.75),1220px 485px 0 0.5px rgba(230,223,228,0.75),1346px 959px 0 0.5px rgba(230,223,228,0.75),717px 159px 0 0.5px rgba(230,223,228,0.75),1123px 561px 0 0.5px rgba(230,223,228,0.75),268px 21px 0 0.5px rgba(230,223,228,0.75),29px 818px 0 0.5px rgba(230,223,228,0.75),1487px 665px 0 0.5px rgba(230,223,228,0.75),210px 539px 0 0.5px rgba(230,223,228,0.75),1534px 956px 0 0.5px rgba(230,223,228,0.75),285px 444px 0 0.5px rgba(230,223,228,0.75),398px 845px 0 0.5px rgba(230,223,228,0.75),432px 28px 0 0.5px rgba(230,223,228,0.75),515px 217px 0 0.5px rgba(230,223,228,0.75),599px 513px 0 0.5px rgba(230,223,228,0.75),492px 782px 0 0.5px rgba(230,223,228,0.75);animation:twk 6s ease-in-out infinite"></span><span style="position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;box-shadow:1201px 333px 0 0.5px rgba(230,223,228,0.9),531px 557px 0 0.5px rgba(230,223,228,0.9),858px 854px 0 0.5px rgba(230,223,228,0.9),268px 62px 0 0.5px rgba(230,223,228,0.9),1515px 362px 0 0.5px rgba(230,223,228,0.9),938px 678px 0 0.5px rgba(230,223,228,0.9),1194px 834px 0 0.5px rgba(230,223,228,0.9),1058px 430px 0 0.5px rgba(230,223,228,0.9),1027px 133px 0 0.5px rgba(230,223,228,0.9)"></span></div><img src="{{mapImg}}" alt="3D-карта этажа из гида «Музей в кармане»" style="position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:screen">
+        <sc-for list="{{pins}}" as="p" hint-placeholder-count="12">
+          <button type="button" onClick="{{p.pick}}" aria-label="{{p.name}}" style="position:absolute;left:{{p.x}}%;top:{{p.y}}%;width:{{p.s}}px;height:{{p.s}}px;margin:{{p.m}}px 0 0 {{p.m}}px;border-radius:50%;border:2px solid #07080A;background:{{p.bg}};color:{{p.fg}};display:grid;place-items:center;cursor:pointer;font:500 11px 'Geist Mono';box-shadow:{{p.glow}}">{{p.label}}</button>
+        </sc-for>
+        <span style="position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:rgba(22,21,26,.8);font:500 10px 'Geist';color:#C8C2CF;text-transform:uppercase;letter-spacing:.06em"><span style="width:6px;height:6px;border-radius:50%;background:{{accent}}"></span>Карта из&nbsp;гида · вид под&nbsp;углом 24°</span>
+              </div>
+    </main>
+
+    <sc-if value="{{hasEx}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Досье экспоната" style="flex:1 1 50%;min-width:0;height:100%;overflow-y:auto;border-left:1px solid #24212A;background:#121115">
+      <div style="position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:14px 24px;background:rgba(18,17,21,.86);backdrop-filter:blur(14px);border-bottom:1px solid #211E24">
+        <button type="button" onClick="{{clearEx}}" style="height:40px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:500 12px 'Geist';text-transform:uppercase">← Карта</button>
+        <span style="font:500 11px 'Geist';letter-spacing:.06em;color:#A399A8;text-transform:uppercase">Досье · {{exInv}} · №&nbsp;{{exNum}}</span>
+        <span style="flex:1"></span>
+        <a href="{{exPage}}" style="font:500 12px 'Geist';text-transform:uppercase;color:{{accent}}">{{exPageLabel}}</a>
+      </div>
+      <sc-if value="{{hasSheet}}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative;height:460px;background:radial-gradient(110% 90% at 50% 40%,#1E1C21 0%,#121115 70%)">
+          <span aria-hidden="true" style="position:absolute;left:22%;right:22%;bottom:11%;height:14%;border-radius:50%;border:1.5px solid {{accent}};opacity:.7"></span>
+          <div role="img" aria-label="{{exName}}: 3D-модель, можно повернуть мышью" class="{{sheetClass}}" onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerLeave="{{dragEnd}}" style="position:absolute;left:50%;top:47%;width:440px;height:440px;transform:translate(-50%,-50%);background-size:600% 600%;background-repeat:no-repeat;background-position:{{framePos}};cursor:grab;touch-action:pan-y"></div>
+          <span style="position:absolute;left:24px;bottom:16px;font:500 10px 'Geist';letter-spacing:.06em;color:#A399A8;text-transform:uppercase">Веди мышью · {{deg}}°</span>
+          <span style="position:absolute;right:24px;bottom:16px;font:400 10px 'Geist Mono';color:#6B6270">{{credit}}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{plainImg}}" hint-placeholder-val="{{ false }}"><img src="{{exImg}}" alt="{{exName}}" style="width:100%;height:380px;object-fit:cover;display:block;background:#1A181D"></sc-if>
+      <div style="padding:32px 32px 40px;display:flex;flex-direction:column;gap:22px">
+        <div style="font:500 11px 'Geist';letter-spacing:.06em;color:#A399A8;text-transform:uppercase">{{exHall}} · {{floorName}}</div>
+        <h2 style="margin:-6px 0 0;font:300 44px/.95 'Geist';letter-spacing:-.045em">{{exName}}</h2>
+        <p style="margin:0;font:400 18px/1.5 'Geist';color:#D9D2DB">{{exStory}}</p>
+        <sc-if value="{{hasNums}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{toggleListen}}" aria-pressed="{{listenOn}}" style="align-self:flex-start;display:flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:999px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;text-align:left">
+            <span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:{{accent}};color:#101214;display:grid;place-items:center;font:600 13px 'Geist'">{{listenIcon}}</span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font:500 15px 'Geist'">Послушать рассказ</span><span style="font:500 10px 'Geist';letter-spacing:.06em;color:#A399A8;text-transform:uppercase">≈ 1 мин · аудиогид</span></span>
+          </button>
+          <sc-if value="{{listenOn}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:8px;background:#1A181D;border:1px solid #29252C">
+              <div style="height:3px;border-radius:2px;background:#2A262C;overflow:hidden"><div style="height:100%;width:{{listenPct}}%;background:{{accent}}"></div></div>
+              <sc-for list="{{listenLines}}" as="l" hint-placeholder-count="5"><p style="margin:0;font:400 14px/1.5 'Geist';color:{{l.fg}}">{{l.t}}</p></sc-for>
+              <div style="font:500 10px 'Geist';letter-spacing:.06em;color:#6B6270;text-transform:uppercase">Прототип: здесь будет запись диктора музея</div>
+            </div>
+          </sc-if>
+        </sc-if>
+      </div>
+      <sc-if value="{{hasNums}}" hint-placeholder-val="{{ true }}">
+        <div style="background:#E6DFE4;color:#101214;padding:28px 32px;display:flex;flex-wrap:wrap;gap:0 28px">
+          <sc-for list="{{exNums}}" as="m" hint-placeholder-count="3">
+            <div style="flex:1 1 140px;padding:16px 0;border-top:1.5px solid #101214"><div style="font:500 10px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#6B6270;margin-bottom:10px">{{m.c}}</div><div style="font:300 64px/.9 'Geist';letter-spacing:-.05em">{{m.v}}<span style="font:400 14px 'Geist Mono';letter-spacing:0;margin-left:6px;color:#6B6270">{{m.u}}</span></div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasLong}}" hint-placeholder-val="{{ false }}">
+        <div style="padding:40px 32px;display:flex;flex-direction:column;gap:16px;border-bottom:1px solid #211E24">
+          <div style="display:flex;justify-content:space-between;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase"><span style="color:#8A8190">Как он устроен</span><span style="color:{{accent}}">{{chNum}} / {{chTotal}}</span></div>
+          <div style="font:300 32px/1.05 'Geist';letter-spacing:-.03em">{{chTitle}}</div>
+          <p style="margin:0;font:400 16px/1.5 'Geist';color:#C8C2CF">{{chText}}</p>
+          <div style="display:flex;gap:4px" aria-hidden="true"><sc-for list="{{chBar}}" as="b" hint-placeholder-count="7"><span style="flex:1;height:3px;border-radius:2px;background:{{b.bg}}"></span></sc-for></div>
+          <div style="display:flex;gap:8px"><button type="button" onClick="{{chPrev}}" aria-label="Предыдущая глава" style="width:48px;height:48px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer">←</button><button type="button" onClick="{{chNext}}" aria-label="Следующая глава" style="width:48px;height:48px;border-radius:4px;border:0;background:{{accent}};color:#101214;cursor:pointer">→</button><span style="align-self:center;font:400 11px 'Geist Mono';color:#8A8190;margin-left:8px">модель повернётся к&nbsp;детали</span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasFacts}}" hint-placeholder-val="{{ true }}">
+        <div style="padding:40px 32px 8px">
+          <div style="font:500 11px 'Geist';letter-spacing:.06em;color:#8A8190;text-transform:uppercase;margin-bottom:8px">Факты</div>
+          <sc-for list="{{exFacts}}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;gap:18px;padding:16px 0;border-top:1px solid #24212A"><span style="font:400 12px 'Geist Mono';color:{{accent}};width:22px;flex:none;padding-top:4px">{{f.l}}</span><span style="font:400 18px/1.4 'Geist';color:#E0D9DE">{{f.t}}</span></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasCrew}}" hint-placeholder-val="{{ true }}">
+        <div style="padding:32px">
+          <div style="font:500 11px 'Geist';letter-spacing:.06em;color:#8A8190;text-transform:uppercase;margin-bottom:18px">Кто создавал</div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px">
+            <sc-for list="{{exCrew}}" as="c" hint-placeholder-count="4">
+              <div style="display:flex;gap:14px;align-items:center">
+                <sc-if value="{{c.ph}}" hint-placeholder-val="{{ true }}"><img src="{{c.ph}}" alt="{{c.n}}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"></sc-if>
+                <sc-if value="{{c.noPh}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:56px;height:56px;border-radius:50%;background:#24212A;display:grid;place-items:center;font:500 16px 'Geist';color:#A399A8;flex:none">{{c.m}}</span></sc-if>
+                <span style="display:flex;flex-direction:column;gap:4px"><span style="font:500 15px 'Geist'">{{c.n}}</span><span style="font:400 10px/1.35 'Geist Mono';text-transform:uppercase;color:#8A8190">{{c.r}}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <div style="padding:8px 32px 40px;display:flex;flex-direction:column;gap:8px">
+        <a href="{{exPage}}" style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:4px;background:{{accent}};color:#101214;font:600 13px 'Geist';text-transform:uppercase">{{exPageLabel}}<span>→</span></a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" onClick="{{prevEx}}" style="flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:500 12px 'Geist';text-transform:uppercase;text-align:left"><span>←</span><span>Предыдущий в&nbsp;зале</span></button>
+          <button type="button" onClick="{{nextEx}}" style="flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:500 12px 'Geist';text-transform:uppercase;text-align:left"><span>Дальше по&nbsp;залу</span><span>→</span></button>
+        </div>
+        <a href="Main.dc.html#app" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:4px;border:1px solid #3D3740;font:500 12px 'Geist';text-transform:uppercase">Маршрут к&nbsp;экспонату в&nbsp;гиде<span>↗</span></a>
+      </div>
+    </section>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":900}}'>
+const MAP = {"pos": {"12": [48.45, 66.63], "13": [44.11, 62.44], "11": [52.79, 71.9], "10": [61.61, 70.35], "16": [61.19, 59.42], "14": [56.85, 56.63], "24": [65.53, 63.6], "17": [65.35, 49.51], "50": [55.42, 46.82], "44": [52.61, 43.62], "49": [44.59, 38.84], "36": [22.37, 31.5], "45": [20.83, 40.74], "19": [35.01, 31.85], "114": [21.61, 76.71], "21": [26.9, 75.7], "22": [32.86, 73.99], "47": [33.22, 69.24], "23": [27.13, 58.97], "15": [22.11, 57.94], "56": [58.22, 24.41], "26": [23.94, 37.92], "27": [30.3, 38.63], "25": [25.67, 42.2], "30": [20.97, 40.27], "29": [37.1, 33.9], "31": [47.96, 26.51], "38": [53.08, 27.99], "900": [57.94, 29.09], "33": [62.32, 34.25], "41": [66.54, 36.76], "32": [70.09, 43.46], "37": [72.82, 43.66], "34": [75.67, 45.44], "35": [80.25, 47.61], "20": [86.97, 47.14]}, "halls": {"utro": {"name": "Утро космической эры", "floor": "upper", "desc": "Мемориальный зал: первый спутник, «Восток» Гагарина, Белка и Стрелка, первые скафандры и аппараты к Луне и Венере."}, "tvortsy": {"name": "Творцы", "floor": "upper", "desc": "Циолковский, Цандер, Королёв и первые ракеты ГИРД."}, "dom": {"name": "Космический дом на орбите", "floor": "upper", "desc": "Станция «Мир», корабли «Союз», скафандры для выхода в открытый космос."}, "vest": {"name": "Вестибюль", "floor": "upper", "desc": "Кассы, гардероб, сувенирный магазин и аттракцион «Орион»."}, "kino": {"name": "Кинозал", "floor": "upper", "desc": "Зал для фильмов о космосе."}, "luna": {"name": "Исследования Луны и планет", "floor": "lower", "desc": "«Луноход-1», «Луна-16», спускаемые аппараты «Венеры» и «Марса», лунный скафандр «Кречет»."}, "mezhdu": {"name": "Международное сотрудничество", "floor": "lower", "desc": "«Союз — Аполлон», «Интеркосмос», стыковочный агрегат АПАС и модель МКС."}, "chelovechestvu": {"name": "Космонавтика — человечеству", "floor": "lower", "desc": "Спутники навигации, связи и наблюдения Земли."}, "park": {"name": "Международный космический парк", "floor": "lower", "desc": "Модели ракет-носителей и стартовых комплексов СССР, России, США и Китая."}}, "ex": [{"id": 12, "inv": "Вс 882/1", "name": "Спускаемый аппарат «Восток»", "hall": "utro", "desc": "Подлинный аппарат, на котором Юрий Гагарин 12 апреля 1961 года совершил первый в истории полёт человека в космос.", "img": "/_blob/55c053c2de65d8a0b89bb304a60a4623"}, {"id": 13, "inv": "Кп 2380/2", "name": "Скафандр «СК-1»", "hall": "utro", "desc": "Скафандр космонавтов кораблей «Восток». В «СК-1» Гагарин совершил первый полёт; система жизнеобеспечения была рассчитана на 10 суток.", "img": ""}, {"id": 11, "inv": "Кп 411", "name": "Катапультируемый контейнер с Белкой и Стрелкой", "hall": "utro", "desc": "Подлинный контейнер второго корабля-спутника. В нём Белка и Стрелка вернулись на Землю 20 августа 1960 года; на корпусе видны вмятины от приземления.", "img": ""}, {"id": 10, "inv": "Гик 26", "name": "Первый искусственный спутник Земли", "hall": "utro", "desc": "Простейший спутник ПС-1 открыл космическую эру 4 октября 1957 года.", "img": "/_blob/1aab18392d2d151074efe461fcb75ff9"}, {"id": 16, "inv": "Вс 388", "name": "АМС «Венера-1»", "hall": "utro", "desc": "Первый аппарат, направленный к Венере. Запущен в феврале 1961 года и прошёл в 100 тыс. км от планеты.", "img": ""}, {"id": 14, "inv": "Кп 2380/1", "name": "Скафандр «Беркут»", "hall": "utro", "desc": "В этом скафандре Алексей Леонов 18 марта 1965 года впервые вышел в открытый космос.", "img": ""}, {"id": 24, "inv": "Кп 1102", "name": "Спускаемый аппарат «Луна-9»", "hall": "utro", "desc": "3 февраля 1966 года впервые в мире совершил мягкую посадку на Луну и передал панорамы её поверхности.", "img": ""}, {"id": 17, "inv": "Кп 3756", "name": "Ракета «ГИРД-09»", "hall": "tvortsy", "desc": "Первая отечественная ракета на гибридном топливе конструкции Михаила Тихонравова. В 1933 году в Нахабине поднялась примерно на 400 м.", "img": ""}, {"id": 50, "inv": "—", "name": "Интерьер веранды дома К.Э. Циолковского", "hall": "tvortsy", "desc": "Инсталляция калужского дома основоположника космонавтики Константина Циолковского.", "img": ""}, {"id": 44, "inv": "Кп 3751", "name": "Корабли «Союз-4» и «Союз-5»", "hall": "dom", "desc": "14–18 января 1969 года два пилотируемых корабля впервые состыковались на орбите, и космонавты перешли из одного в другой.", "img": ""}, {"id": 49, "inv": "Кп 399", "name": "Скафандр «Ястреб»", "hall": "dom", "desc": "В «Ястребах» Елисеев и Хрунов в 1969 году через открытый космос перешли из «Союза-5» в «Союз-4».", "img": ""}, {"id": 36, "inv": "Вс 2724", "name": "Базовый блок станции «Мир»", "hall": "dom", "desc": "Базовый блок запущен в феврале 1986 года, станция проработала почти 15 лет. В экспонат можно зайти: каюты, рабочие места, стол, санузел.", "img": "/_blob/10c64b6abc53bb67999395452c587f9a"}, {"id": 45, "inv": "Кп 3661", "name": "Шлюзовой отсек станции «Мир»", "hall": "dom", "desc": "Шлюзовой специальный отсек, через который космонавт в скафандре «Орлан-Д» выходил в открытый космос.", "img": ""}, {"id": 19, "inv": "Кп 3272", "name": "Скафандр «Орлан-Д»", "hall": "dom", "desc": "Полужёсткий скафандр для выхода в открытый космос со станций «Салют» и «Мир»; надевается через дверцу в спинке.", "img": ""}, {"id": 114, "inv": "ГИК 242", "name": "Картина А.К. Соколова «Впервые на Луне»", "hall": "luna", "desc": "Холст, масло, 1972 год. Автор — народный художник РФ Андрей Соколов.", "img": ""}, {"id": 21, "inv": "Вс 2384/1", "name": "Автоматическая станция «Луна-16»", "hall": "luna", "desc": "В сентябре 1970 года впервые в автоматическом режиме доставила на Землю лунный грунт — 101 грамм.", "img": ""}, {"id": 22, "inv": "Кп 1101", "name": "«Луноход-1»", "hall": "luna", "desc": "Первый в мире самоходный аппарат на другом небесном теле. Доставлен на Луну станцией «Луна-17» в 1970 году; размером с «Жигули».", "img": "/_blob/e1bfb6b3920d50e77ca3178a8feec21b"}, {"id": 47, "inv": "Вр 971", "name": "Скафандр «Кречет»", "hall": "luna", "desc": "Скафандр для выхода в открытый космос и работы на поверхности Луны по советской лунной программе.", "img": ""}, {"id": 23, "inv": "Кп 473", "name": "Спускаемый аппарат «Венера-4»", "hall": "luna", "desc": "18 октября 1967 года впервые в мире вошёл в атмосферу другой планеты и передал данные о ней.", "img": ""}, {"id": 15, "inv": "Вс 670", "name": "Спускаемый аппарат «Марс-3»", "hall": "luna", "desc": "2 декабря 1971 года впервые совершил мягкую посадку на Марс.", "img": "/_blob/9a574a899c1fce5820eb69e72c66e3f7"}, {"id": 56, "inv": "Кп 3714", "name": "Спутник «Глонасс-М»", "hall": "chelovechestvu", "desc": "Спутник отечественной навигационной системы ГЛОНАСС.", "img": ""}, {"id": 26, "inv": "Кп 3683", "name": "Корабли «Союз-Аполлон»", "hall": "mezhdu", "desc": "В июле 1975 года советский и американский корабли впервые состыковались на орбите. Экипажи: Леонов, Кубасов, Стаффорд, Бранд и Слейтон.", "img": ""}, {"id": 27, "inv": "Гик 2401", "name": "Спускаемый аппарат «Союз-37»", "hall": "mezhdu", "desc": "В августе 1980 года на «Союзе-37» стартовал советско-вьетнамский экипаж по программе «Интеркосмос».", "img": ""}, {"id": 25, "inv": "Гик 1103", "name": "Стыковочный агрегат АПАС", "hall": "mezhdu", "desc": "Андрогинный периферийный агрегат стыковки: любой из двух узлов может быть и активным, и пассивным.", "img": ""}, {"id": 30, "inv": "Кп 3715", "name": "Аппарат «КОСПАС-САРСАТ»", "hall": "mezhdu", "desc": "Спутник международной системы, которая определяет координаты терпящих бедствие на суше и на море.", "img": ""}, {"id": 29, "inv": "Кп 3748", "name": "Международная космическая станция", "hall": "mezhdu", "desc": "Модель МКС — пилотируемой станции, в проекте которой участвуют 16 стран.", "img": "/_blob/706a1ce69f0d76b841803639df47c06e"}, {"id": 31, "inv": "Кп 3703", "name": "Стартовый комплекс Байконура с РН «Союз»", "hall": "park", "desc": "Модель стартового комплекса космодрома Байконур с ракетой-носителем «Союз» в опорах-«тюльпане».", "img": ""}, {"id": 38, "inv": "Кп 3747", "name": "Стартовый комплекс «Спейс шаттл»", "hall": "park", "desc": "Модель стартового комплекса 39 в Космическом центре Кеннеди с системой «Спейс шаттл».", "img": ""}, {"id": 900, "inv": "—", "name": "Ракета-носитель «Сатурн-5»", "hall": "park", "desc": "Модель американской сверхтяжёлой ракеты, доставившей экипажи «Аполлонов» к Луне.", "img": ""}, {"id": 33, "inv": "Кп 3681", "name": "Ракета-носитель «Протон»", "hall": "park", "desc": "Выводил на орбиту станции «Салют», «Мир», модули МКС и спутники связи.", "img": ""}, {"id": 41, "inv": "Кп 3744", "name": "Ракета-носитель «Великий поход-2F»", "hall": "park", "desc": "Китайская ракета для кораблей «Шэньчжоу». 15 октября 2003 года с её помощью состоялся первый пилотируемый полёт Китая.", "img": ""}, {"id": 32, "inv": "Кп 3640", "name": "Жидкостный ракетный двигатель РД-107", "hall": "park", "desc": "Двигатель первой ступени ракеты-носителя «Восток»: четыре основные камеры и две рулевые.", "img": ""}, {"id": 37, "inv": "Кп 3688", "name": "«Эксплорер-1»", "hall": "park", "desc": "Первый американский искусственный спутник Земли, запущен 31 января 1958 года.", "img": ""}, {"id": 34, "inv": "Кп 3755", "name": "Комплекс «Морской старт»", "hall": "park", "desc": "Международный ракетно-космический комплекс: ракеты стартовали с плавучей платформы в Тихом океане.", "img": ""}, {"id": 35, "inv": "Кп 3743", "name": "Система «Энергия-Буран»", "hall": "park", "desc": "Многоразовая система: сверхтяжёлая «Энергия» и орбитальный корабль «Буран». Единственный полёт 15 ноября 1988 года закончился полностью автоматической посадкой.", "img": ""}, {"id": 20, "inv": "Кп 3700", "name": "Космический корабль «Союз»", "hall": "park", "desc": "Полноразмерный корабль: бытовой отсек, спускаемый аппарат «Союза ТМА-4» и приборно-агрегатный отсек.", "img": ""}], "rect": {"utro": [30, 8, 40, 34], "tvortsy": [6, 8, 22, 34], "dom": [72, 8, 22, 52], "kino": [6, 46, 22, 16], "vest": [30, 46, 40, 40], "luna": [6, 8, 30, 40], "mezhdu": [38, 8, 26, 40], "chelovechestvu": [66, 8, 28, 22], "park": [6, 52, 88, 38]}};
+const STORY = {
+  12: { page: 'Vostok.dc.html', story: '12 апреля 1961 года Юрий Гагарин облетел Землю за 108 минут и стал первым человеком в космосе. Шар возвращался на Землю сам, а космонавт катапультировался на высоте около 7 километров и спускался на парашюте.',
+    nums: [['108','мин','полёт Гагарина'],['1','виток','вокруг Земли'],['2,3','м','диаметр шара']],
+    facts: ['Тёмная поверхность — обгоревшая при входе в атмосферу теплозащита','Через оптический прибор «Взор» у ног космонавт мог ориентировать корабль','Ручное управление было закрыто кодовым замком, код лежал в конверте','Гагарин приземлился в Саратовской области, недалеко от Энгельса'] },
+  10: { page: 'Sputnik.dc.html', story: 'Первый искусственный спутник Земли. Его запустили 4 октября 1957 года с Байконура ракетой Р-7. Полированный шар с четырьмя антеннами передавал сигнал «бип-бип», который ловили радиолюбители по всему миру.',
+    nums: [['83,6','кг','масса'],['58','см','диаметр'],['92','дня','на орбите']],
+    facts: ['Две пары антенн длиной 2,4 и 2,9 метра','Передатчики работали около трёх недель — пока не сели батареи','Спутник сделал около 1440 витков и сгорел в атмосфере 4 января 1958 года','Корпус собран из двух полусфер, внутри — батареи и радиопередатчики'] }
+};
+const EXTRA = {"12": {"sheet": "sh-vo", "f0": 5, "credit": "Модель: tashtego · CC BY-NC 4.0", "people": [["Сергей Королёв", "главный конструктор", "/_blob/37c54fa07238a8dbcedaaa1575d7a3b3"], ["Олег Ивановский", "ведущий конструктор корабля «Восток»", "/_blob/c06665b07abb2c88f4187cb65ea6f801"], ["Константин Феоктистов", "один из проектантов корабля", "/_blob/ac7ebae9e26327228cd0d18c31663ab5"], ["Семён Алексеев", "главный конструктор катапультного кресла и скафандра", ""]]}, "10": {"sheet": "sh-sp", "f0": 0, "credit": "Модель: uperesito · CC BY 4.0", "long": [["Шар 58 сантиметров", "Снаружи ПС-1 — полированный шар с четырьмя антеннами. Полировка нужна была не для красоты: блестящая поверхность меньше нагревалась на солнце."], ["Герметичный корпус", "Две полусферы из алюминиевого сплава, стянутые болтами по фланцу. Внутри — азот: он переносил тепло от приборов к стенкам."], ["Антенны", "Две пары штырей длиной 2,4 и 2,9 метра. Спутник передавал сигнал на двух частотах — около 20 и 40 мегагерц, их ловили радиолюбители по всему миру."], ["Радиопередатчик", "Знаменитое «бип-бип» — это импульсы около трети секунды. По их длительности на Земле судили о температуре и давлении внутри шара."], ["Батареи", "Серебряно-цинковые аккумуляторы — больше половины массы спутника. Их хватило примерно на три недели работы передатчиков."], ["Вентилятор", "Когда внутри становилось слишком жарко, включался вентилятор и гнал азот к стенкам корпуса, а они отдавали тепло в космос."], ["Задняя полусфера", "Вторая половина корпуса с защитным экраном замыкала шар. В собранном виде спутник весил 83,6 килограмма."]], "people": [["Сергей Королёв", "главный конструктор ОКБ-1", "/_blob/37c54fa07238a8dbcedaaa1575d7a3b3"], ["Михаил Тихонравов", "один из авторов проекта первого спутника", "/_blob/a7080d8697a4e8e4f6f493ea506f0933"], ["Михаил Хомяков", "ведущий конструктор ПС-1", ""], ["Вячеслав Лаппо", "разработчик радиопередатчика", ""]]}};
+Object.keys(EXTRA).forEach(k => Object.assign(STORY[k], EXTRA[k]));
+const posOf = (f) => { const n = ((f % 36) + 36) % 36; return (n % 6) * 20 + "% " + Math.floor(n / 6) * 20 + "%"; };
+const nb = (t) => t.replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|\d+)\s/g, '$1$2\u00A0');
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t = setInterval(() => {
+      const st = this.state || {}; const S = st.ex != null && STORY[st.ex]; if (!S) return; const up = {};
+      if (S.sheet && !this.drag && !st.lockF) up.f = ((st.f ?? S.f0) + 1) % 36;
+      if (st.listen) { const p = (st.p || 0) + 0.6; up.p = p >= 100 ? 0 : p; if (p >= 100) up.listen = false; }
+      if (Object.keys(up).length) this.setState(up);
+    }, 140);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const _d = new Date().getDay(); const todayTill = _d === 1 ? 'Сегодня выходной' : 'Сегодня до ' + ((_d === 4 || _d === 6) ? '21:00' : '19:00');
+    const st = this.state || {};
+    const accent = this.props.accent ?? '#FF4F36';
+    const floor = st.floor || 'upper';
+    const hallKey = st.hall && MAP.halls[st.hall] && MAP.halls[st.hall].floor === floor ? st.hall : null;
+    const exSel = MAP.ex.find(e => e.id === st.ex) || null;
+    const keys = Object.keys(MAP.rect).filter(k => MAP.halls[k].floor === floor);
+    let n = 0; const numOf = {};
+    keys.forEach(k => MAP.ex.filter(e => e.hall === k).forEach(e => { numOf[e.id] = ++n; }));
+    const pick = (o) => () => this.setState(o);
+    const floors = [['upper', 'Этаж 1'], ['lower', 'Этаж 0']].map(([k, label]) => ({ label, on: String(k === floor), bg: k === floor ? '#E6DFE4' : 'transparent', fg: k === floor ? '#101214' : '#C8C2CF', pick: pick({ floor: k, hall: null, ex: null }) }));
+    const hallList = keys.map(k => ({ name: MAP.halls[k].name, count: String(MAP.ex.filter(e => e.hall === k).length || '—'), fg: k === hallKey ? accent : '#E6DFE4', font: k === hallKey ? "600 16px 'Geist'" : "400 16px 'Geist'", pick: pick({ hall: k, ex: null }) }));
+    const pins = [];
+    keys.forEach(k => MAP.ex.filter(e => e.hall === k && MAP.pos[e.id]).forEach(e => {
+      const [x, y] = MAP.pos[e.id]; const on = exSel && exSel.id === e.id, big = on || k === hallKey;
+      const s = on ? 34 : big ? 26 : 14;
+      pins.push({ name: e.name, x, y, s, m: -s / 2, label: big ? String(numOf[e.id]) : '', bg: on ? accent : big ? '#E6DFE4' : accent, fg: on ? '#101214' : '#101214', glow: on ? '0 0 0 8px rgba(255,79,54,.25)' : '0 0 0 3px rgba(255,79,54,.18)', pick: pick({ hall: k, ex: e.id, f: null, ch: 0, listen: false, p: 0, lockF: false }) });
+    }));
+    
+    const exList = hallKey ? MAP.ex.filter(e => e.hall === hallKey).map(e => ({ name: e.name, num: String(numOf[e.id]), numColor: exSel && exSel.id === e.id ? accent : '#8A8190', bg: exSel && exSel.id === e.id ? '#211E24' : 'transparent', pick: pick({ ex: e.id, f: null, ch: 0, listen: false, p: 0, lockF: false }) })) : [];
+    const SX = exSel ? STORY[exSel.id] : null;
+    const fr = st.f ?? (SX && SX.f0) ?? 0, ch = st.ch || 0;
+    const LG = SX && SX.long ? SX.long : [], nL = LG.length || 1;
+    const lines = SX ? [SX.story, ...SX.facts] : [];
+    const tot = lines.join(' ').length; let acc = 0, cur = 0;
+    for (let k = 0; k < lines.length; k++) { acc += lines[k].length; if ((st.p || 0) / 100 * tot <= acc) { cur = k; break; } }
+    const hallEx = exSel ? MAP.ex.filter(e => e.hall === exSel.hall) : [];
+    return {
+      todayTill,
+      accent, floors, hallList, pins, exList,
+      mapImg: floor === 'upper' ? '/_blob/6d178f57cc9582727b94a1f9e8bbd9cb' : '/_blob/72ddcf759b05965be379379ccc61769b',
+      isUpper: floor === 'upper',
+      floorTitle: (floor === 'upper' ? 'Этаж 1 · ' : 'Этаж 0 · ') + keys.length + ' зон · ' + n + ' экспонатов',
+      hasHall: !!hallKey, hallDesc: hallKey ? MAP.halls[hallKey].desc : '',
+      hasEx: !!exSel, exName: exSel ? exSel.name : '', exInv: exSel ? exSel.inv : '', exDesc: exSel ? exSel.desc : '',
+      exHall: exSel ? MAP.halls[exSel.hall].name : '', exImg: exSel ? exSel.img : '',
+      noEx: !exSel, exNum: exSel ? String(numOf[exSel.id] || '') : '',
+      exStory: exSel ? nb(STORY[exSel.id] ? STORY[exSel.id].story : exSel.desc) : '',
+      exNums: exSel && STORY[exSel.id] ? STORY[exSel.id].nums.map(([v, u, c]) => ({ v, u, c })) : [],
+      hasNums: !!(exSel && STORY[exSel.id]),
+      exFacts: exSel && STORY[exSel.id] ? STORY[exSel.id].facts.map((t, i) => ({ l: 'ABCD'[i] + '.', t: nb(t) })) : [],
+      hasFacts: !!(exSel && STORY[exSel.id]),
+      exPage: exSel && STORY[exSel.id] ? STORY[exSel.id].page : 'Main.dc.html#items',
+      exPageLabel: exSel && STORY[exSel.id] ? 'Полная страница экспоната' : 'Страница экспоната · скоро',
+      mainFlex: exSel ? '1 1 50%' : '999 1 640px', floorName: floor === 'upper' ? 'Этаж 1' : 'Этаж 0',
+      hasSheet: !!(SX && SX.sheet), plainImg: !!(exSel && !(SX && SX.sheet) && exSel.img), sheetClass: SX && SX.sheet ? SX.sheet : '',
+      credit: SX && SX.credit ? SX.credit : '', framePos: posOf(fr), deg: String(fr * 10).padStart(3, '0'),
+      dragStart: (e) => { this.drag = { x: e.clientX, f: fr }; }, dragMove: (e) => { if (!this.drag) return; const nf = this.drag.f - Math.round((e.clientX - this.drag.x) / 12); this.setState({ f: ((nf % 36) + 36) % 36 }); }, dragEnd: () => { this.drag = null; },
+      listenOn: !!st.listen, listenPct: Math.round(st.p || 0), listenIcon: st.listen ? 'II' : '▶', toggleListen: () => this.setState({ listen: !st.listen }),
+      listenLines: lines.map((t, k) => ({ t: nb(t), fg: k === cur ? '#E6DFE4' : k < cur ? '#6B6270' : '#A399A8' })),
+      hasLong: !!(SX && SX.long), chNum: String(ch + 1).padStart(2, '0'), chTotal: String(nL).padStart(2, '0'), chTitle: LG[ch] ? LG[ch][0] : '', chText: LG[ch] ? nb(LG[ch][1]) : '',
+      chBar: LG.map((_, k) => ({ bg: k <= ch ? accent : '#2A262C' })),
+      chPrev: () => { const c = (ch - 1 + nL) % nL; this.setState({ ch: c, f: Math.round(c * 36 / nL), lockF: true }); },
+      chNext: () => { const c = (ch + 1) % nL; this.setState({ ch: c, f: Math.round(c * 36 / nL), lockF: true }); },
+      hasCrew: !!(SX && SX.people), exCrew: SX && SX.people ? SX.people.map(([n, r, ph]) => ({ n, r, ph, noPh: !ph, m: n.split(' ').map(w => w[0]).join('') })) : [],
+      prevEx: () => { if (!hallEx.length) return; const k = hallEx.findIndex(e => e.id === exSel.id); const e = hallEx[(k - 1 + hallEx.length) % hallEx.length]; this.setState({ ex: e.id, f: null, ch: 0, listen: false, p: 0, lockF: false }); },
+      nextEx: () => { if (!hallEx.length) return; const k = hallEx.findIndex(e => e.id === exSel.id); const e = hallEx[(k + 1) % hallEx.length]; this.setState({ ex: e.id, f: null, ch: 0, listen: false, p: 0, lockF: false }); },
+      clearEx: pick({ ex: null, listen: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

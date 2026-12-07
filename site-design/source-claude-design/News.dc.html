@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Новости — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+button,input,textarea,select{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#6B6270}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+  <div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="about" hint-size="100%,80px"></dc-import></div>
+  <section style="padding:56px 32px 28px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between">
+    <h1 style="margin:0;font:300 clamp(58px,7.2vw,112px)/.88 'Geist';letter-spacing:-.05em">{{title}}</h1>
+    <nav aria-label="Разделы пресс-центра" style="display:flex;gap:28px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.pick}}" aria-current="{{t.cur}}" style="padding:0 0 8px;border:0;border-bottom:1px solid {{t.bd}};background:none;color:{{t.fg}};cursor:pointer;font:400 18px 'Geist'">{{t.l}} <span style="font:400 13px 'Geist Mono';color:#6B6270">{{t.n}}</span></button></sc-for></nav>
+  </section>
+  <section style="padding:0 32px 32px">
+    <a href="#" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:20px 24px;border-radius:4px;border:1px solid {{accent}};background:rgba(255,79,54,.06)"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Важно для визита</span><span style="font:400 18px 'Geist'">28&nbsp;декабря&nbsp;— технический день, музей закрыт</span><span style="margin-left:auto;font:500 14px 'Geist';color:{{accent}}">График на&nbsp;декабрь →</span></a>
+  </section>
+  <section style="padding:0 32px 120px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div style="flex:999 1 760px;min-width:0">
+      <sc-if value="{{isNews}}" hint-placeholder-val="{{ true }}">
+        <div role="group" aria-label="Рубрики" style="display:flex;gap:20px;padding-bottom:20px;font:400 15px 'Geist'"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:0;border:0;background:none;cursor:pointer;color:{{c.fg}};font:inherit">{{c.l}}</button></sc-for></div>
+        <a href="#" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding:0 0 40px;align-items:end"><img src="{{lead.img}}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;display:block;background:#16151A"><span style="display:flex;flex-direction:column;gap:14px"><span style="font:400 14px 'Geist';color:#A399A8">{{lead.date}} · {{lead.cat}}</span><span style="font:300 40px/1.08 'Geist';letter-spacing:-.02em">{{lead.t}}</span><span style="font:400 17px/1.55 'Geist';color:#A399A8">{{lead.d}}</span></span></a>
+
+      <sc-for list="{{rest}}" as="n" hint-placeholder-count="6">
+        <article style="display:grid;grid-template-columns:180px minmax(0,1fr) 220px;gap:28px;padding:28px 0;border-top:1px solid #2A262C">
+          <span style="display:flex;flex-direction:column;gap:8px"><span style="font:400 14px 'Geist';color:#C8C2CF">{{n.date}}</span><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{n.catColor}}">{{n.cat}}</span></span>
+          <span style="display:flex;flex-direction:column;gap:10px"><button type="button" onClick="{{n.toggle}}" aria-expanded="{{n.open}}" style="padding:0;border:0;background:none;color:#E6DFE4;text-align:left;cursor:pointer;font:300 28px/1.2 'Geist';letter-spacing:-.01em">{{n.t}}</button><span style="font:400 16px/1.55 'Geist';color:#A399A8">{{n.d}}</span>
+            <sc-if value="{{n.isOpen}}" hint-placeholder-val="{{ false }}"><span style="font:400 16px/1.6 'Geist';color:#C8C2CF">[Полный текст новости из&nbsp;админки: абзацы, фото, ссылки]</span></sc-if></span>
+          <sc-if value="{{n.img}}" hint-placeholder-val="{{ true }}"><img src="{{n.img}}" alt="" style="width:220px;height:150px;object-fit:cover;border-radius:4px;display:block"></sc-if>
+        </article>
+      </sc-for>
+      <button type="button" style="margin-top:24px;height:52px;padding:0 24px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;font:500 15px 'Geist';cursor:pointer">Показать ещё</button>
+          </sc-if>
+      <sc-if value="{{isAfisha}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{anons}}" as="e" hint-placeholder-count="5">
+          <a href="{{e.href}}" style="display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:28px;align-items:center;padding:26px 0;border-top:1px solid #2A262C"><span style="font:300 30px/1 'Geist';letter-spacing:-.02em">{{e.when}}</span><span style="display:flex;flex-direction:column;gap:6px"><span style="font:400 22px/1.25 'Geist'">{{e.t}}</span><span style="font:400 15px 'Geist';color:#A399A8">{{e.d}}</span></span><span style="font:500 14px 'Geist';color:{{accent}}">{{e.cta}} →</span></a>
+        </sc-for>
+        <p style="margin:24px 0 0;font:400 14px/1.5 'Geist';color:#8A8190">Анонсы живут до&nbsp;даты события, потом уходят в&nbsp;архив. Итог события публикуется уже новостью.</p>
+      </sc-if>
+      <sc-if value="{{isMedia}}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+          <sc-for list="{{media}}" as="m" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:4px;background:#16151A;border:1px solid #24212A;min-height:170px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">{{m.k}}</span><span style="font:400 19px/1.3 'Geist';color:#C8C2CF">{{m.t}}</span><span style="margin-top:auto;font:400 13px 'Geist';color:#6B6270">{{m.s}}</span></div></sc-for>
+        </div>
+        <p style="margin:24px 0 0;font:400 14px/1.5 'Geist';color:#8A8190">Сюда пресс-служба добавляет публикации и&nbsp;эфиры со&nbsp;ссылкой на&nbsp;источник. Плюс медиакит для&nbsp;журналистов и&nbsp;заявка на&nbsp;съёмку.</p>
+      </sc-if>
+    </div>
+    <aside style="flex:1 1 300px;position:sticky;top:110px;display:flex;flex-direction:column;gap:12px">
+      <sc-if value="{{showSoon}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;margin-bottom:28px"><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190;padding-bottom:10px">Скоро в&nbsp;музее</div><sc-for list="{{soon}}" as="e" hint-placeholder-count="3"><a href="{{e.href}}" style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid #2A262C"><span style="font:400 13px 'Geist';color:{{accent}}">{{e.when}}</span><span style="font:400 17px/1.3 'Geist'">{{e.t}}</span></a></sc-for><button type="button" onClick="{{toAfisha}}" style="align-self:flex-start;margin-top:8px;padding:0;border:0;background:none;color:#A399A8;cursor:pointer;font:400 14px 'Geist'">Все анонсы →</button></div></sc-if>
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Новости первыми</div>
+      <a href="https://max.ru/kosmo_museum" style="display:flex;justify-content:space-between;padding:18px 20px;border-radius:4px;background:#16151A;border:1px solid #24212A;font:400 17px 'Geist'">Канал в&nbsp;MAX<span style="color:{{accent}}">↗</span></a>
+      <a href="https://t.me/kosmo_museum" style="display:flex;justify-content:space-between;padding:18px 20px;border-radius:4px;background:#16151A;border:1px solid #24212A;font:400 17px 'Geist'">Telegram<span style="color:{{accent}}">↗</span></a>
+      <a href="http://www.vk.com/kosmo_museum" style="display:flex;justify-content:space-between;padding:18px 20px;border-radius:4px;background:#16151A;border:1px solid #24212A;font:400 17px 'Geist'">ВКонтакте<span style="color:{{accent}}">↗</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;padding:18px 20px;border-radius:4px;background:#16151A;border:1px solid #24212A;font:400 17px 'Geist'">Пресс-служба<span style="color:{{accent}}">→</span></a>
+    </aside>
+  </section>
+
+  <footer style="padding:28px 32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:400 13px 'Geist';color:#8A8190">
+    <span>Музей космонавтики · Проспект Мира, 111 · +7&nbsp;499&nbsp;750-23-00</span><span>Концепт · студия Perasperadastra</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"tab":{"editor":"select","default":"news","options":["news","afisha","media"]},"$preview":{"width":1440,"height":2900}}'>
+const NEWS = [{"date": "1 декабря 2026", "c": "visit", "t": "График работы на декабрь", "d": "28 декабря — технический день: только в этот понедельник музей не будет работать.", "img": "/_blob/5a211ab7edd9f3ea71be1ab6c0dc1976"}, {"date": "4 ноября 2026", "c": "chron", "t": "Ежегодная акция «Ночь искусств» прошла в Музее космонавтики", "d": "Акция была приурочена ко Дню народного единства и прошла с 3 по 4 ноября.", "img": "/_blob/7ba66a1b69d1da3b16944eb0365ab2c5"}, {"date": "1 ноября 2026", "c": "events", "t": "Открылась выставка «Дни Дальнего Востока в Москве»", "d": "На открытии — директор музея Наталья Артюхина и внук Юрия Гагарина Юрий Кондратчик.", "img": "/_blob/1f76ee20c8d34e4a302d12baf5d12b39"}, {"date": "29 октября 2026", "c": "visit", "t": "График работы на ноябрь", "d": "Делимся актуальным графиком работы Музея космонавтики.", "img": ""}, {"date": "24 октября 2026", "c": "chron", "t": "Музей космонавтики — лауреат в номинации «Лучший музей Москвы»", "d": "Премия Минкультуры за вклад в программу «Пушкинская карта».", "img": "/_blob/15002046693a92e85994acc419a35128"}, {"date": "20 октября 2026", "c": "chron", "t": "35 лет эксперименту «Софора»", "d": "Сборка большой металлической фермы в открытом космосе без сварки и болтов на станции «Мир», июль 1991 года.", "img": "/_blob/70bf66250c26f59a2984fdc1f9818395"}, {"date": "15 октября 2026", "c": "visit", "t": "Московская музейная неделя снова прошла в музее", "d": "Каждую третью неделю месяца — бесплатный вход по заранее оформленным билетам.", "img": ""}, {"date": "10 октября 2026", "c": "events", "t": "Всемирная неделя космоса: программа 4–10 октября", "d": "Новый взгляд на историю отечественной космонавтики и профессию покорителя орбиты.", "img": "/_blob/88c44f989c5a9ec047758b58400e2cb5"}];
+const CATS = [["all", "Все"], ["visit", "Для визита"], ["events", "События"], ["chron", "Хроника"]];
+const ANONS = [
+ {"when":"14–30 дек","t":"Космическая ёлка","d":"Новогодняя программа для детей 6+, 60 минут, группа до 20 человек","cta":"Записаться","href":"Excursion.dc.html"},
+ {"when":"3-я неделя","t":"Московская музейная неделя","d":"Бесплатный вход по заранее оформленным билетам","cta":"Билеты","href":"Tickets.dc.html"},
+ {"when":"Ежедневно","t":"Планетарий: 5 фильмов о космосе","d":"Сеансы по расписанию, билет отдельно","cta":"Расписание","href":"Event.dc.html"},
+ {"when":"Сейчас","t":"«Дни Дальнего Востока в Москве»","d":"Выставка в залах музея","cta":"Подробнее","href":"Event.dc.html"},
+ {"when":"28 дек","t":"Технический день","d":"Музей закрыт для посетителей","cta":"График","href":"#"}];
+const MEDIA = [["Публикация","[Материал о музее — заголовок из СМИ]","[Издание · дата]"],["Эфир","[ТВ- или радиоэфир с участием музея]","[Канал · дата]"],["Интервью","[Интервью директора или экскурсовода]","[Издание · дата]"],["Медиакит","Логотипы, фото залов и экспонатов, факты о музее","Скачать архив"],["Аккредитация","Заявка на съёмку в залах музея","Форма для журналистов"],["Контакты","Пресс-служба музея","[e-mail и телефон с сайта]"]];
+const TABS = [["news","Новости"],["afisha","Анонсы"],["media","Музей в СМИ"]];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {}; const accent = this.props.accent ?? '#FF4F36'; const cat = st.cat || 'all'; const open = st.open ?? -1; const tab = st.tab || this.props.tab || 'news';
+    const name = (k) => (CATS.find(c => c[0] === k) || ['', ''])[1];
+    const items = NEWS.map((n, i) => ({ ...n, i })).filter(n => cat === 'all' || n.c === cat).map(n => ({ date: n.date, t: n.t, d: n.d, img: n.img, cat: name(n.c), catColor: n.c === 'visit' ? accent : '#8A8190',
+        open: String(open === n.i), isOpen: open === n.i, toggle: () => this.setState({ open: open === n.i ? -1 : n.i }) }));
+    const counts = { news: NEWS.length, afisha: ANONS.length, media: MEDIA.length };
+    return { accent, title: tab === 'news' ? 'Новости' : tab === 'afisha' ? 'Анонсы' : 'Музей в СМИ',
+      isNews: tab === 'news', isAfisha: tab === 'afisha', isMedia: tab === 'media', showSoon: tab !== 'afisha',
+      tabs: TABS.map(([k, l]) => ({ l, n: String(counts[k]), cur: k === tab ? 'page' : 'false', fg: k === tab ? '#E6DFE4' : '#8A8190', bd: k === tab ? '#E6DFE4' : 'transparent', pick: () => this.setState({ tab: k }) })),
+      cats: CATS.map(([k, l]) => { const on = k === cat; return { l, on: String(on), fg: on ? '#E6DFE4' : '#8A8190', pick: () => this.setState({ cat: k }) }; }),
+      lead: items[0] || { img: '', t: '', d: '', date: '', cat: '' }, rest: items.slice(1),
+      anons: ANONS, soon: ANONS.slice(0, 3), toAfisha: () => this.setState({ tab: 'afisha' }),
+      media: MEDIA.map(([k, t, s]) => ({ k, t, s })) };
+  }
+}
+</script>
+</body>
+</html>

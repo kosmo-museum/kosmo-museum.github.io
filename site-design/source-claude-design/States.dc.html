@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Состояния — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+@font-face{font-family:'Plex';src:url(/_blob/1e89dc4cac31afab2ace3cdd911e2c84) format('truetype');font-weight:400}
+@font-face{font-family:'Plex';src:url(/_blob/121b967f2faeffebc0e9afc74d15a171) format('truetype');font-weight:500}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+button,input,textarea,select{font-family:inherit}
+@keyframes sig{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+
+<section style="padding:72px 32px 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap">
+  <div style="display:flex;flex-direction:column;gap:18px"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Система · состояния</span><h1 style="margin:0;font:300 96px/.92 'Geist';letter-spacing:-.05em">Когда что-то<br>не&nbsp;так</h1></div>
+  <p style="margin:0;max-width:460px;font:400 17px/1.55 'Geist';color:#A399A8">Частые экраны, которые обычно забывают: выходной, мест нет, событие прошло, ничего не&nbsp;найдено, загрузка и&nbsp;404. В&nbsp;каждом&nbsp;— следующий шаг, а&nbsp;не&nbsp;тупик.</p>
+</section>
+<section style="padding:0 32px 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px"><div style="display:flex;flex-direction:column;gap:10px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">404 · связь потеряна</span><div style="position:relative;height:420px;border:1px solid #2A262C;border-radius:4px;overflow:hidden;background:#0E0F12"><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:40px">
+  <div style="display:flex;align-items:center;gap:12px;font:500 12px 'Geist Mono';letter-spacing:.06em;color:#8A8190"><span style="width:10px;height:10px;border-radius:50%%;background:#4A444E;animation:blink 1.4s steps(1) infinite"></span>СВЯЗЬ ПОТЕРЯНА · 404</div>
+  <span style="font:300 64px/.95 'Geist';letter-spacing:-.045em">Эта страница<br>вне зоны приёма</span>
+  <span style="font:400 15px/1.55 'Geist';color:#A399A8;max-width:420px">Возможно, её перенесли или адрес набран с&nbsp;ошибкой. Попробуйте найти нужное в&nbsp;коллекции или вернитесь на&nbsp;главную.</span>
+  <div style="display:flex;gap:8px;margin-top:6px"><a href="MainFinal.dc.html" style="height:48px;padding:0 18px;border-radius:4px;background:#E6DFE4;color:#101214;display:flex;align-items:center;font:600 14px 'Geist'">Вернуться на&nbsp;Землю</a><a href="Catalog.dc.html" style="height:48px;padding:0 18px;border-radius:4px;border:1px solid #3D3740;display:flex;align-items:center;font:500 14px 'Geist'">Поиск по&nbsp;коллекции</a></div>
+</div>
+<svg viewBox="0 0 600 420" width="600" height="420" aria-hidden="true" style="position:absolute;right:-120px;top:0;opacity:.35"><g fill="none" stroke="#E6DFE4"><circle cx="300" cy="210" r="60"/><circle cx="300" cy="210" r="120" stroke-dasharray="2 6"/><circle cx="300" cy="210" r="180" stroke-dasharray="2 10"/></g></svg></div></div><div style="display:flex;flex-direction:column;gap:10px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Музей закрыт сегодня</span><div style="position:relative;height:420px;border:1px solid #2A262C;border-radius:4px;overflow:hidden;background:#0E0F12"><div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;align-items:center;gap:12px;font:400 13px 'Geist Mono';color:#E6DFE4"><span style="width:8px;height:8px;border-radius:50%%;background:#8A8190"></span>СЕГОДНЯ ВЫХОДНОЙ</div>
+  <span style="font:300 52px/.98 'Geist';letter-spacing:-.04em">По&nbsp;понедельникам музей закрыт</span>
+  <span style="font:400 15px/1.55 'Geist';color:#A399A8">Ближайший день — завтра, вторник, с&nbsp;10:00 до&nbsp;19:00. Билеты на&nbsp;него уже можно купить.</span>
+  <div style="margin-top:auto;display:flex;gap:8px"><a href="Tickets.dc.html" style="height:48px;padding:0 18px;border-radius:4px;background:{{accent}};color:#101214;display:flex;align-items:center;font:600 14px 'Geist'">Билет на&nbsp;вторник</a><a href="Features.dc.html" style="height:48px;padding:0 18px;border-radius:4px;border:1px solid #3D3740;display:flex;align-items:center;font:500 14px 'Geist'">Музей онлайн: этот день</a></div>
+</div></div></div><div style="display:flex;flex-direction:column;gap:10px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Нет мест на дату</span><div style="position:relative;height:420px;border:1px solid #2A262C;border-radius:4px;overflow:hidden;background:#0E0F12"><div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;gap:14px">
+  <span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Космическая ёлка · 28 декабря</span>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><span style="height:52px;border-radius:4px;border:1px solid #2A262C;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px 'Geist Mono';color:#4A444E;text-decoration:line-through">10:00<span style="font:400 10px 'Geist'">нет мест</span></span><span style="height:52px;border-radius:4px;border:1px solid #2A262C;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px 'Geist Mono';color:#4A444E;text-decoration:line-through">12:00<span style="font:400 10px 'Geist'">нет мест</span></span><span style="height:52px;border-radius:4px;border:1px solid #2A262C;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px 'Geist Mono';color:#4A444E;text-decoration:line-through">14:00<span style="font:400 10px 'Geist'">нет мест</span></span><span style="height:52px;border-radius:4px;border:1px solid #2A262C;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px 'Geist Mono';color:#4A444E;text-decoration:line-through">16:00<span style="font:400 10px 'Geist'">нет мест</span></span></div>
+  <div style="display:flex;align-items:center;gap:16px;margin-top:10px"><span style="font:300 34px/1 'Geist';letter-spacing:-.03em">Мест нет</span><span style="font:400 14px 'Geist';color:#A399A8">ближайшие свободные — 29 и&nbsp;30 декабря</span></div>
+  <div style="margin-top:auto;display:flex;gap:8px"><span style="height:48px;padding:0 18px;border-radius:4px;background:#E6DFE4;color:#101214;display:flex;align-items:center;font:600 14px 'Geist'">Выбрать 29 декабря</span><span style="height:48px;padding:0 18px;border-radius:4px;border:1px solid #3D3740;display:flex;align-items:center;font:500 14px 'Geist'">Сообщить, если появятся места</span></div>
+  <div style="position:absolute;right:26px;top:84px"><svg viewBox="0 0 160 160" width="110" height="110" aria-hidden="true" style="transform:rotate(12deg);opacity:0.9;mix-blend-mode:normal;display:block">
+  <defs><path id="st1" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/><filter id="st1f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+  <g filter="url(#st1f)" fill="none" stroke="#FF6A55">
+    <circle cx="80" cy="80" r="76" stroke-width="2.4"/><circle cx="80" cy="80" r="50" stroke-width="1.4"/>
+    <text font-family="Plex" font-weight="500" font-size="11.5" letter-spacing="2.2" fill="#FF6A55" stroke="none"><textPath href="#st1" startOffset="0">МЕСТ НЕТ · ЁЛКА · </textPath></text>
+    <text x="80" y="76" text-anchor="middle" font-family="Plex" font-weight="500" font-size="17" fill="#FF6A55" stroke="none">28.12</text>
+    <text x="80" y="96" text-anchor="middle" font-family="Plex" font-size="9.5" letter-spacing="1.2" fill="#FF6A55" stroke="none">ЗАНЯТО</text>
+    <path d="M38 80h8M114 80h8" stroke-width="1.4"/>
+  </g>
+</svg></div>
+</div></div></div><div style="display:flex;flex-direction:column;gap:10px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Событие прошло</span><div style="position:relative;height:420px;border:1px solid #2A262C;border-radius:4px;overflow:hidden;background:#0E0F12"><div style="position:absolute;inset:0;display:grid;grid-template-columns:200px 1fr">
+  <div style="position:relative;background:#07080A;overflow:hidden;filter:grayscale(1);opacity:.5"><div style="position:absolute;inset:0;display:grid;place-items:center;font:200 80px 'Geist';color:#2A262C">04.11</div></div>
+  <div style="padding:32px;display:flex;flex-direction:column;gap:14px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Событие прошло · 04.11.2026</span><span style="font:300 40px/1 'Geist';letter-spacing:-.03em;color:#A399A8">«Ночь искусств» в&nbsp;Музее космонавтики</span><span style="font:400 15px/1.55 'Geist';color:#8A8190">Как это было — запись в&nbsp;бортжурнале. Следующая «Ночь» — [дата].</span>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px"><a href="News.dc.html" style="font:500 15px 'Geist';color:{{accent}}">Читать запись →</a><a href="Events.dc.html" style="font:500 15px 'Geist';color:#E6DFE4">Что будет в&nbsp;декабре →</a></div></div>
+</div></div></div><div style="display:flex;flex-direction:column;gap:10px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Поиск без результата</span><div style="position:relative;height:420px;border:1px solid #2A262C;border-radius:4px;overflow:hidden;background:#0E0F12"><div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;gap:14px">
+  <div style="height:48px;border-radius:4px;border:1px solid #3D3740;display:flex;align-items:center;padding:0 14px;font:400 15px 'Geist';color:#E6DFE4">Белка и Стрелка в скафандрах</div>
+  <span style="font:300 40px/1 'Geist';letter-spacing:-.03em;margin-top:18px">Дело не&nbsp;найдено</span>
+  <span style="font:400 15px/1.55 'Geist';color:#A399A8">Похоже, такого предмета нет в&nbsp;основной экспозиции. Возможно, вы искали:</span>
+  <div style="display:flex;flex-direction:column;gap:0"><a href="Catalog.dc.html" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2A262C;font:400 16px 'Geist'"><span>Контейнер Белки и Стрелки</span><span style="font:400 12px 'Geist Mono';color:#8A8190">Кп 411</span></a><a href="Catalog.dc.html" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2A262C;font:400 16px 'Geist'"><span>Скафандр «Беркут»</span><span style="font:400 12px 'Geist Mono';color:#8A8190">Кп 2380/1</span></a><a href="Catalog.dc.html" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2A262C;font:400 16px 'Geist'"><span>Аудиогид: трек 03</span><span style="font:400 12px 'Geist Mono';color:#8A8190">Белка и Стрелка</span></a></div>
+</div></div></div><div style="display:flex;flex-direction:column;gap:10px"><span style="font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:#8A8190">Загрузка</span><div style="position:relative;height:420px;border:1px solid #2A262C;border-radius:4px;overflow:hidden;background:#0E0F12"><div style="position:absolute;inset:0;display:grid;place-items:center">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:22px"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#2A262C"/><circle cx="60" cy="60" r="50" fill="none" stroke="{{accent}}" stroke-width="2" stroke-dasharray="60 254" style="transform-origin:60px 60px;animation:spin 1.4s linear infinite"/><circle cx="60" cy="60" r="6" fill="#E6DFE4"/></svg>
+  <span style="font:400 13px 'Geist Mono';letter-spacing:.08em;color:#A399A8">ВЫХОД НА&nbsp;ОРБИТУ…</span></div>
+</div></div></div></section>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic { renderVals() { return { accent: this.props.accent ?? "#FF4F36" }; } }
+</script>
+</body>
+</html>

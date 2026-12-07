@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>История космонавтики — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.tl{scrollbar-width:none}.tl::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214;height:100vh;min-height:900px;display:flex;flex-direction:column">
+  <div style="position:relative;z-index:30;flex:none"><dc-import name="Header" active="items" hint-size="100%,80px"></dc-import></div>
+  <div class="tl" onWheel="{{wheel}}" onScroll="{{onScroll}}" style="flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;display:flex;gap:0;padding:16px 32px 0;box-sizing:border-box">
+    <section style="flex:none;width:520px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-right:56px">
+      <h1 style="margin:0;font:300 96px/.9 'Geist';letter-spacing:-.05em">От&nbsp;формулы до&nbsp;орбиты</h1>
+      <p style="margin:0;font:400 19px/1.55 'Geist';color:#C8C2CF">Сто с&nbsp;лишним лет&nbsp;— от&nbsp;расчёта на&nbsp;бумаге до&nbsp;станции на&nbsp;орбите. Почти всё, о&nbsp;чём здесь речь, можно увидеть в&nbsp;залах музея: у&nbsp;каждой даты&nbsp;— экспонат с&nbsp;инвентарным номером.</p>
+      <span style="font:400 15px 'Geist';color:#8A8190">Листай колесом или тяни вбок →</span>
+    </section>
+      <section id="c1" data-era="0" style="flex:none;display:flex;height:100%">
+        <div style="position:relative;flex:none;width:560px;height:100%;overflow:hidden;border-radius:4px">
+          <div style="position:absolute;inset:0;background:#101214"><svg viewBox="0 0 400 640" role="img" aria-label="Чертёж ракеты ГИРД-09" style="width:100%;height:100%;display:block">
+<defs><pattern id="hg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1E1C21" stroke-width="1"/></pattern></defs>
+<rect width="400" height="640" fill="url(#hg)"/>
+<path d="M200 70 L222 140 L222 470 L250 540 L150 540 L178 470 L178 140 Z" fill="none" stroke="#E6DFE4" stroke-width="1.4"/>
+<path d="M178 200H222M178 330H222M178 430H222" stroke="#8A8190" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M150 540 L130 580 L178 560 M250 540 L270 580 L222 560" fill="none" stroke="#E6DFE4" stroke-width="1.2"/>
+<path d="M290 70V540M284 70H296M284 540H296" stroke="#FF4F36" stroke-width="1"/>
+<text x="302" y="310" fill="#FF4F36" font-family="Geist" font-size="13">2,4 м [сверить]</text>
+<text x="60" y="270" fill="#A399A8" font-family="Geist" font-size="12">бак окислителя</text><path d="M150 266H176" stroke="#A399A8"/>
+<text x="60" y="384" fill="#A399A8" font-family="Geist" font-size="12">твёрдое горючее</text><path d="M160 380H176" stroke="#A399A8"/>
+<text x="24" y="616" fill="#6B6270" font-family="Geist" font-size="11">ГИРД-09 · КП 3756 · 1933</text>
+</svg></div>
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.2) 0%,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+          <span style="position:absolute;left:32px;right:32px;bottom:32px;display:flex;flex-direction:column;gap:14px">
+            <span style="font:400 15px 'Geist';color:{{accent}}">1903–1933</span>
+            <span style="font:300 64px/.95 'Geist';letter-spacing:-.04em">Формула</span>
+            <span style="font:400 17px/1.45 'Geist';color:#C8C2CF;max-width:420px">Сначала космос был расчётом на&nbsp;бумаге и&nbsp;маленькими ракетами в&nbsp;подмосковном лесу.</span>
+          </span>
+          <span style="position:absolute;left:32px;top:28px;font:300 120px/.8 'Geist';letter-spacing:-.06em;color:rgba(230,223,228,.14)">01</span>
+        </div>
+        <article id="y1903" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:36px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1903</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Формула Циолковского</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Статья «Исследование мировых пространств реактивными приборами»: расчёт, как ракета может выйти в&nbsp;космос.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><span style="width:72px;height:72px;border-radius:4px;background:#16151A;border:1px solid #24212A;flex:none"></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Интерьер веранды дома К.&nbsp;Э.&nbsp;Циолковского</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;— · Творцы</span></span></a>
+        </article>
+        <article id="y1933" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1933</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">«ГИРД-09»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Первая отечественная ракета на&nbsp;гибридном топливе, конструкция Михаила Тихонравова. В&nbsp;Нахабине поднялась примерно на&nbsp;400&nbsp;метров.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><span style="width:72px;height:72px;border-radius:4px;background:#16151A;border:1px solid #24212A;flex:none"></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Ракета «ГИРД-09»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 3756 · Творцы</span></span></a>
+        </article>
+        <span style="flex:none;width:72px"></span>
+      </section>
+      <section id="c2" data-era="1" style="flex:none;display:flex;height:100%">
+        <div style="position:relative;flex:none;width:560px;height:100%;overflow:hidden;border-radius:4px">
+          <img src="/_blob/02e70aa32034108e6ea7f03e308e4b93" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.2) 0%,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+          <span style="position:absolute;left:32px;right:32px;bottom:32px;display:flex;flex-direction:column;gap:14px">
+            <span style="font:400 15px 'Geist';color:{{accent}}">1957–1961</span>
+            <span style="font:300 64px/.95 'Geist';letter-spacing:-.04em">Утро космической эры</span>
+            <span style="font:400 17px/1.45 'Geist';color:#C8C2CF;max-width:420px">За&nbsp;четыре года&nbsp;— от&nbsp;полированного шара на&nbsp;орбите до&nbsp;человека.</span>
+          </span>
+          <span style="position:absolute;left:32px;top:28px;font:300 120px/.8 'Geist';letter-spacing:-.06em;color:rgba(230,223,228,.14)">02</span>
+        </div>
+        <article id="y1957" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:36px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1957</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Первый спутник</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">4&nbsp;октября ПС-1 вышел на&nbsp;орбиту. Его «бип-бип» ловили радиолюбители всего мира.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/1aab18392d2d151074efe461fcb75ff9" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Первый искусственный спутник Земли</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Гик 26 · Утро космической эры</span></span></a>
+        </article>
+        <article id="y1959" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1959</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">«Луна-2» и&nbsp;«Луна-3»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Первый аппарат на&nbsp;другом небесном теле и&nbsp;первые снимки обратной стороны Луны.</span>
+          <div style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;font:400 13px 'Geist';color:#6B6270">В&nbsp;залах музея&nbsp;— [материалы по&nbsp;теме, сверить]</div>
+        </article>
+        <article id="y1960" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1960</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Белка и&nbsp;Стрелка вернулись</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">20&nbsp;августа контейнер с&nbsp;собаками приземлился. На&nbsp;корпусе видны вмятины от&nbsp;удара.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><span style="width:72px;height:72px;border-radius:4px;background:#16151A;border:1px solid #24212A;flex:none"></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Катапультируемый контейнер</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 411 · Утро космической эры</span></span></a>
+        </article>
+        <article id="y1961" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1961</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Гагарин</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">12&nbsp;апреля, 108&nbsp;минут, один виток. Шар, в&nbsp;котором он вернулся, стоит в&nbsp;музее.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/55c053c2de65d8a0b89bb304a60a4623" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Спускаемый аппарат «Восток»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Вс 882/1 · Утро космической эры</span></span></a>
+        </article>
+        <span style="flex:none;width:72px"></span>
+      </section>
+      <section id="c3" data-era="2" style="flex:none;display:flex;height:100%">
+        <div style="position:relative;flex:none;width:560px;height:100%;overflow:hidden;border-radius:4px">
+          <img src="/_blob/7ba66a1b69d1da3b16944eb0365ab2c5" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.2) 0%,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+          <span style="position:absolute;left:32px;right:32px;bottom:32px;display:flex;flex-direction:column;gap:14px">
+            <span style="font:400 15px 'Geist';color:{{accent}}">1963–1969</span>
+            <span style="font:300 64px/.95 'Geist';letter-spacing:-.04em">Человек в&nbsp;открытом космосе</span>
+            <span style="font:400 17px/1.45 'Geist';color:#C8C2CF;max-width:420px">Космос становится местом работы: выход за&nbsp;борт, посадка на&nbsp;Луну, стыковка.</span>
+          </span>
+          <span style="position:absolute;left:32px;top:28px;font:300 120px/.8 'Geist';letter-spacing:-.06em;color:rgba(230,223,228,.14)">03</span>
+        </div>
+        <article id="y1963" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:36px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1963</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Валентина Терешкова</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Первая женщина в&nbsp;космосе: полёт на&nbsp;«Востоке-6» в&nbsp;июне.</span>
+          <div style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;font:400 13px 'Geist';color:#6B6270">В&nbsp;залах музея&nbsp;— [материалы по&nbsp;теме, сверить]</div>
+        </article>
+        <article id="y1965" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1965</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Выход Леонова</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">18&nbsp;марта, около 12&nbsp;минут за&nbsp;бортом. Скафандр раздуло, и&nbsp;Леонов стравил воздух, чтобы вернуться.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/7ba66a1b69d1da3b16944eb0365ab2c5" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Скафандр «Беркут»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 2380/1 · Утро космической эры</span></span></a>
+        </article>
+        <article id="y1966" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1966</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Мягкая посадка на&nbsp;Луну</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">3&nbsp;февраля «Луна-9» передала первые панорамы поверхности: грунт твёрдый, по&nbsp;нему можно ходить.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/88c44f989c5a9ec047758b58400e2cb5" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Спускаемый аппарат «Луна-9»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 1102 · Утро космической эры</span></span></a>
+        </article>
+        <article id="y1969" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1969</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Первая стыковка</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">14–18&nbsp;января «Союз-4» и&nbsp;«Союз-5» состыковались, космонавты перешли из&nbsp;корабля в&nbsp;корабль.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><span style="width:72px;height:72px;border-radius:4px;background:#16151A;border:1px solid #24212A;flex:none"></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Корабли «Союз-4» и&nbsp;«Союз-5»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 3751 · Космический дом на&nbsp;орбите</span></span></a>
+        </article>
+        <span style="flex:none;width:72px"></span>
+      </section>
+      <section id="c4" data-era="3" style="flex:none;display:flex;height:100%">
+        <div style="position:relative;flex:none;width:560px;height:100%;overflow:hidden;border-radius:4px">
+          <img src="/_blob/15002046693a92e85994acc419a35128" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.2) 0%,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+          <span style="position:absolute;left:32px;right:32px;bottom:32px;display:flex;flex-direction:column;gap:14px">
+            <span style="font:400 15px 'Geist';color:{{accent}}">1967–1971</span>
+            <span style="font:300 64px/.95 'Geist';letter-spacing:-.04em">Луна и&nbsp;планеты</span>
+            <span style="font:400 17px/1.45 'Geist';color:#C8C2CF;max-width:420px">Автоматы садятся туда, куда человеку пока не&nbsp;долететь.</span>
+          </span>
+          <span style="position:absolute;left:32px;top:28px;font:300 120px/.8 'Geist';letter-spacing:-.06em;color:rgba(230,223,228,.14)">04</span>
+        </div>
+        <article id="y1967" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:36px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1967</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">«Венера-4»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">18&nbsp;октября впервые вошла в&nbsp;атмосферу другой планеты и&nbsp;передала данные.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><span style="width:72px;height:72px;border-radius:4px;background:#16151A;border:1px solid #24212A;flex:none"></span><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Спускаемый аппарат «Венера-4»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 473 · Исследования Луны и&nbsp;планет</span></span></a>
+        </article>
+        <article id="y1970" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1970</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Грунт с&nbsp;Луны</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">«Луна-16» в&nbsp;автоматическом режиме привезла на&nbsp;Землю 101&nbsp;грамм лунного грунта.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/1f76ee20c8d34e4a302d12baf5d12b39" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Станция «Луна-16»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Вс 2384/1 · Исследования Луны и&nbsp;планет</span></span></a>
+        </article>
+        <article id="y1970b" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1970</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">«Луноход-1»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Первая машина на&nbsp;другом небесном теле. Её вели с&nbsp;Земли, картинка шла с&nbsp;задержкой.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/e1bfb6b3920d50e77ca3178a8feec21b" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">«Луноход-1»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 1101 · Исследования Луны и&nbsp;планет</span></span></a>
+        </article>
+        <article id="y1971" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1971</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Посадка на&nbsp;Марс</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">2&nbsp;декабря «Марс-3» впервые мягко сел на&nbsp;Марс&nbsp;— прямо в&nbsp;пылевую бурю.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/51c7234f2533706330a1dc618ada010c" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Спускаемый аппарат «Марс-3»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Вс 670 · Исследования Луны и&nbsp;планет</span></span></a>
+        </article>
+        <span style="flex:none;width:72px"></span>
+      </section>
+      <section id="c5" data-era="4" style="flex:none;display:flex;height:100%">
+        <div style="position:relative;flex:none;width:560px;height:100%;overflow:hidden;border-radius:4px">
+          <img src="/_blob/70bf66250c26f59a2984fdc1f9818395" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.2) 0%,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+          <span style="position:absolute;left:32px;right:32px;bottom:32px;display:flex;flex-direction:column;gap:14px">
+            <span style="font:400 15px 'Geist';color:{{accent}}">1975–1995</span>
+            <span style="font:300 64px/.95 'Geist';letter-spacing:-.04em">Дом на&nbsp;орбите</span>
+            <span style="font:400 17px/1.45 'Geist';color:#C8C2CF;max-width:420px">Корабли становятся станциями, а&nbsp;соперники&nbsp;— соседями по&nbsp;стыковке.</span>
+          </span>
+          <span style="position:absolute;left:32px;top:28px;font:300 120px/.8 'Geist';letter-spacing:-.06em;color:rgba(230,223,228,.14)">05</span>
+        </div>
+        <article id="y1975" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:36px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1975</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">«Союз — Аполлон»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">В&nbsp;июле советский и&nbsp;американский корабли впервые состыковались на&nbsp;орбите.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/5a211ab7edd9f3ea71be1ab6c0dc1976" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Корабли «Союз-Аполлон»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 3683 · Международное сотрудничество</span></span></a>
+        </article>
+        <article id="y1986" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1986</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Станция «Мир»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Базовый блок вывели в&nbsp;феврале, станция проработала почти 15&nbsp;лет. В&nbsp;музее в&nbsp;неё можно зайти.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/10c64b6abc53bb67999395452c587f9a" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Базовый блок станции «Мир»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Вс 2724 · Космический дом на&nbsp;орбите</span></span></a>
+        </article>
+        <article id="y1988" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1988</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">«Энергия — Буран»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">15&nbsp;ноября единственный полёт «Бурана» закончился полностью автоматической посадкой.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/6aecb3573638c3980aee241868bd83b7" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Система «Энергия-Буран»</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 3743 · Международный космический парк</span></span></a>
+        </article>
+        <article id="y1995" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1995</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">437 суток</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Валерий Поляков на&nbsp;«Мире»&nbsp;— самый долгий непрерывный полёт человека.</span>
+          <div style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;font:400 13px 'Geist';color:#6B6270">В&nbsp;залах музея&nbsp;— [материалы по&nbsp;теме, сверить]</div>
+        </article>
+        <span style="flex:none;width:72px"></span>
+      </section>
+      <section id="c6" data-era="5" style="flex:none;display:flex;height:100%">
+        <div style="position:relative;flex:none;width:560px;height:100%;overflow:hidden;border-radius:4px">
+          <img src="/_blob/706a1ce69f0d76b841803639df47c06e" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,20,.2) 0%,rgba(16,18,20,0) 40%,rgba(16,18,20,.92) 100%)"></span>
+          <span style="position:absolute;left:32px;right:32px;bottom:32px;display:flex;flex-direction:column;gap:14px">
+            <span style="font:400 15px 'Geist';color:{{accent}}">1998 — сегодня</span>
+            <span style="font:300 64px/.95 'Geist';letter-spacing:-.04em">Вместе</span>
+            <span style="font:400 17px/1.45 'Geist';color:#C8C2CF;max-width:420px">Станция многих стран и&nbsp;новые космодромы.</span>
+          </span>
+          <span style="position:absolute;left:32px;top:28px;font:300 120px/.8 'Geist';letter-spacing:-.06em;color:rgba(230,223,228,.14)">06</span>
+        </div>
+        <article id="y1998" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:36px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">1998</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Начало МКС</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Первый модуль Международной космической станции, «Заря», вывели на&nbsp;орбиту российской ракетой.</span>
+          <a href="Map.dc.html" style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;display:flex;gap:14px;align-items:center"><img src="/_blob/706a1ce69f0d76b841803639df47c06e" alt="" style="width:72px;height:72px;border-radius:4px;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:{{accent}}">Есть в&nbsp;музее</span><span style="font:400 15px/1.3 'Geist'">Международная космическая станция</span><span style="font:400 13px 'Geist';color:#8A8190">Инв.&nbsp;№&nbsp;Кп 3748 · Международное сотрудничество</span></span></a>
+        </article>
+        <article id="y2016" style="flex:none;width:320px;height:100%;box-sizing:border-box;padding:8px 32px 8px 36px;border-left:1px solid #2A262C;margin-left:0px;display:flex;flex-direction:column;gap:14px">
+          <span style="font:300 72px/.9 'Geist';letter-spacing:-.05em">2016</span>
+          <span style="font:400 24px/1.15 'Geist';letter-spacing:-.01em">Космодром «Восточный»</span>
+          <span style="font:400 16px/1.55 'Geist';color:#A399A8">Первый пуск с&nbsp;нового российского космодрома в&nbsp;Амурской области.</span>
+          <div style="margin-top:auto;padding-top:16px;border-top:1px solid #2A262C;font:400 13px 'Geist';color:#6B6270">В&nbsp;залах музея&nbsp;— [материалы по&nbsp;теме, сверить]</div>
+        </article>
+        <span style="flex:none;width:72px"></span>
+      </section>
+  </div>
+  <nav aria-label="Эпохи" style="flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:18px 32px 22px">
+    <sc-for list="{{eras}}" as="e" hint-placeholder-count="6">
+      <a href="{{e.href}}" style="display:flex;flex-direction:column;gap:8px;padding-right:16px">
+        <span style="height:2px;background:{{e.bar}};transition:background .4s"></span>
+        <span style="font:400 13px 'Geist';color:{{e.c1}}">{{e.era}}</span>
+        <span style="font:400 15px 'Geist';color:{{e.c2}}">{{e.name}}</span>
+      </a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":900}}'>
+const ERAS = [{"id": "c1", "era": "1903–1933", "name": "Формула"}, {"id": "c2", "era": "1957–1961", "name": "Утро космической эры"}, {"id": "c3", "era": "1963–1969", "name": "Человек в открытом космосе"}, {"id": "c4", "era": "1967–1971", "name": "Луна и планеты"}, {"id": "c5", "era": "1975–1995", "name": "Дом на орбите"}, {"id": "c6", "era": "1998+", "name": "Вместе"}];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {}; const accent = this.props.accent ?? '#FF4F36'; const cur = st.era || 0;
+    return { accent,
+      wheel: (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY; },
+      onScroll: (e) => { const box = e.currentTarget; const mid = box.getBoundingClientRect().left + box.clientWidth * .45; let c = 0;
+        box.querySelectorAll('[data-era]').forEach((s, i) => { if (s.getBoundingClientRect().left < mid) c = i; }); if (c !== cur) this.setState({ era: c }); },
+      eras: ERAS.map((x, i) => ({ href: '#' + x.id, era: x.era, name: x.name, bar: i <= cur ? accent : '#3D3740', c1: i === cur ? accent : '#8A8190', c2: i === cur ? '#E6DFE4' : '#A399A8' })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Аудиогид — Музей космонавтики</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Geist';src:url(/_blob/3c8deaf1f66bde6cd1bf48240be508ff) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(/_blob/48b37551829e74e3acf3937d85c061c8) format('truetype');font-weight:100 900}
+body{margin:0;background:#101214}
+a{color:inherit;text-decoration:none}a:hover{opacity:.8}
+button,input,textarea,select{font-family:inherit}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family:'Geist',system-ui,sans-serif;color:#E6DFE4;background:#101214">
+  <div style="position:sticky;top:0;z-index:30"><dc-import name="Header" active="visit" hint-size="100%,80px"></dc-import></div>
+
+  <section style="position:relative;min-height:720px;margin-top:-80px;overflow:hidden;display:flex;align-items:flex-end">
+    <img src="/_blob/2eeb5973c3a869ffbdd98f63116e71de" alt="" style="position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,#101214 36%,rgba(16,18,20,.4) 62%,rgba(16,18,20,0) 82%),linear-gradient(0deg,#101214 0%,rgba(16,18,20,0) 35%)"></div>
+    <div style="position:relative;padding:0 32px 64px;max-width:780px;display:flex;flex-direction:column;gap:22px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190;color:{{accent}}">Визит · аудиогид</div>
+      <h1 style="margin:0;font:300 clamp(56px,6.2vw,96px)/.95 'Geist';letter-spacing:-.045em">Музей голосом космонавта</h1>
+      <p style="margin:0;max-width:560px;font:400 19px/1.5 'Geist';color:#C8C2CF">Аудиогид по&nbsp;экспозиции озвучил лётчик-космонавт Александр Лавейкин. Берёте его вместе с&nbsp;билетом и&nbsp;идёте по&nbsp;залам в&nbsp;своём темпе.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><a href="Tickets.dc.html" style="height:56px;padding:0 26px;border-radius:4px;background:{{accent}};color:#101214;font:600 15px 'Geist';display:flex;align-items:center">Билет с&nbsp;аудиогидом</a><a href="#player" style="height:56px;padding:0 24px;border-radius:4px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);font:500 15px 'Geist';display:flex;align-items:center">Послушать фрагмент</a></div>
+    </div>
+  </section>
+
+  <section style="padding:96px 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid #2A262C">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:14px;padding:0 28px 0 0;border-left:1px solid #2A262C;padding-left:24px"><span style="font:400 14px 'Geist Mono';color:{{accent}}">{{s.n}}</span><span style="font:300 26px/1.15 'Geist';letter-spacing:-.01em">{{s.t}}</span><span style="font:400 15px/1.55 'Geist';color:#A399A8">{{s.d}}</span></div></sc-for>
+  </section>
+
+  <section id="player" style="padding:110px 32px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:18px;position:sticky;top:120px">
+      <div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Демо плеера · черновые тексты маршрута «Главное»</div>
+      <h2 style="margin:0;font:300 54px/1 'Geist';letter-spacing:-.04em">Слушайте и&nbsp;читайте одновременно</h2>
+      <p style="margin:0;max-width:460px;font:400 17px/1.55 'Geist';color:#A399A8">Текст подсвечивается по&nbsp;строкам вслед за&nbsp;голосом. Нажали на&nbsp;строку&nbsp;— запись перемоталась к&nbsp;ней. Можно слушать быстрее, вернуться на&nbsp;15&nbsp;секунд или читать без звука.</p>
+      <ol style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column">
+        <sc-for list="{{tracks}}" as="t" hint-placeholder-count="10"><li><button type="button" onClick="{{t.pick}}" aria-current="{{t.cur}}" style="width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border:0;border-top:1px solid #2A262C;background:none;color:{{t.fg}};text-align:left;cursor:pointer"><span style="font:400 13px 'Geist Mono';color:{{t.nc}}">{{t.n}}</span><span style="font:400 17px 'Geist'">{{t.t}}</span><span style="font:400 13px 'Geist';color:#6B6270">{{t.hallShort}}</span></button></li></sc-for>
+      </ol>
+    </div>
+    <div style="flex:1 1 560px;min-width:0;border-radius:8px;background:#16151A;border:1px solid #24212A;overflow:hidden">
+      <div style="position:relative;height:340px;background:#07080A"><img src="{{cur.img}}" alt="{{cur.t}}" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:24px;bottom:20px;font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190;color:#C8C2CF">{{cur.hall}}</span></div>
+      <div style="padding:28px 32px 8px;display:flex;flex-direction:column;gap:6px"><span style="font:400 13px 'Geist Mono';color:{{accent}}">{{cur.n}} / 10</span><span style="font:300 34px/1.1 'Geist';letter-spacing:-.02em">{{cur.t}}</span></div>
+      <div role="list" aria-label="Текст рассказа" style="padding:16px 32px 24px;display:flex;flex-direction:column;gap:4px">
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><button type="button" role="listitem" onClick="{{l.seek}}" style="padding:6px 0;border:0;background:none;text-align:left;cursor:pointer;font:400 19px/1.5 'Geist';color:{{l.fg}};transition:color .4s">{{l.t}}</button></sc-for>
+      </div>
+      <div style="padding:20px 32px 28px;border-top:1px solid #24212A;display:flex;flex-direction:column;gap:18px">
+        <div style="height:3px;border-radius:2px;background:#2A262C"><div style="height:100%;width:{{progress}}%;background:{{accent}};border-radius:2px;transition:width .4s"></div></div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <button type="button" onClick="{{back}}" aria-label="Назад на 15 секунд" style="width:48px;height:48px;border-radius:50%;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:500 13px 'Geist'">−15</button>
+          <button type="button" onClick="{{toggle}}" aria-label="{{playLabel}}" style="width:64px;height:64px;border-radius:50%;border:0;background:#E6DFE4;color:#101214;cursor:pointer;display:grid;place-items:center"><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/></svg></sc-if><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></sc-if></button>
+          <button type="button" onClick="{{fwd}}" aria-label="Вперёд на 15 секунд" style="width:48px;height:48px;border-radius:50%;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:500 13px 'Geist'">+15</button>
+          <span aria-hidden="true" style="display:flex;gap:3px;align-items:center;height:22px;margin-left:8px;opacity:{{eqOp}}"><span style="width:3px;height:22px;background:{{accent}};transform-origin:center;animation:eq 1s {{eqPlay}} infinite"></span><span style="width:3px;height:22px;background:{{accent}};animation:eq .8s .2s {{eqPlay}} infinite"></span><span style="width:3px;height:22px;background:{{accent}};animation:eq 1.1s .1s {{eqPlay}} infinite"></span></span>
+          <button type="button" onClick="{{speed}}" style="margin-left:auto;height:40px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;background:none;color:#E6DFE4;cursor:pointer;font:400 14px 'Geist Mono'">{{rate}}×</button>
+          <a href="{{cur.map}}" style="height:40px;padding:0 14px;border-radius:4px;border:1px solid #3D3740;display:flex;align-items:center;font:400 14px 'Geist'">На&nbsp;карте</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-tone="light" style="background:#E6DFE4;color:#101214;padding:110px 32px;display:flex;flex-wrap:wrap;gap:48px">
+    <div style="flex:1 1 380px"><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190;color:#55554F">Удобно всем</div><h2 style="margin:18px 0 0;font:300 54px/1 'Geist';letter-spacing:-.04em">Аудиогид без&nbsp;барьеров</h2></div>
+    <div style="flex:2 1 640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px">
+      <sc-for list="{{a11y}}" as="a" hint-placeholder-count="4"><div style="padding:22px 0;border-top:1px solid #CBC2CA;display:flex;flex-direction:column;gap:8px"><span style="font:400 21px 'Geist'">{{a.t}}</span><span style="font:400 15px/1.55 'Geist';color:#4A444E">{{a.d}}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="padding:110px 32px;display:flex;flex-wrap:wrap;gap:48px">
+    <div style="flex:1 1 380px"><div style="font:500 11px 'Geist';letter-spacing:.06em;text-transform:uppercase;color:#8A8190">Вопросы</div><h2 style="margin:18px 0 0;font:300 54px/1 'Geist';letter-spacing:-.04em">Как это устроено</h2></div>
+    <div style="flex:2 1 640px">
+      <sc-for list="{{faq}}" as="q" hint-placeholder-count="5"><div style="border-top:1px solid #2A262C"><button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width:100%;display:flex;justify-content:space-between;gap:24px;padding:22px 0;border:0;background:none;color:#E6DFE4;text-align:left;cursor:pointer;font:400 21px 'Geist'">{{q.q}}<span style="color:{{accent}}">{{q.sign}}</span></button><sc-if value="{{q.isOpen}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 22px;max-width:640px;font:400 16px/1.6 'Geist';color:#A399A8">{{q.a}}</p></sc-if></div></sc-for>
+    </div>
+  </section>
+  <footer style="padding:28px 32px;border-top:1px solid #2A262C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:400 13px 'Geist';color:#8A8190">
+    <span>Музей космонавтики · Проспект Мира, 111 · +7&nbsp;499&nbsp;750-23-00</span><span>Концепт · студия Perasperadastra</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF4F36","options":["#FF4F36","#FF6A1F","#E6DFE4"]},"$preview":{"width":1440,"height":4300}}'>
+const TR = [{"id": 10, "n": "01", "t": "Первый спутник ПС-1", "hall": "Утро космической эры · этаж 1", "img": "/_blob/02e70aa32034108e6ea7f03e308e4b93", "lines": ["Перед вами первый искусственный спутник Земли — ПС-1.", "Четвёртого октября 1957 года ракета Р-7 подняла его с Байконура на орбиту.", "Внутри полированного шара диаметром пятьдесят восемь сантиметров — батареи и радиопередатчик, снаружи — четыре антенны-уса.", "Весил спутник всего восемьдесят три с половиной килограмма.", "Его сигнал «бип-бип» ловили радиолюбители по всему миру."]}, {"id": 12, "n": "02", "t": "Спускаемый аппарат «Восток»", "hall": "Утро космической эры · этаж 1", "img": "/_blob/2eeb5973c3a869ffbdd98f63116e71de", "lines": ["Это спускаемый аппарат корабля «Восток».", "Именно в таком шаре двенадцатого апреля 1961 года Юрий Гагарин совершил первый полёт человека в космос.", "Полёт длился сто восемь минут — один виток вокруг Земли.", "Шар покрыт теплозащитой: при входе в атмосферу его поверхность раскалялась до нескольких тысяч градусов."]}, {"id": 11, "n": "03", "t": "Контейнер Белки и Стрелки", "hall": "Утро космической эры · этаж 1", "img": "", "lines": ["Это катапультируемый контейнер второго корабля-спутника.", "Собаки провели в космосе больше суток и облетели планету семнадцать раз."]}, {"id": 24, "n": "04", "t": "«Луна-9»", "hall": "Утро космической эры · этаж 1", "img": "/_blob/88c44f989c5a9ec047758b58400e2cb5", "lines": ["Третьего февраля 1966 года она первой в мире совершила мягкую посадку на Луну."]}, {"id": 14, "n": "05", "t": "Скафандр «Беркут»", "hall": "Утро космической эры · этаж 1", "img": "/_blob/7ba66a1b69d1da3b16944eb0365ab2c5", "lines": ["Восемнадцатого марта 1965 года в нём Алексей Леонов первым в мире вышел в открытый космос."]}, {"id": 36, "n": "06", "t": "Базовый блок станции «Мир»", "hall": "Космический дом на орбите · этаж 1", "img": "/_blob/70bf66250c26f59a2984fdc1f9818395", "lines": ["Это полноразмерный макет базового блока станции «Мир». В него можно зайти."]}, {"id": 22, "n": "07", "t": "«Луноход-1»", "hall": "Луна и планеты · этаж 0", "img": "/_blob/15002046693a92e85994acc419a35128", "lines": ["Это «Луноход-1» — первый в мире аппарат, который ездил по другому небесному телу."]}, {"id": 15, "n": "08", "t": "«Марс-3»", "hall": "Луна и планеты · этаж 0", "img": "/_blob/51c7234f2533706330a1dc618ada010c", "lines": ["Второго декабря 1971 года он первым в мире совершил мягкую посадку на Марс."]}, {"id": 26, "n": "09", "t": "«Союз — Аполлон»", "hall": "Международное сотрудничество · этаж 0", "img": "/_blob/5a211ab7edd9f3ea71be1ab6c0dc1976", "lines": ["Семнадцатого июля 1975 года советский и американский корабли впервые в истории состыковались на орбите."]}, {"id": 35, "n": "10", "t": "«Энергия — Буран»", "hall": "Космический парк · этаж 0", "img": "/_blob/6aecb3573638c3980aee241868bd83b7", "lines": ["Пятнадцатого ноября 1988 года «Буран» совершил свой единственный полёт — без экипажа."]}];
+const STEPS = [["01","Берёте билет с аудиогидом","Отдельный тип билета на Мосбилете: «По Музею космонавтики — с аудиогидом»."],["02","Получаете устройство","В вестибюле у кассы, вместе с наушниками. [Условия выдачи — сверить с музеем]"],["03","Идёте по маршруту","Номера на табличках экспонатов совпадают с номерами в аудиогиде."],["04","Сдаёте на выходе","Там же, где получали. [Сверить с музеем]"]];
+const A11Y = [["Текст на экране","Каждый рассказ можно читать без звука: удобно слабослышащим и в шумном зале."],["Таблички Брайля","На маршруте отмечены экспонаты с подписями шрифтом Брайля."],["Без барьеров","Экспозиция доступна для посетителей на колясках, маршрут это учитывает."],["Тактильные экспонаты","Остановки с экспонатами, которые можно потрогать, отмечены отдельно."]];
+const FAQ = [["Сколько длится маршрут?","Маршрут «Главное» — 10 остановок по двум этажам. [Длительность официального аудиогида — сверить с музеем]"],["Кто озвучивал?","Лётчик-космонавт Александр Лавейкин."],["Можно слушать со своего телефона?","Да, в гиде «Музей в кармане»: открывается по QR-коду на входе, без установки приложения."],["Есть ли версия для детей?","[Уточнить у музея: детский маршрут пока в планах]"],["Можно взять аудиогид без билета в музей?","Нет, аудиогид продаётся только вместе с входным билетом."]];
+const RATES = [1, 1.25, 1.5, 0.75];
+class Component extends DCLogic {
+  componentDidMount() { this.tick = setInterval(() => { const st = this.state || {}; if (!st.playing) return; const tr = TR[st.t || 0]; const p = (st.p || 0) + 0.35 * (st.rate || 1); if (p >= tr.lines.length) this.setState({ p: 0, playing: false }); else this.setState({ p }); }, 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const st = this.state || {}; const accent = this.props.accent ?? '#FF4F36'; const t = st.t || 0; const tr = TR[t]; const p = st.p || 0; const line = Math.floor(p); const playing = !!st.playing; const rate = st.rate || 1; const open = st.open ?? 0;
+    const set = (o) => this.setState(o);
+    return { accent, playing, paused: !playing, playLabel: playing ? 'Пауза' : 'Слушать', eqOp: playing ? '1' : '.3', eqPlay: playing ? 'running' : 'paused', rate: String(rate),
+      steps: STEPS.map(([n, t, d]) => ({ n, t, d })),
+      tracks: TR.map((x, i) => ({ n: x.n, t: x.t, hallShort: x.hall.split(' · ')[1], cur: i === t ? 'true' : 'false', fg: i === t ? '#E6DFE4' : '#A399A8', nc: i === t ? accent : '#6B6270', pick: () => set({ t: i, p: 0, playing: true }) })),
+      cur: { ...tr, map: 'Map.dc.html' },
+      lines: tr.lines.map((l, i) => ({ t: l, fg: i === line ? '#E6DFE4' : i < line ? '#8A8190' : '#5A515F', seek: () => set({ p: i, playing: true }) })),
+      progress: String(Math.min(100, p / tr.lines.length * 100)),
+      toggle: () => set({ playing: !playing }), back: () => set({ p: Math.max(0, p - 1) }), fwd: () => set({ p: Math.min(tr.lines.length - 0.01, p + 1) }),
+      speed: () => set({ rate: RATES[(RATES.indexOf(rate) + 1) % RATES.length] }),
+      a11y: A11Y.map(([t, d]) => ({ t, d })),
+      faq: FAQ.map(([q, a], i) => ({ q, a, open: String(open === i), isOpen: open === i, sign: open === i ? '−' : '+', toggle: () => set({ open: open === i ? -1 : i }) })) };
+  }
+}
+</script>
+</body>
+</html>
