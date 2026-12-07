@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="Концепт нового сайта Музея космонавтики: экспонаты, афиша, билеты, залы и гид." name="description"/><meta content="website" property="og:type"/><meta content="Музей космонавтики" property="og:site_name"/><meta content="Стилизация картинок: варианты — Музей космонавтики" property="og:title"/><meta content="Концепт нового сайта Музея космонавтики: экспонаты, афиша, билеты, залы и гид." property="og:description"/><meta content="https://kosmo-museum.github.io/site-design/og.png" property="og:image"/><meta content="https://kosmo-museum.github.io/site-design/concepts/image-styles.html" property="og:url"/><meta content="summary_large_image" name="twitter:card"/><link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101214'/%3E%3Cellipse cx='32' cy='34' rx='22' ry='9' fill='none' stroke='%23E6DFE4' stroke-width='3' transform='rotate(-24 32 34)'/%3E%3Ccircle cx='45' cy='22' r='6' fill='%23FF4F36'/%3E%3C/svg%3E" rel="icon"/><meta content="#101214" name="theme-color"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Стилизация картинок: варианты — Музей космонавтики</title>
+<style>
+@font-face{font-family:'Geist';src:url(../assets/3c8deaf1f66bde6cd1bf48240be508ff.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(../assets/48b37551829e74e3acf3937d85c061c8.ttf) format('truetype');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#E6DFE4;font-family:Geist,system-ui,sans-serif;padding:40px 32px 80px}
+h1{font:300 56px/.95 Geist;letter-spacing:-.05em;margin:0 0 10px}.lead{color:#A399A8;max-width:760px;line-height:1.5;margin:0 0 36px}
+.row{display:grid;grid-template-columns:260px repeat(4,1fr);gap:12px;align-items:stretch;padding:14px 0;border-top:1px solid #2A262C}
+.row.light{background:#F2EDE3;color:#2B2520;margin:0 -32px;padding:14px 32px}
+.row.light .d{color:#6B6158}
+.n{font:400 11px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:#8A8190}.light .n{color:#C2412D}
+.t{font:400 22px/1.15 Geist;letter-spacing:-.02em;margin:8px 0}.d{font-size:13px;line-height:1.45;color:#A399A8}
+.f{position:relative;aspect-ratio:4/3;overflow:hidden;background:#07080A}.light .f{background:#E4DCCD}
+.f img{width:100%;height:100%;object-fit:cover;display:block}
+/* 2. дуотон ночи */ .duo img{filter:url(#duo-night)}
+/* 3. синька — инженерный архив */ .cyan img{filter:url(#cyan)}
+/* 4. растр печати */ .ht{background:#101214}.ht img{filter:grayscale(1) contrast(1.15) brightness(1.7)}
+.ht::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(16,18,20,0) 0 38%,#101214 62%) 0 0/4px 4px;mix-blend-mode:multiply;pointer-events:none}
+.ht::before{content:"";position:absolute;inset:0;background:#FF4F36;mix-blend-mode:multiply;opacity:.0}
+/* 5. ночь + один красный */ .red img{filter:grayscale(1) contrast(1.15) brightness(.9)}
+.red::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,79,54,.55),rgba(255,79,54,0) 45%);mix-blend-mode:color;pointer-events:none}
+/* светлые */ .light .pap img{filter:url(#paper);mix-blend-mode:multiply}
+.light .pht{background:#F2EDE3}.light .pht img{filter:grayscale(1) contrast(1.5) brightness(1.1);mix-blend-mode:multiply}
+.light .pht::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(242,237,227,0) 0 36%,#F2EDE3 64%) 0 0/5px 5px;pointer-events:none}
+.light .pcy img{filter:url(#cyan-light);mix-blend-mode:multiply}
+.light .pred img{filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.light .pred::after{content:"";position:absolute;inset:0;background:#C2412D;mix-blend-mode:screen;opacity:.0}
+.grain::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style><style id="fin-css">@view-transition{navigation:auto}
+.kh{view-transition-name:kh}
+::view-transition-group(kh){animation:none}
+::view-transition-old(kh),::view-transition-new(kh){animation:none}
+::view-transition-old(root){animation:kxOut .32s cubic-bezier(.5,0,.75,0) both}
+::view-transition-new(root){animation:kxIn .62s cubic-bezier(.16,1,.3,1) both}
+@keyframes kxOut{to{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(2px)}}
+@keyframes kxIn{from{clip-path:inset(18% 0 0 0);transform:translateY(56px);opacity:.2}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+@supports not (view-transition-name:a){body{animation:kxFade .45s ease both}}
+@keyframes kxFade{from{opacity:0;transform:translateY(10px)}}
+.kx-rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.kx-rv.kx-in{opacity:1;transform:none}
+.kx-rv img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.kx-rv:not(.kx-in) img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}body{animation:none!important}.kx-rv,.kx-rv img{opacity:1!important;transform:none!important;transition:none!important}}</style><script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/site-design/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}</script></head><body>
+<svg height="0" style="position:absolute" width="0">
+<filter color-interpolation-filters="sRGB" id="duo-night"><fecolormatrix type="saturate" values="0"></fecolormatrix><fecomponenttransfer><fefuncr tablevalues="0.04 0.30 0.90" type="table"></fefuncr><fefuncg tablevalues="0.05 0.30 0.87" type="table"></fefuncg><fefuncb tablevalues="0.07 0.42 0.89" type="table"></fefuncb></fecomponenttransfer></filter>
+<filter color-interpolation-filters="sRGB" id="cyan"><fecolormatrix type="saturate" values="0"></fecolormatrix><fecomponenttransfer><fefuncr tablevalues="0.02 0.55 0.92" type="table"></fefuncr><fefuncg tablevalues="0.08 0.66 0.95" type="table"></fefuncg><fefuncb tablevalues="0.20 0.86 1" type="table"></fefuncb></fecomponenttransfer></filter>
+<filter color-interpolation-filters="sRGB" id="paper"><fecolormatrix type="saturate" values="0"></fecolormatrix><fecomponenttransfer><fefuncr tablevalues="0.17 0.62 0.95" type="table"></fefuncr><fefuncg tablevalues="0.15 0.57 0.93" type="table"></fefuncg><fefuncb tablevalues="0.13 0.50 0.89" type="table"></fefuncb></fecomponenttransfer></filter>
+<filter color-interpolation-filters="sRGB" id="cyan-light"><fecolormatrix type="saturate" values="0"></fecolormatrix><fecomponenttransfer><fefuncr tablevalues="0.10 0.75" type="table"></fefuncr><fefuncg tablevalues="0.22 0.82" type="table"></fefuncg><fefuncb tablevalues="0.45 0.92" type="table"></fefuncb></fecomponenttransfer></filter>
+</svg>
+<h1>Стилизация картинок</h1>
+<p class="lead">Сейчас картинки разные по свету и цвету: рендеры, генерации, фото. Обработка делает из них одну серию. Делается одним классом на картинке: исходники не трогаем, стиль переключается в CSS. Строки — варианты, колонки — одни и те же четыре кадра.</p>
+<div id="rows"></div>
+<script>
+const IM = ['../assets/art-elka.webp', '../../app/g/stamps/12.webp', '../assets/cover-cosmonaut.webp', '../assets/art-planetarium.webp'];
+const V = [
+  ['', 'Как есть', 'Рендеры, фото и генерации вперемешку: каждая со своим светом и цветом.'],
+  ['duo grain', 'Ночь', 'Дуотон из чернил и бумажного цвета сайта, лёгкое зерно. Всё становится одной серией, текст поверх читается.'],
+  ['red grain', 'Ночь + акцент', 'Чёрно-белое с одним тёплым пятном фирменного красного, как свет от сопла. Самый «афишный».'],
+  ['cyan grain', 'Синька', 'Цвет инженерной синьки и чертежей ОКБ. Хорошо для истории, Королёва, конструкторов.'],
+  ['ht', 'Растр печати', 'Крупная точка, как в журнале «Техника — молодёжи». Самый графичный, лучше на крупных форматах.'],
+];
+const L = [
+  ['pap grain', 'Бумага: архивный отпечаток', 'Для светлой версии и бумажного слоя (бортжурнал, «этот день»): тёплый монохром, печать «в бумагу».'],
+  ['pcy', 'Бумага: синька', 'Синяя печать по бумаге, как светокопия чертежа.'],
+];
+const row = ([c, t, d], light) => `<div class="row ${light ? 'light' : ''}"><div><span class="n">${light ? 'Светлая версия' : 'Тёмная версия'}</span><div class="t">${t}</div><div class="d">${d}</div></div>${IM.map((s) => `<div class="f ${c}"><img src="${s}" alt=""></div>`).join('')}</div>`;
+rows.innerHTML = V.map((v) => row(v)).join('') + L.map((v) => row(v, 1)).join('');
+</script><script id="fin-js">(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar)(\s|$)/.test(c.className||'')&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('kx-in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+var H=innerHeight;bands().forEach(function(b){var r=b.getBoundingClientRect();if(r.top>H*.9&&!b.querySelector('iframe')){b.classList.add('kx-rv');io.observe(b);}});
+setTimeout(function(){document.querySelectorAll('.kx-rv:not(.kx-in)').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)b.classList.add('kx-in');});},2500);})();</script><script id="fin-fit">(function(){var R=document.documentElement;if(R.hasAttribute('data-resp'))return;
+function bands(){var e=document.body,g=0;while(e&&g++<10){var k=[].filter.call(e.children,function(c){return !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(c.tagName)&&!/(^|\s)(kh|kh-full|hv|a11y-bar|m-only)(\s|$)/.test(c.className||'')&&c.id!=='home-fs'&&!c.hasAttribute('data-fluid')&&c.offsetHeight>40;});if(!k.length)return [];var t=k.reduce(function(a,c){return c.offsetHeight>a.offsetHeight?c:a;});if(k.length>=3&&t.offsetHeight<e.offsetHeight*.7)return k;e=t;}return [];}
+var B=null;function fit(){var w=R.clientWidth,z=(w>760&&w<1440)?w/1440:1;B=B||bands();B.forEach(function(b){b.style.zoom=z===1?'':z;});R.style.overflowX=z===1?'':'hidden';}
+fit();addEventListener('resize',fit);})();</script></body></html>
