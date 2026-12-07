@@ -167,53 +167,71 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C3 .C-c .bd b{margin-top:auto}
 .C3 .C-c.today{padding:18px;background:var(--ink)}
 .C3 .C-c.more{padding:18px}
-/* C4 — одна большая карточка на общем фоне, под ней афиша и новости одной лентой */
-.C4{position:relative;display:flex;flex-direction:column;gap:0;padding:20px 32px 22px;overflow:hidden;
-  background:radial-gradient(1100px 520px at 82% -10%,rgba(92,104,160,.20),transparent 62%),radial-gradient(900px 420px at -5% 105%,rgba(255,79,54,.07),transparent 60%),#0C0D10}
-.C4::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23E6DFE4'%3E%3Ccircle cx='12' cy='30' r='.7'/%3E%3Ccircle cx='96' cy='12' r='.5'/%3E%3Ccircle cx='170' cy='64' r='.8'/%3E%3Ccircle cx='222' cy='150' r='.5'/%3E%3Ccircle cx='60' cy='120' r='.6'/%3E%3Ccircle cx='132' cy='200' r='.5'/%3E%3Ccircle cx='30' cy='212' r='.7'/%3E%3Ccircle cx='200' cy='228' r='.4'/%3E%3C/g%3E%3C/svg%3E")}
-.C4>*{position:relative}
-.C4-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.C4-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;min-height:clamp(380px,52vh,480px);background:#141216;border:1px solid var(--ln)}
-.C4-l{background:none}
-.C4 .Cs{border:1px solid #232027}
-.C4-l{display:flex;flex-direction:column;padding:16px 22px 8px 18px;gap:18px;min-width:0}
-.C4 #ctxt{flex:1;display:flex;flex-direction:column}
-.C4 #ctxt h1{margin-top:14px}
-.C4 #ctxt p{margin-top:auto}
-.C4 #ctxt>div:last-child{margin-top:4px}
-.C4 .C-txt{position:static;max-width:none;gap:16px}
-.C4 .C-txt h1{font:300 clamp(40px,3.9vw,66px)/.96 Geist;letter-spacing:-.05em}
-.C4 .C-txt p{font-size:16px;color:#A399A8}
+/* C4 — одна подложка: текст слева, кадр внутри справа; под ней «Афиша и новости» одной лентой.
+   Иерархия: 1) «Купить билет» в шапке — единственная красная; 2) одна светлая кнопка действия в карточке;
+   3) ссылки со стрелкой; 4) фильтры — вкладки текстом; статус дня — светлая карточка «Сегодня». */
+.C4{position:relative;display:flex;flex-direction:column;padding:16px 32px 22px;background:var(--bg)}
+.C4-al{display:flex;align-items:center;gap:10px;font-size:14px;padding:0 0 14px}
+.C4-al .go{color:var(--mut);margin-left:6px;transition:color .2s}.C4-al:hover .go{color:var(--ink)}
+.C4-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;min-height:clamp(400px,54vh,500px);background:#16151A;border:1px solid var(--ln)}
+.C4-l{display:flex;flex-direction:column;padding:14px 22px 6px 18px;gap:18px;min-width:0}
+.C4 .C-txt{position:static;max-width:none;gap:0;flex:1;display:flex;flex-direction:column}
+.C4 .C-txt>*{transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.C4 .C-txt.sw>*{opacity:0;transform:translateY(10px)}
+.hk{font:400 15px Geist;color:#A399A8}
+.C4 .C-txt h1{font:300 clamp(40px,3.9vw,66px)/.96 Geist;letter-spacing:-.05em;margin:12px 0 0;text-wrap:balance}
+.C4 .C-txt p{margin:auto 0 0;font-size:16px;line-height:1.45;color:#A399A8;max-width:460px;padding-top:18px}
+.hm{display:flex;margin:18px 0 20px;border-top:1px solid var(--ln)}
+.hm div{padding:10px 18px 0 0;margin-right:18px;border-right:1px solid var(--ln);min-width:0}
+.hm div:last-child{border-right:0;margin-right:0}
+.hm dt{font:400 10px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.hm dd{margin:0;font:400 16px/1.25 Geist;color:var(--ink)}
+.btn-p{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;background:var(--ink);color:#101214;font:500 15px Geist;border-radius:0;transition:background .2s}
+.btn-p span{transition:transform .2s}.btn-p:hover{background:#fff}.btn-p:hover span{transform:translateX(4px)}
 .C4-dots{display:flex;gap:6px;align-items:center}
 .C4-dots button{position:relative;flex:1;max-width:56px;height:22px;background:none;border:0;cursor:pointer;padding:0}
 .C4-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--ln2)}
 .C4-dots button::after{content:"";position:absolute;left:0;top:10px;height:2px;width:0;background:var(--ink)}
 .C4-dots button.on::after{width:100%}
 .C4-dots button.on.run::after{width:0;animation:cProg var(--dur,7s) linear forwards}
-.C4-dots .mono{margin-left:10px;color:var(--mut)}
-.C4 .Cs{position:relative;inset:auto;min-height:100%;background:#07080A}
-.C4 .Cs img,.C4 .Cs img.wide{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:none;transform:scale(1.06)}
+.C4-dots .mono{margin-left:auto;color:var(--mut)}
+.C4 .Cs{position:relative;inset:auto;min-height:100%;background:#07080A;border:1px solid #232027;overflow:hidden}
+.C4 .Cs img,.C4 .Cs img.wide{left:0;right:auto;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mask-image:none;transform:scale(1.04)}
 .C4 .Cs img.wide{object-position:82% 24%}
 .C4 .Cs img.on{opacity:1;transform:scale(1)}
 .C4 .Cs::after{display:none}
-.C4-h{display:flex;align-items:center;gap:16px;margin:22px 0 12px;flex-wrap:wrap}
-.C4-h .C-f{margin:0;padding:0;position:static}
-.C4-h h2{font:300 28px/1 Geist;letter-spacing:-.035em;margin:0 8px 0 0}
-.C4 .C-strip{margin:0 -32px;padding:0 32px 4px;scroll-padding:0 32px}
-.C4 .C-c small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.C4 .C-c{flex-basis:236px;height:178px;background:rgba(20,18,22,.9)}
-.C4 .C-c:hover,.C4 .C-c.on{transform:translateY(-4px)}
-.C4 .C-c.today{background:rgba(20,18,22,.9);color:var(--ink);border-color:var(--ln2);flex-basis:260px}
-.C4 .C-c.today small,.C4 .C-c.today .mono{color:var(--mut)}
-.C4 .C-c.today .nx{border-color:var(--ln2)}
-.C4 .C-c.today b{font-size:26px}
+.C4-h{display:flex;align-items:flex-end;gap:28px;margin:26px 0 14px;border-bottom:1px solid var(--ln)}
+.C4-h h2{font:300 30px/1 Geist;letter-spacing:-.04em;margin:0 0 12px}
+.C4-h .C-f{margin:0;padding:0;position:static;gap:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.C4 .chip{height:auto;padding:0 0 12px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;backdrop-filter:none;color:var(--mut);font:400 14px Geist;margin-bottom:-1px;white-space:nowrap}
+.C4 .chip:hover{color:var(--ink);border-color:transparent}
+.C4 .chip.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+.C4 .chip i{font-size:10px;vertical-align:super;margin-left:3px}
+.C4-h .lnk{margin:0 0 12px auto;white-space:nowrap}
+.C4 .C-strip{margin:0 -32px;padding:0 32px 4px;scroll-padding:0 32px;gap:10px}
+.C4 .C-c{flex-basis:232px;height:176px;background:#141216;backdrop-filter:none;padding:16px 18px;gap:6px}
+.C4 .C-c:hover,.C4 .C-c.on{transform:none;border-color:#5E5764}
+.C4 .C-c.on{background:#1C1A1F}
+.C4 .C-c .ck{font:400 13px Geist;color:#A399A8}
+.C4 .C-c .cw{font:400 13px Geist;color:var(--ink)}
+.C4 .C-c .cd{display:flex;gap:8px;align-items:flex-start}
+.C4 .C-c .cd b{font:300 40px/.85 Geist;letter-spacing:-.05em;margin:0}
+.C4 .C-c .cd span{font:400 12px/1.25 Geist;color:#A399A8;padding-top:2px}
+.C4 .C-c>b{font:400 17px/1.22 Geist;margin-top:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.C4 .C-c.tbd .cw{color:var(--mut)}
+.C4 .C-c.today{background:var(--ink);color:#101214;border-color:var(--ink);flex-basis:264px}
+.C4 .C-c.today .ck,.C4 .C-c.today small{color:#5A5360}
+.C4 .C-c.today>b{font:300 28px/1 Geist;letter-spacing:-.04em;-webkit-line-clamp:2}
+.C4 .C-c.today small{font-size:13px}
+.C4 .C-c.today .nx{display:flex;justify-content:space-between;border-top:1px solid #C8C2CF;padding-top:9px;font-size:13px}
 .C4 .C-c.np{background:#F2EDE3;color:#2B2520;border-color:#F2EDE3;padding-left:30px}
 .C4 .C-c.np::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1px;background:#C2412D}
-.C4 .C-c.np .mono{color:#C2412D;font-family:'Plex'}
-.C4 .C-c.np b{font:500 15px/1.3 Plex;letter-spacing:0}
-.C4 .C-c.np small{color:#6B6158;font-family:'Plex';font-size:11.5px}
-.C4 .C-c.np:hover{border-color:#F2EDE3}
-.C4 .C-c.tbd .mono{color:#A399A8}
+.C4 .C-c.np .ck{color:#C2412D;font:400 11px Plex;letter-spacing:.05em;text-transform:uppercase}
+.C4 .C-c.np>b{font:400 15px/1.3 Plex;letter-spacing:0}
+.C4 .C-c.np .go{font:400 11px Plex;color:#6B6158}
+.C4 .C-c.np:hover{border-color:#C2412D}
+.C4 .C-c.more{background:none;border:1px dashed var(--ln2)}
+.C4 .C-c.more>b{margin-top:auto}
 /* ---------- D. НЕДЕЛЯ ---------- */
 .D{display:grid;grid-template-rows:auto auto 1fr}
 .D-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:1px solid var(--ln)}
@@ -297,11 +315,12 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
   .tl-i,.tl-bar{position:static;display:block;width:auto!important;max-width:none;margin:6px 0;white-space:normal}.tl-r .empty{position:static!important}
   .B-soon{display:flex;overflow-x:auto}.B-soon>.mono{display:none}.B-soon a{flex:0 0 70%}
   .C-hero{min-height:560px}.C-txt{left:16px;right:16px;bottom:200px;gap:14px}.C-txt h1{font-size:44px}.C-txt p{font-size:15px}.C-top{left:16px;right:16px;top:14px}.C-f{padding:0 16px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}
-  .C4{padding:12px 16px 16px}.C4-top{margin-bottom:10px}.C4-top .pill{height:32px;font-size:12px}
-  .C4-top .al~.pill{display:none}.C4-card{grid-template-columns:1fr;min-height:0}.C4-card{gap:8px;padding:8px}.C4-l{padding:10px 10px 6px}.C4 .Cs{order:-1;height:170px;min-height:0}.C4 #ctxt h1{margin-top:8px}.C4 #ctxt p{display:none}.C4 #ctxt>div:last-child{margin-top:8px}
-  .C4-l{padding:16px 18px 16px;gap:14px}.C4 .C-txt h1{font-size:31px}.C4 .C-txt p{display:none}.C4 .C-txt{gap:12px}.C4 .C-txt .btn{height:40px}
-  .C4-h{margin:14px 0 10px;gap:8px}.C4-h h2{font-size:22px;width:100%}.C4 .C-c{height:160px}.C4-h .C-f{width:100%;padding:0;flex-wrap:nowrap;overflow-x:auto}.C4-h .lnk{display:none}
-  .C4 .C-strip{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}.C4 .C-c{flex-basis:72%}
+  .C4{padding:10px 16px 16px}.C4-al{font-size:13px;padding-bottom:10px}.C4-al .go{display:none}
+  .C4-card{grid-template-columns:1fr;min-height:0;gap:8px;padding:8px}.C4 .Cs{order:-1;height:168px;min-height:0}
+  .C4-l{padding:8px 8px 4px;gap:12px}.C4 .C-txt h1{font-size:31px;margin-top:6px}.C4 .C-txt p{display:none}
+  .hm{margin:12px 0 14px}.hm dd{font-size:14px}.hm div{padding-right:12px;margin-right:12px}.btn-p{height:44px;font-size:14px}
+  .C4-h{flex-wrap:wrap;gap:12px 18px;margin:18px 0 10px}.C4-h h2{font-size:23px;width:100%;margin:0}.C4-h .C-f{width:100%;gap:16px}.C4-h .lnk{display:none}
+  .C4 .C-strip{margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}.C4 .C-c{flex-basis:70%;height:160px}.C4 .C-c.today{flex-basis:78%}
   .C2{flex-direction:column}.C2 .C-hero{min-height:520px}.rail{width:auto;max-height:none;border-left:0}.rail-l{max-height:none}.C3 .C-hero{flex-basis:520px}
   .C-strip{padding:0 16px 16px}.C-c{flex-basis:76%}.C-arr{padding:0 16px 14px}.C-arr button{display:none}
   .D-top{grid-template-columns:1fr}.D-main{grid-template-columns:1fr;border-right:0}.D-main .cover{min-height:0;height:200px}
@@ -538,23 +557,39 @@ function C3(p) { const S = slides(p);
     <div class="C-strip" id="cstrip">${todayCard(p)}${cards(p, S, 'show')}${tail(p)}</div></div>`; }
 /* C4 — одна большая карточка (текст слева, кадр справа) на общем фоне; под ней «Афиша и новости» одной лентой.
    Новости — бумажные карточки бортжурнала, чтобы их было видно среди событий. */
-function C4(p) { const S = slides(p), N = Math.min(5, S.length);
-  const news = p.news.slice(0, 3).map((n, i) => `<a class="C-c np" href="${n.href}" data-t="news"><span class="mono">Бортжурнал / запись ${pad(i + 1)}</span><b>${E(n.t)}</b><small>Читать →</small></a>`).join('');
-  const st = cards(p, S).replace(/class="C-c"([^>]*)><img class="th" src="[^"]*" alt=""><span class="mono mut">([^<]*)\[даты уточнить\]/g, 'class="C-c tbd"$1><span class="mono mut">$2[даты уточнить]');
-  const strip = st.split('</a>').filter(Boolean); strip.splice(Math.min(3, strip.length), 0, ...news.split('</a>').filter(Boolean).slice(0, 1)); strip.splice(Math.min(7, strip.length), 0, ...news.split('</a>').filter(Boolean).slice(1));
+/* C4: подача без «нейрослопа» — вместо цепочки капса тип события словом, сроки и возраст музейной этикеткой,
+   одно действие кнопкой, остальное ссылками со стрелкой; фильтры — вкладки текстом. */
+let HT = (a, i, n) => heroTxt(a, i, n);
+const CTA = (a) => { const t = TAG(a); return /Мастер-класс|ёлка/.test(a.kind + a.title) ? 'Записаться' : t.includes('scr') ? 'Сеансы и билеты' : t.includes('exh') ? 'О выставке' : t.includes('date') ? 'Программа дня' : 'Подробнее'; };
+const whenTxt = (a, p) => a.tbd ? 'даты уточняются' : !a.long ? DW[a.a.getDay()] + ', ' + dm(a.a) + (a.time ? ', ' + a.time : '') : a.week3 || (a.from && a.a > p.D) ? a.when : a.a <= p.D ? 'до ' + dm(a.b) : a.when;
+function heroTxt4(a) { const p = P, long = (a.note || '').length > 42;
+  const cells = [['Когда', whenTxt(a, p)], a.age ? ['Возраст', a.age] : null, !long && a.note ? [a.long ? 'Билет' : 'Где', a.note] : (a.place ? ['Где', a.place] : null)].filter(Boolean);
+  return `<span class="hk">${E(a.kind)}</span><h1>${E(a.title)}</h1>${long ? `<p>${E(a.note)}</p>` : '<p></p>'}
+    <dl class="hm">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
+    <div><a class="btn-p" href="${a.href}">${CTA(a)} <span>→</span></a></div>`; }
+function cards4(p, S) {
+  return S.map((a, i) => { const tg = TAG(a).join(' ') + (isNow(a, p) ? ' now' : '');
+    const top = !a.long ? `<span class="cd"><b>${a.a.getDate()}</b><span>${MON[a.a.getMonth()]}<br>${DW[a.a.getDay()]}${a.time ? ', ' + a.time : ''}</span></span>` : `<span class="cw">${E(whenTxt(a, p))}</span>`;
+    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><span class="ck">${E(a.kind)}</span>${top}<b>${E(a.title)}</b></a>`; }).join('');
+}
+function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
+  const news = p.news.slice(0, 3).map((n) => `<a class="C-c np" href="${n.href}" data-t="news"><span class="ck">Бортжурнал</span><b>${E(n.t)}</b><span class="go">Читать →</span></a>`);
+  const strip = cards4(p, S).split('</a>').filter(Boolean).map((x) => x + '</a>'); strip.splice(Math.min(3, strip.length), 0, news[0]); strip.splice(Math.min(7, strip.length), 0, ...news.slice(1));
+  const n = nextGuide(p);
+  const today = `<a class="C-c today" href="${n ? n.g.href : 'visit.html'}"><span class="ck">${p.dayIsToday && p.st.open ? 'Сегодня' : 'Сегодня, ' + DW[p.D.getDay()].toLowerCase() + ' ' + dm(p.D)}</span><b>${E(p.st.big)}</b><small>${E(p.st.small)}</small>${n ? `<span class="nx"><span>Экскурсия ${n.when}, ${n.g.time}</span><span>${n.g.seats} мест</span></span>` : ''}</a>`;
   return `<div class="C4" data-c="1">
-    <div class="C4-top">${p.alert ? `<a class="pill al" href="${p.alert.href}"><span class="dot"></span>${E(p.alert.text)}</a>` : '<span></span>'}<span class="pill">${stDot(p)}${E(p.st.big)} / ${E(p.st.small)}</span></div>
-    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt(S[0], 0, S.length)}</div>
-      <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono">${N < S.length ? 'ещё ' + (S.length - N) + ' в\u00a0афише ↓' : ''}</span></div></div>
+    ${p.alert ? `<a class="C4-al" href="${p.alert.href}"><span class="dot"></span><span>${E(p.alert.text)}</span><span class="go">Подробнее →</span></a>` : ''}
+    <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div>
+      <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div>
       <div class="Cs">${S.map((a, i) => `<img src="${a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.cover ? 'wide' : ''}">`).join('')}</div></section>
-    <div class="C4-h"><h2>Афиша и\u00a0новости</h2>${chips(p, S).replace('<div class="C-f"', '<div class="C-f"').replace(/<\/div>$/, '<button class="chip" data-f="news">Новости<i>' + Math.min(3, p.news.length) + '</i></button></div>')}<a class="lnk" style="margin-left:auto" href="events.html">Вся афиша →</a></div>
-    <div class="C-strip" id="cstrip">${todayCard(p)}${strip.map((x) => x + '</a>').join('')}<a class="C-c more" href="news.html" data-t="all"><span class="mono mut">Бортжурнал</span><b>Все новости музея →</b></a></div></div>`; }
+    <div class="C4-h"><h2>Афиша и новости</h2>${chips(p, S).replace(/<\/div>$/, '<button class="chip" data-f="news">Новости<i>' + news.length + '</i></button></div>')}<a class="lnk" href="events.html">Вся афиша →</a></div>
+    <div class="C-strip" id="cstrip">${today}${strip.join('')}<a class="C-c more" href="news.html" data-t="all"><span class="ck">Бортжурнал</span><b>Все новости музея →</b></a></div></div>`; }
 function mountC() {
   const root = document.querySelector('[data-c]'); if (!root) return; const S = slides(P), imgs = root.querySelectorAll('.Cs img'), txt = root.querySelector('#ctxt');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 7000, auto = Math.min(4, S.length);
   let cur = 0, t = null, hold = false;
   const mark = () => root.querySelectorAll('[data-i]').forEach((c) => { const on = +c.dataset.i === cur; c.classList.toggle('on', on); c.classList.remove('run'); if (on && !hold && !still) { void c.offsetWidth; c.classList.add('run'); } });
-  const show = (i) => { if (i === cur) return; cur = i; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); txt.classList.add('sw'); setTimeout(() => { txt.innerHTML = heroTxt(S[i], i, S.length); txt.classList.remove('sw'); }, 280); mark(); };
+  const show = (i) => { if (i === cur) return; cur = i; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); txt.classList.add('sw'); setTimeout(() => { txt.innerHTML = HT(S[i], i, S.length); const cn = document.getElementById('c4n'); if (cn) cn.textContent = pad(i + 1) + ' / ' + cn.textContent.split(' / ')[1]; txt.classList.remove('sw'); }, 280); mark(); };
   const tick = () => { clearTimeout(t); if (hold || still) return; t = setTimeout(() => { show((cur + 1) % auto); tick(); }, DUR); };
   root.style.setProperty('--dur', DUR + 'ms');
   root.querySelectorAll('[data-i]').forEach((c) => { c.addEventListener('mouseenter', () => { hold = true; show(+c.dataset.i); mark(); clearTimeout(t); }); c.addEventListener('focus', () => { hold = true; show(+c.dataset.i); }); });
