@@ -241,6 +241,27 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C4 .C-c.np:hover{border-color:#C2412D}
 .C4 .C-c.more{background:none;border:1px dashed var(--ln2)}
 .C4 .C-c.more>b{margin-top:auto}
+/* ---------- марка в карточке события ---------- */
+@font-face{font-family:'W3SIP';src:url(../app/g/stamps/w3sip.woff2) format('woff2');font-display:swap}
+.C4 .Cs.stmp{background:radial-gradient(120% 90% at 70% 40%,#1B1A20 0,#0B0C0E 70%)}
+.Cs.stmp .sl{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;transition:opacity .7s ease}
+.Cs.stmp .sl.on{opacity:1}
+.stp{position:relative;height:86%;width:auto;aspect-ratio:3/4;padding:11px;background:#EFE8DA;transform:rotate(-2.2deg) translateY(8px);transition:transform 1.2s cubic-bezier(.16,1,.3,1);
+  -webkit-mask:radial-gradient(circle at 6px 6px,#0000 4px,#000 4.6px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;
+  mask:radial-gradient(circle at 6px 6px,#0000 4px,#000 4.6px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box;mask-composite:add;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.sl.on .stp{transform:rotate(-1.2deg) translateY(0)}
+.C4 .Cs.stmp .stp img{position:absolute;left:11px;top:11px;width:calc(100% - 22px);height:calc(100% - 22px);object-fit:cover;display:block;opacity:1;transform:none;mask-image:none}
+.stp-m{position:absolute;left:24px;top:22px;font:500 8px/1.15 Geist;letter-spacing:.12em;text-transform:uppercase;color:#E6DFE4}
+.stp-n{position:absolute;right:24px;top:16px;font:300 34px/1 Geist;letter-spacing:-.04em;color:#E6DFE4}
+.stp-t{position:absolute;left:22px;right:20px;bottom:40px;font:400 clamp(22px,2.3vw,34px)/.9 W3SIP,'Geist Mono',monospace;color:#F4F0EA;text-shadow:0 1px 0 rgba(0,0,0,.3);letter-spacing:.01em}
+.stp-s{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:6px;font:400 8.5px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#D8D1D8}
+.stp-s i{width:6px;height:6px;border-radius:50%}
+.pm{position:absolute;width:21%;max-width:136px;left:calc(50% - 30%);bottom:9%;transform:rotate(-14deg);fill:none;stroke:#C2412D;stroke-width:2;opacity:.9;mix-blend-mode:screen}
+.pm text{fill:#C2412D;stroke:none;font:500 8.6px 'Geist Mono';letter-spacing:.13em}
+.pm .pm-d{font:500 15px 'Geist Mono';letter-spacing:.02em}.pm .pm-k{font:500 6.5px 'Geist Mono';letter-spacing:.2em}
+.C4 .C-c .tq{-webkit-mask:radial-gradient(circle at 3px 3px,#0000 1.9px,#000 2.3px) -3px -3px/6px 6px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;mask:radial-gradient(circle at 3px 3px,#0000 1.9px,#000 2.3px) -3px -3px/6px 6px,linear-gradient(#000 0 0) content-box;mask-composite:add;padding:4px;background:#EFE8DA;width:44px;height:58px;object-fit:cover}
+@media (max-width:760px){.C4 .Cs.stmp{height:300px!important}.stp{height:88%}.stp-t{font-size:22px;bottom:34px}.pm{width:30%;left:4%;bottom:6%}}
 /* ---------- главная: визит и неделя ---------- */
 .hv4,.wk4{padding:96px 32px 0}
 .hv4-h{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
@@ -377,11 +398,11 @@ const SITE = {
   alerts: [{ show: ['2026-12-01', '2026-12-28'], text: '28 декабря — технический день, музей закрыт', href: 'news.html' }],
   closed: ['2026-12-28'],
   long: [
-    { main: true, kind: 'Новая программа', title: 'Космическая ёлка: миссия «Новый год»', from: '2026-12-14', to: '2026-12-30', age: '6+', note: 'Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.', img: 'assets/02e70aa3032c108e6ea7f03e308e4b93.webp', cover: 'assets/cover-sputnik.webp', art: 'assets/art-elka.webp', href: 'event.html' },
-    { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7', cover: 'assets/cover-station.webp', art: 'assets/art-planetarium.webp', href: 'event.html' },
-    { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b', cover: 'assets/cover-cosmonaut.webp', href: 'events.html' },
-    { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf6625', cover: 'assets/cover-lunokhod.webp', href: 'news.html' },
-    { kind: 'Памятная дата', title: '120 лет со\u00a0дня рождения Сергея Королёва', from: '2027-01-12', to: '2027-01-12', note: '12 января 1907 года родился главный конструктор первого спутника и\u00a0«Востока». [Программа дня — уточнить у\u00a0музея]', img: 'assets/2eeb5973', cover: 'assets/cover-vostok.webp', href: 'soon.html?s=Королёв' },
+    { main: true, kind: 'Новая программа', title: 'Космическая ёлка: миссия «Новый год»', from: '2026-12-14', to: '2026-12-30', age: '6+', note: 'Новогодняя сказка в экспозиции для детей от 6 лет: с экскурсоводом и робо-собакой Звёздочкой.', img: 'assets/02e70aa3032c108e6ea7f03e308e4b93.webp', cover: 'assets/cover-sputnik.webp', art: 'assets/art-elka.webp', st: { img: 'assets/art-elka.webp', name: 'Ёлка', col: '#C2412D' }, href: 'event.html' },
+    { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7', cover: 'assets/cover-station.webp', art: 'assets/art-planetarium.webp', st: { img: 'assets/art-planetarium.webp', name: 'Гайя Генезис', col: '#3C7BD6' }, href: 'event.html' },
+    { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b', cover: 'assets/cover-cosmonaut.webp', st: { img: '../app/g/stamps/14.webp', name: 'Звезда', col: '#2FB8A6' }, href: 'events.html' },
+    { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf6625', cover: 'assets/cover-lunokhod.webp', st: { img: '../app/g/stamps/22.webp', name: 'Музейная неделя', col: '#E9A23B' }, href: 'news.html' },
+    { kind: 'Памятная дата', title: '120 лет со\u00a0дня рождения Сергея Королёва', from: '2027-01-12', to: '2027-01-12', note: '12 января 1907 года родился главный конструктор первого спутника и\u00a0«Востока». [Программа дня — уточнить у\u00a0музея]', img: 'assets/2eeb5973', cover: 'assets/cover-vostok.webp', st: { img: '../app/g/stamps/12.webp', name: 'Королёв 120', col: '#3C7BD6' }, href: 'soon.html?s=Королёв' },
     { tbd: true, kind: 'Акция', title: 'Бесплатно в\u00a0Дом-музей академика С.\u00a0П.\u00a0Королёва', note: 'Мемориальный дом главного конструктора', img: 'assets/88c44f98', href: 'soon.html?s=Дом-музей Королёва' },
     { tbd: true, kind: 'Выставка', title: '«Планета SiO2». Космос в\u00a0работах художников по\u00a0стеклу', note: 'Входит в\u00a0билет', img: 'assets/1f76ee20', cover: 'assets/cover-glass.webp', href: 'events.html' },
     { tbd: true, kind: 'Детям', title: '«Мы поведём тебя в\u00a0музей…»', note: 'Программа для детей', img: 'assets/5a211ab7', href: 'events.html' },
@@ -604,6 +625,11 @@ function cards4(p, S) {
 function perm(p) { const ex = p.ex;
   return `<a class="C-c perm" href="map.html" data-t="now exh"><img class="tq" src="../app/g/stamps/12.webp" alt="" loading="lazy"><span class="cw">Входит в\u00a0билет</span><span class="ck">Постоянная экспозиция</span><b>8 залов: от\u00a0первого спутника до\u00a0станции «Мир»</b></a>`
     + (ex ? `<a class="C-c perm" href="${exLink(ex)}" data-t="now exh"><img class="tq" src="${ex.stamp}" alt="" loading="lazy"><span class="cw">${E(ex.hallName || 'В\u00a0экспозиции')}</span><span class="ck">${p.fact ? 'В\u00a0этот день' : 'Экспонат дня'}</span><b>${E(p.fact ? p.fact.t : ex.title)}</b></a>` : ''); }
+// событие как марка гида «Кино и хром»: кремовая рамка с зубцами, номер сверху справа, имя снизу; рядом — спецгашение с датой
+function stampFig(a, i) { const st = a.st || {}, img = st.img || a.img, nm = (st.name || a.title.replace(/[«»]/g, '').split(':')[0]).toUpperCase();
+  const d = a.a, dd = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + String(d.getFullYear()).slice(2);
+  return `<figure class="sl ${i ? '' : 'on'}"><div class="stp"><img src="${img}" alt="" loading="${i ? 'lazy' : 'eager'}"><span class="stp-m">Музей<br>космонавтики</span><span class="stp-n">${a.long ? pad(d.getDate()) : d.getDate()}</span><span class="stp-t">${E(nm)}</span><span class="stp-s"><i style="background:${st.col || '#C2412D'}"></i>${E(a.kind)} / ${d.getFullYear()}</span></div>
+    <svg class="pm" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pmc${i}" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="36"/><text><textPath href="#pmc${i}">МУЗЕЙ КОСМОНАВТИКИ / МОСКВА /</textPath></text><text x="60" y="58" text-anchor="middle" class="pm-d">${dd}</text><text x="60" y="72" text-anchor="middle" class="pm-k">СПЕЦГАШЕНИЕ</text></svg></figure>`; }
 function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
   const news = [`<div class="C-c np" data-t="news"><span class="ck">Бортжурнал</span>${p.news.slice(0, 3).map((n) => `<a href="${n.href}">${E(n.t)}</a>`).join('')}<a class="go" href="news.html">Все записи →</a></div>`];
   const strip = cards4(p, S).split('</a>').filter(Boolean).map((x) => x + '</a>'); strip.splice(Math.min(3, strip.length), 0, news[0]);
@@ -612,12 +638,12 @@ function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
   return `<div class="C4" data-c="1">
     ${p.alert ? `<a class="C4-al" href="${p.alert.href}"><span class="dot"></span><span>${E(p.alert.text)}</span><span class="go">Подробнее →</span></a>` : ''}
     <section class="C4-card"><div class="C4-l"><div class="C-txt" id="ctxt">${heroTxt4(S[0])}</div></div>
-      <div class="Cs">${S.map((a, i) => `<img src="${a.art || a.cover || a.img}" alt="" class="${i ? '' : 'on'} ${a.art ? 'art' : a.cover ? 'wide' : ''}">`).join('')}
+      <div class="Cs stmp">${S.map((a, i) => stampFig(a, i)).join('')}
         <div class="C4-dots">${S.slice(0, N).map((a, i) => `<button data-i="${i}" aria-label="${E(a.title)}"></button>`).join('')}<span class="mono" id="c4n">01 / ${pad(N)}</span></div></div></section>
     <div class="C4-h"><h2>Афиша и новости</h2><div class="C-f" role="group" aria-label="Фильтр">${[['all', 'Всё'], ['now', 'Идёт сейчас'], ['kids', 'Детям'], ['exh', 'Выставки'], ['news', 'Новости']].map(([k, t]) => `<button class="chip ${k === 'all' ? 'on' : ''}" data-f="${k}" aria-pressed="${k === 'all'}">${t}</button>`).join('')}</div><a class="lnk" href="events.html">Вся афиша →</a></div>
     <div class="C-strip" id="cstrip">${today}${perm(p)}${strip.join('')}<a class="C-c more" href="events.html" data-t="all"><span class="ck">Афиша</span><b>Вся афиша на&nbsp;месяц →</b></a></div></div>`; }
 function mountC() {
-  const root = document.querySelector('[data-c]'); if (!root) return; const S = slides(P), imgs = root.querySelectorAll('.Cs img'), txt = root.querySelector('#ctxt');
+  const root = document.querySelector('[data-c]'); if (!root) return; const S = slides(P), imgs = root.querySelectorAll('.Cs > .sl').length ? root.querySelectorAll('.Cs > .sl') : root.querySelectorAll('.Cs img'), txt = root.querySelector('#ctxt');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 7000, auto = Math.min(4, S.length);
   let cur = 0, t = null, hold = false;
   const mark = () => root.querySelectorAll('[data-i]').forEach((c) => { const on = +c.dataset.i === cur; c.classList.toggle('on', on); c.classList.remove('run'); if (on && !hold && !still) { void c.offsetWidth; c.classList.add('run'); } });
