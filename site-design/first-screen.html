@@ -219,6 +219,9 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .C4 .C-c .cd span{font:400 12px/1.25 Geist;color:#A399A8;padding-top:2px}
 .C4 .C-c>b{font:400 17px/1.22 Geist;margin-top:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .C4 .C-c.tbd .cw{color:var(--mut)}
+.C4 .C-c .tq{position:absolute;right:14px;top:14px;width:52px;height:52px;object-fit:cover;opacity:.75;transition:opacity .25s}
+.C4 .C-c:hover .tq,.C4 .C-c.on .tq{opacity:1}
+.C4 .C-c .ck,.C4 .C-c .cw,.C4 .C-c .cd{padding-right:60px}
 .C4 .C-c.today{background:var(--ink);color:#101214;border-color:var(--ink);flex-basis:264px}
 .C4 .C-c.today .ck,.C4 .C-c.today small{color:#5A5360}
 .C4 .C-c.today>b{font:300 28px/1 Geist;letter-spacing:-.04em;-webkit-line-clamp:2}
@@ -425,9 +428,9 @@ const SITE = {
     { kind: 'Планетарий', title: '«Гайя Генезис»', to: '2026-12-31', age: '12+', note: 'Билет отдельно от входного', img: 'assets/5a211ab7edd9f3ea71be1ab6c0dc1976.webp', cover: 'assets/cover-station.webp', href: 'event.html' },
     { kind: 'Выставка', title: '«Звезда Гая Северина»', to: '2027-02-07', note: 'Входит в билет', img: 'assets/7ba66a1b69d1da3b16944eb0365ab2c5.webp', cover: 'assets/cover-cosmonaut.webp', href: 'events.html' },
     { kind: 'Акция', title: 'Московская музейная неделя', week3: true, note: 'Бесплатный вход по заранее оформленным билетам', img: 'assets/70bf66250c26f59a2984fdc1f9818395.webp', cover: 'assets/cover-lunokhod.webp', href: 'news.html' },
-    { kind: 'Памятная дата', title: '120 лет со\u00a0дня рождения Сергея Королёва', from: '2027-01-12', to: '2027-01-12', note: '12 января 1907 года родился главный конструктор первого спутника и\u00a0«Востока». [Программа дня — уточнить у\u00a0музея]', img: 'assets/2eeb5973c3a869ffbdd98f63116e71de.webp', href: 'soon.html?s=Королёв' },
+    { kind: 'Памятная дата', title: '120 лет со\u00a0дня рождения Сергея Королёва', from: '2027-01-12', to: '2027-01-12', note: '12 января 1907 года родился главный конструктор первого спутника и\u00a0«Востока». [Программа дня — уточнить у\u00a0музея]', img: 'assets/2eeb5973c3a869ffbdd98f63116e71de.webp', cover: 'assets/cover-vostok.webp', href: 'soon.html?s=Королёв' },
     { tbd: true, kind: 'Акция', title: 'Бесплатно в\u00a0Дом-музей академика С.\u00a0П.\u00a0Королёва', note: 'Мемориальный дом главного конструктора', img: 'assets/88c44f989c5a9ec047758b58400e2cb5.webp', href: 'soon.html?s=Дом-музей Королёва' },
-    { tbd: true, kind: 'Выставка', title: '«Планета SiO2». Космос в\u00a0работах художников по\u00a0стеклу', note: 'Входит в\u00a0билет', img: 'assets/1f76ee20c8d34e4a302d12baf5d12b39.webp', href: 'events.html' },
+    { tbd: true, kind: 'Выставка', title: '«Планета SiO2». Космос в\u00a0работах художников по\u00a0стеклу', note: 'Входит в\u00a0билет', img: 'assets/1f76ee20c8d34e4a302d12baf5d12b39.webp', cover: 'assets/cover-glass.webp', href: 'events.html' },
     { tbd: true, kind: 'Детям', title: '«Мы поведём тебя в\u00a0музей…»', note: 'Программа для детей', img: 'assets/5a211ab7edd9f3ea71be1ab6c0dc1976.webp', href: 'events.html' },
   ],
   news: [
@@ -643,7 +646,7 @@ function heroTxt4(a) { const p = P, long = (a.note || '').length > 42;
 function cards4(p, S) {
   return S.map((a, i) => { const tg = TAG(a).join(' ') + (isNow(a, p) ? ' now' : '');
     const top = !a.long ? `<span class="cd"><b>${a.a.getDate()}</b><span>${MON[a.a.getMonth()]}<br>${DW[a.a.getDay()]}${a.time ? ', ' + a.time : ''}</span></span>` : `<span class="cw">${E(whenTxt(a, p))}</span>`;
-    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><span class="ck">${E(a.kind)}</span>${top}<b>${E(a.title)}</b></a>`; }).join('');
+    return `<a class="C-c ${a.tbd ? 'tbd' : ''}" data-i="${i}" data-t="${tg}" href="${a.href}"><img class="tq" src="${a.img}" alt="" loading="lazy"><span class="ck">${E(a.kind)}</span>${top}<b>${E(a.title)}</b></a>`; }).join('');
 }
 function C4(p) { HT = heroTxt4; const S = slides(p), N = Math.min(5, S.length);
   const news = p.news.slice(0, 3).map((n) => `<a class="C-c np" href="${n.href}" data-t="news"><span class="ck">Бортжурнал</span><b>${E(n.t)}</b><span class="go">Читать →</span></a>`);
@@ -670,6 +673,14 @@ function mountC() {
   root.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { const f = b.dataset.f; root.querySelectorAll('.chip').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
     strip.querySelectorAll('[data-i],[data-t]').forEach((c) => { const tg = c.dataset.t || ''; c.classList.toggle('hide', !(f === 'all' || tg === 'all' || tg.split(' ').includes(f))); });
     const first = strip.querySelector('[data-i]:not(.hide)'); if (first && f !== 'all') { hold = true; show(+first.dataset.i); } else { hold = false; tick(); } strip.scrollTo({ left: 0, top: 0, behavior: 'smooth' }); }));
+  // стрелки на клавиатуре, свайп по карточке, пауза, когда вкладка в фоне
+  const card = root.querySelector('.C4-card,.C-hero'), step = (d) => { hold = false; show((cur + d + S.length) % S.length); tick(); };
+  if (card) { card.tabIndex = 0; card.setAttribute('aria-roledescription', 'карусель');
+    card.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+    let x0 = null; card.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    card.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); x0 = null; }); }
+  root.querySelectorAll('.C4-dots button').forEach((b) => b.addEventListener('click', () => { hold = false; show(+b.dataset.i); tick(); }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(t); else tick(); });
   mark(); tick();
 }
 

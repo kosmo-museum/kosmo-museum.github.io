@@ -7,7 +7,14 @@ import os, re
 from bs4 import BeautifulSoup
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 os.chdir(ROOT)
+import glob
 tpl = open('_tools/first_screen.tpl.html').read()
+def full(m):  # те же короткие имена картинок, что и в first_screens.py
+    if os.path.exists(m.group(0)): return m.group(0)
+    f = glob.glob('assets/' + (m.group(1) or m.group(2)) + '*')
+    if not f: raise SystemExit('нет картинки ' + m.group(0))
+    return f[0]
+tpl = re.sub(r"assets/([0-9a-f]{8})[0-9a-f]{24}\.(?:webp|ttf)|assets/([0-9a-f]{8})(?=[')])", full, tpl)
 css = re.search(r'<style>(.*?)</style>', tpl, re.S).group(1)
 js = re.search(r'<script>\s*(/\* Первый экран.*?)</script>', tpl, re.S).group(1)
 
