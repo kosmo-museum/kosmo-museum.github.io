@@ -266,6 +266,40 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 @media (max-width:760px){.C4 .Cs.stmp{height:260px!important}.Cs.stmp .sl{padding:10px 0 30px}.stp{height:90%;padding:8px;transform:none!important}.C4 .Cs.stmp .stp img{left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
   .stp-m,.pm,.C4-dots .mono{display:none}.stp-n{right:16px;top:12px;font-size:24px}.stp-t{left:16px;bottom:16px;font-size:20px}
   .C4 .Cs::before{display:none}.C4-dots{left:50%;right:auto;transform:translateX(-50%);bottom:8px;width:140px}}
+/* ---------- новости внутри подложки ---------- */
+.cn a{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;line-height:1.35;transition:color .2s}.cn a:hover span{text-decoration:underline;text-underline-offset:3px}
+.cn i{font:400 10px 'Geist Mono';font-style:normal;color:var(--mut);padding-top:3px}
+.cn-h{font:400 10px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.cn .cn-all{display:block;color:var(--mut);font-size:13px}.cn .cn-all:hover{color:var(--ink)}
+/* C5 — полка снизу карточки */
+.C5 .C4-card{grid-template-rows:1fr auto}
+.cn-shelf{grid-column:1/-1;display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr)) auto;gap:0;align-items:start;border-top:1px solid var(--ln);padding:14px 4px 4px 18px}
+.cn-shelf a{padding:0 20px 0 0;margin-right:20px;border-right:1px solid var(--ln)}.cn-shelf a:nth-last-child(2){border-right:0}
+.cn-shelf .cn-h{padding-top:3px}.cn-shelf .cn-all{grid-column:auto;align-self:start;white-space:nowrap}
+/* C6 — колонка бортжурнала справа, бумага */
+.C6 .C4-card{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 280px}
+.cn-col{background:#F2EDE3;color:#2B2520;padding:18px 18px 16px 34px;position:relative;display:flex;flex-direction:column;gap:2px}
+.cn-col::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:1px;background:#C2412D}
+.cn-col .cn-h{color:#C2412D;font-family:Plex;margin-bottom:8px}
+.cn-col a{grid-template-columns:20px 1fr;font:400 13.5px/1.4 Plex;padding:10px 0;border-bottom:1px solid #DCD3C4}.cn-col i{color:#9A8F84}
+.cn-col .cn-all{margin-top:auto;padding-top:12px;border:0;color:#6B6158;font:400 12px Plex}
+/* C7 — марка лежит на листе бортжурнала */
+.C7 .Cs.stmp{background:#F2EDE3}
+.C7 .Cs.stmp .sl{bottom:auto;height:56%;padding:22px 0 0;place-items:start center}
+.C7 .stp{height:100%;filter:drop-shadow(0 10px 16px rgba(43,37,32,.28))}
+.C7 .pm{mix-blend-mode:multiply;bottom:auto;top:30%;left:4%}
+.C7 .Cs::before{display:none}
+.cn-paper{position:absolute;left:0;right:0;bottom:0;height:44%;padding:16px 22px 40px 48px;color:#2B2520;display:flex;flex-direction:column;border-top:1px dashed #CFC5B5}
+.cn-paper::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1px;background:#C2412D}
+.cn-paper .cn-h{color:#C2412D;font-family:Plex;margin-bottom:4px}
+.cn-paper a{font:400 13px/1.35 Plex;padding:6px 0;border-bottom:1px solid #DCD3C4}.cn-paper i{color:#9A8F84}
+.cn-paper .cn-all{display:none}
+.C7 .C4-dots button::before{background:rgba(43,37,32,.25)}.C7 .C4-dots button::after{background:#2B2520}.C7 .C4-dots .mono{color:#6B6158}
+@media (max-width:760px){
+  .C5 .C4-card,.C6 .C4-card{grid-template-columns:1fr}.cn-shelf{grid-template-columns:1fr;padding:10px 8px 4px;gap:8px}.cn-shelf a{border-right:0;margin:0;padding:0}
+  .cn-col{padding:14px 14px 12px 30px}.cn-col::before{left:16px}
+  .C7 .C4 .Cs.stmp,.C7 .Cs.stmp{height:420px!important}.C7 .Cs.stmp .sl{height:52%}.cn-paper{height:48%;padding:12px 14px 30px 36px}.cn-paper::before{left:24px}.C7 .C4-dots{display:none}
+}
 /* ---------- страница события ---------- */
 .EVp .ev-bc{font-size:13px;color:var(--mut);margin:4px 0 16px}.EVp .ev-bc a:hover{color:var(--ink)}.EVp .ev-bc span{color:#A399A8}
 .EVp .C4-card{min-height:clamp(440px,60vh,560px)}.ev-tbd{color:var(--mut)!important;font-size:14px!important;padding-top:10px!important;margin:0!important}
@@ -728,7 +762,24 @@ function E_(p) {
     </div></div>`;
 }
 
-const R = { A, B, C: C_, C2, C3, C4, D: D_, E: E_ };
+/* ---------- новости внутри основной подложки: C5 полка, C6 колонка бортжурнала, C7 лист под маркой ---------- */
+function newsIn(p, mode) {
+  const rows = p.news.slice(0, mode === 'shelf' ? 3 : 4).map((n, i) => `<a href="${n.href}"><i>${pad(i + 1)}</i><span>${E(n.t)}</span></a>`).join('');
+  return `<div class="cn cn-${mode}"><span class="cn-h">Бортжурнал</span>${rows}<a class="cn-all" href="news.html">Все записи →</a></div>`;
+}
+function C4news(p, cls, mode, where) {
+  let h = C4(p).replace('class="C4"', 'class="C4 ' + cls + '"');
+  h = h.replace(/<div class="C-c np"[\s\S]*?Все записи →<\/a><\/div>/, '');
+  h = h.replace(/<button class="chip ?[^"]*" data-f="news"[^>]*>Новости<\/button>/, '').replace('<h2>Афиша и новости</h2>', '<h2>Афиша</h2>');
+  const n = newsIn(p, mode);
+  if (where === 'card') h = h.replace('</div></section>', '</div>' + n + '</section>');
+  else h = h.replace('<div class="C4-dots">', n + '<div class="C4-dots">');
+  return h;
+}
+const C5 = (p) => C4news(p, 'C5', 'shelf', 'card');
+const C6 = (p) => C4news(p, 'C6', 'col', 'card');
+const C7 = (p) => C4news(p, 'C7', 'paper', 'stamp');
+const R = { A, B, C: C_, C2, C3, C4, C5, C6, C7, D: D_, E: E_ };
 let P = null;
 /* ---------- блоки главной под первым экраном (рисует home_fs.py) ---------- */
 function VISIT(p) {
