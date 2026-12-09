@@ -69,7 +69,8 @@ html.rx-on .fsx{--p1:#1E1C22;--p2:#2A272E;--ln:#3D3740;--mut:#A399A8;--dim:#7D74
 .rx-h{display:none}
 html.rx-on .rx-h{background:none!important;min-height:0!important;grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1.1fr) minmax(0,1.2fr) minmax(240px,.9fr);gap:28px;align-items:center;
   position:relative;padding:22px 0 0;border-top:1px solid #4A4350;margin:0 0 56px;color:#E6DFE4;font:400 16px/1.4 Geist,system-ui,sans-serif}
-html.rx-on .rx-h::before{content:"";position:absolute;left:0;top:-2px;width:96px;height:3px;background:#FF4F36}
+html.rx-on .rx-h::before{content:"";position:absolute;left:0;top:-2px;width:96px;height:3px;background:#FF4F36;transform-origin:0 50%;transition:transform 1s cubic-bezier(.16,1,.3,1) .15s}
+html.rx-on .rx-h.rx-wait::before{transform:scaleX(0)}
 html.rx-on .rx-n{font:300 44px/1 Geist,system-ui,sans-serif;letter-spacing:-.04em;color:#E6DFE4;display:flex;align-items:baseline;gap:6px}
 html.rx-on .rx-n small{font:400 11px 'Geist Mono',monospace;letter-spacing:.06em;color:#8A8190}
 html.rx-on .rx-t{display:flex;align-items:center;gap:14px;font:300 32px/1.05 Geist,system-ui,sans-serif;letter-spacing:-.03em}
@@ -147,12 +148,29 @@ html.rx-on #partners .pt-tile small{color:rgba(26,20,22,.7)!important}
   html.rx-on body{padding-bottom:92px}
   html.rx-on .kh-buy{display:none!important}
 }
+/* типографика: заголовки на ступень плотнее (300 → 400), номера глав остаются лёгкими для контраста */
+html.rx-on .rx-ch h2,html.rx-on .rx-ch .hv4-h h2{font-weight:400!important;letter-spacing:-.035em!important}
+html.rx-on .rx-t{font-weight:400}
+html.rx-on .rx-brk h3{font-weight:350}
+html.rx-on #home-coll .co-t b{font-weight:400}
+html.rx-on #home-exc>a>span:first-child,html.rx-on #home-aud span[style*="48px"],html.rx-on #home-day span[style*="48px"]{font-weight:400!important;letter-spacing:-.03em!important}
+html.rx-on #home-crew h2{font-weight:400!important}
+html.rx-on #home-halls .hl-t b{font-weight:500;font-size:18px}
+html.rx-on #home-coll .co-r b{font-weight:500}
+/* мелочь крупнее и светлее */
+html.rx-on #home-halls .hl-c{font-size:13px;color:#A399A8}
+html.rx-on #home-halls .hl-s img{width:36px;height:48px;border-color:var(--rx-plate)}
+html.rx-on #home-coll .co-r i{font-size:11px;color:#A399A8}
+html.rx-on #home-week .D-d{font-size:13px}
 @media (prefers-reduced-motion:reduce){html.rx-on .rx-b span{transition:none}}
 '''
 JS = r'''(() => { const q = new URLSearchParams(location.search);
   const on = () => q.get('r') !== '0' && document.querySelector('#home-fs.hv-on');
   const set = () => document.documentElement.classList.toggle('rx-on', !!on());
   setTimeout(() => { const t = document.querySelector('.kh-buy [data-today]'); const d = document.querySelector('[data-rx-today]'); if (t && d && t.textContent.trim() && t.textContent.trim() !== 'сегодня') d.textContent = t.textContent.trim(); }, 400);
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('rx-wait'); io.unobserve(e.target); } }), { threshold: .6 });
+    document.querySelectorAll('.rx-h').forEach((h) => { h.classList.add('rx-wait'); io.observe(h); }); }
   set(); new MutationObserver(set).observe(document.getElementById('home-fs'), { attributes: true, attributeFilter: ['class'] }); })();'''
 s.head.append(BeautifulSoup('<style id="rx-css">' + CSS + '</style>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="rx-js">' + JS + '</script>', 'html.parser'))
