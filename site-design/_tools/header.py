@@ -12,7 +12,7 @@ MENU = [
      ('Сегодня', 'Купить билет онлайн и пройти без очереди', 'tickets.html')),
     ('afisha', 'Афиша', 'events.html', [
         ('Все события', 'events.html'), ('Выставки', 'events.html'), ('Планетарий', 'event.html'),
-        ('Детям', 'events.html'), ('Анонсы и новости', 'news.html')],
+        ('Детям', 'deti.html'), ('Анонсы и новости', 'news.html')],
      ('Новая программа', 'Космическая ёлка: миссия «Новый год»', 'event.html')),
     ('excursions', 'Экскурсии', 'excursions.html', [
         ('Все программы', 'excursions.html'), ('Обзорная экскурсия', 'excursion.html'), ('Для групп', 'excursions.html'),
@@ -148,7 +148,7 @@ def build(logo, active, pfx=''):
 
 ACTIVE = {'visit.html': 'visit', 'tickets.html': 'visit', 'audioguide.html': 'visit', 'pushkin.html': 'visit', 'shop.html': 'visit',
           'events.html': 'afisha', 'event.html': 'afisha', 'news.html': 'about', 'excursions.html': 'excursions', 'excursion.html': 'excursions',
-          'education.html': 'excursions', 'catalog.html': 'items', 'hall.html': 'items', 'map.html': 'items', 'exhibit-vostok.html': 'items',
+          'education.html': 'excursions', 'deti.html': 'excursions', 'catalog.html': 'items', 'hall.html': 'items', 'map.html': 'items', 'exhibit-vostok.html': 'items',
           'exhibit-sputnik.html': 'items', 'history.html': 'about', 'team.html': 'about'}
 
 def apply(root):

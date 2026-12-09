@@ -69,7 +69,7 @@ var B=null;function fit(){var w=R.clientWidth,z=(w>760&&w<1440)?w/1440:1;B=B||ba
 fit();addEventListener('resize',fit);})();"""
 SPEC = '{"prerender":[{"where":{"and":[{"href_matches":"/site-design/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}'
 
-RESP = {'sobytie.html', 'catalog.html', 'exhibit.html', 'zal.html', 'first-screen.html', 'concepts/first-screens.html', 'soon.html'}
+RESP = {'deti.html', 'sobytie.html', 'catalog.html', 'exhibit.html', 'zal.html', 'first-screen.html', 'concepts/first-screens.html', 'soon.html'}
 
 def run():
     os.chdir(ROOT)
