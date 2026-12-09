@@ -17,19 +17,6 @@ body{margin:0}
 @font-face{font-family:'Geist Mono';src:url(../assets/48b37551829e74e3acf3937d85c061c8.ttf) format('truetype');font-weight:100 900}
 body{margin:0;background:#0B0C0E}a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </style>
-<style id="partners-css">
-.pt-tile{display:flex!important;flex-direction:column;gap:12px;text-decoration:none;transition:background .25s}
-.pt-tile img{max-height:46px;max-width:78%;object-fit:contain;transition:filter .25s,opacity .25s}
-.pt-tile.ban img{max-height:64px;max-width:84px;filter:grayscale(1);opacity:.7}
-.pt-tile small{font:400 11px Geist;color:#6B6270;line-height:1.3}
-.pt-tile:not(.ban) small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pt-tile img[src$='dk.webp']{max-height:56px;max-width:86%}
-.pt-dark img{filter:brightness(0) invert(1);opacity:.72}.pt-dark.ban img{filter:grayscale(1);opacity:.7}
-.pt-light img{filter:brightness(0);opacity:.75}.pt-light.ban img{filter:grayscale(1);opacity:.8}
-.pt-tile:hover img{filter:none;opacity:1}
-.pt-dark:hover{background:#1A181D!important}
-</style>
-
 <style id="kh-css">
 .kh{position:sticky;top:0;z-index:40;font-family:'Geist',system-ui,sans-serif;color:#E6DFE4}
 .kh-bar{display:flex;align-items:center;gap:10px;padding:14px 32px;background:linear-gradient(#101214 0,rgba(16,18,20,.88) 70%,rgba(16,18,20,0));}
@@ -90,7 +77,18 @@ body{margin:0;background:#0B0C0E}a{color:inherit;text-decoration:none}a:hover{op
 @media (max-width:560px){.kh-bar{padding:10px 16px}.kh-menu span.t,.kh-buy b small{display:none}.kh-cols{grid-template-columns:1fr}.kh-logo{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.kh *{transition:none!important}}
 </style>
-<style id="fin-css">@view-transition{navigation:auto}
+<style id="partners-css">
+.pt-tile{display:flex!important;flex-direction:column;gap:12px;text-decoration:none;transition:background .25s}
+.pt-tile img{max-height:46px;max-width:78%;object-fit:contain;transition:filter .25s,opacity .25s}
+.pt-tile.ban img{max-height:64px;max-width:84px;filter:grayscale(1);opacity:.7}
+.pt-tile small{font:400 11px Geist;color:#6B6270;line-height:1.3}
+.pt-tile:not(.ban) small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pt-tile img[src$='dk.webp']{max-height:56px;max-width:86%}
+.pt-dark img{filter:brightness(0) invert(1);opacity:.72}.pt-dark.ban img{filter:grayscale(1);opacity:.7}
+.pt-light img{filter:brightness(0);opacity:.75}.pt-light.ban img{filter:grayscale(1);opacity:.8}
+.pt-tile:hover img{filter:none;opacity:1}
+.pt-dark:hover{background:#1A181D!important}
+</style><style id="fin-css">@view-transition{navigation:auto}
 .kh{view-transition-name:kh}
 ::view-transition-group(kh){animation:none}
 ::view-transition-old(kh),::view-transition-new(kh){animation:none}
@@ -397,7 +395,6 @@ body{margin:0;background:#0B0C0E}a{color:inherit;text-decoration:none}a:hover{op
 <button data-dc-tpl="538" style="flex: 1 1 0%; height: 46px; border-radius: 10px; border: 1px solid rgb(61, 55, 64); background: none; color: rgb(230, 223, 228); font: 500 13px Geist; text-transform: uppercase; cursor: pointer;" type="button">Только нужные</button>
 </div></div></div></div></div>
 <script defer="" src="../kx.js"></script>
-
 <script id="kh-js">
 (() => {
   const hd = document.querySelector('.kh'); if (!hd) return;

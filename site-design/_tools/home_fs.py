@@ -55,7 +55,8 @@ js = js.replace("const V = (Q.get('v') || 'A').toUpperCase();", "const V = 'C4';
 js = '(() => {\n' + js + '\n})();'
 
 s = BeautifulSoup(open('index.html').read(), 'lxml')
-for n in s.select('#home-fs, #home-visit, #home-week, #home-fs-css, #home-fs-js'): n.decompose()
+for n in s.select('#home-fs, #home-visit, #home-week, #home-coll, #home-halls, #home-journal, #home-fs-css, #home-fs-js'): n.decompose()
+for n in s.select('.dup-afisha'): n['class'] = [c for c in n['class'] if c != 'dup-afisha']
 for n in s.select('.hv-on'): n['class'] = [c for c in n['class'] if c != 'hv-on']
 sec = BeautifulSoup('<section id="home-fs" data-hero="afisha-dark" class="hv-on"><main id="fs" class="fs fsx" aria-live="polite"></main></section>', 'html.parser')
 mob = s.select_one('.m-only')
@@ -78,9 +79,16 @@ new = BeautifulSoup('<section id="home-visit" class="d-only fsx" data-fluid><div
 anchor = band('Важно для визита') or last
 anchor.insert_after(new)
 cur = s.select_one('#home-week')
+NEW = {'Коллекция Здесь': 'home-coll" ><div id="fsc', 'Залы': 'home-halls" ><div id="fsh', 'Бортжурнал': 'home-journal" ><div id="fsj'}
 for k in ORDER:
     b = band(k)
-    if b: cur.insert_after(b.extract()); cur = b
+    if not b: continue
+    if k in NEW:   # новый блок на месте старого; старый остаётся для других вариантов первого экрана
+        nb_ = BeautifulSoup('<section id="' + NEW[k] + '"></div></section>', 'html.parser').section
+        nb_['class'] = ['d-only', 'fsx']; nb_['data-fluid'] = ''
+        cur.insert_after(nb_); cur = nb_
+        b['class'] = list(dict.fromkeys((b.get('class') or []) + ['dup-afisha']))
+    cur.insert_after(b.extract()); cur = b
 s.head.append(BeautifulSoup('<style id="home-fs-css">' + scss + '</style>', 'html.parser'))
 if not s.find('script', src='kbase.js'): s.body.append(BeautifulSoup('<script src="kbase.js"></script>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="home-fs-js">' + js + '</script>', 'html.parser'))

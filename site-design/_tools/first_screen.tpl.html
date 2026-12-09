@@ -267,7 +267,7 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
   .stp-m,.pm,.C4-dots .mono{display:none}.stp-n{right:16px;top:12px;font-size:24px}.stp-t{left:16px;bottom:16px;font-size:20px}
   .C4 .Cs::before{display:none}.C4-dots{left:50%;right:auto;transform:translateX(-50%);bottom:8px;width:140px}}
 /* ---------- новости внутри подложки ---------- */
-.cn a{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;line-height:1.35;transition:color .2s}.cn a:hover span{text-decoration:underline;text-underline-offset:3px}
+.cn a{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:14px;line-height:1.35;transition:color .2s}.cn a:hover span{text-decoration:underline;text-underline-offset:3px}
 .cn i{font:400 10px 'Geist Mono';font-style:normal;color:var(--mut);padding-top:3px}
 .cn-h{font:400 10px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
 .cn .cn-all{display:block;color:var(--mut);font-size:13px}.cn .cn-all:hover{color:var(--ink)}
@@ -304,6 +304,36 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .EVp .ev-bc{font-size:13px;color:var(--mut);margin:4px 0 16px}.EVp .ev-bc a:hover{color:var(--ink)}.EVp .ev-bc span{color:#A399A8}
 .EVp .C4-card{min-height:clamp(440px,60vh,560px)}.ev-tbd{color:var(--mut)!important;font-size:14px!important;padding-top:10px!important;margin:0!important}
 .EVp .C-strip [data-i]{cursor:pointer}
+/* ---------- главная: подлинники, залы, бортжурнал ---------- */
+.hb-l{margin:0 0 4px;color:var(--sec,#A399A8);font-size:15px;max-width:440px;line-height:1.45}
+.hv4-h .lnk{margin-left:auto}
+.co{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px}
+.co-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;background:#16151A;border:1px solid var(--ln)}
+.co-w{background:#07080A;border:1px solid #232027;overflow:hidden;aspect-ratio:3/4}.co-w img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.co-m:hover .co-w img{transform:scale(1.04)}
+.co-t{display:flex;flex-direction:column;padding:8px 10px 4px 6px}.co-t b{font:300 clamp(30px,2.6vw,42px)/1 Geist;letter-spacing:-.04em;margin:10px 0 0}.co-t p{margin:auto 0 0;color:#A399A8;font-size:15px;line-height:1.5;padding-top:18px}.co-t .hm{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln)}
+.co-r{display:flex;flex-direction:column;border-top:1px solid var(--ln)}
+.co-r a{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);flex:1}
+.co-r img{width:84px;height:112px;object-fit:cover;background:#07080A}.co-r b{display:block;font:400 19px/1.2 Geist;letter-spacing:-.01em;margin:4px 0 6px}.co-r i{font:400 10px 'Geist Mono';font-style:normal;letter-spacing:.06em;color:var(--mut)}
+.co-r em{font-style:normal;color:var(--mut);transition:transform .2s}.co-r a:hover em{transform:translateX(4px);color:var(--ink)}.co-r a:hover b{text-decoration:underline;text-underline-offset:4px}
+.hl{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--ln)}
+.hl a{display:grid;grid-template-columns:8px 34px 1fr auto auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln)}
+.hl i{width:8px;height:8px;border-radius:50%}.hl-n{font:400 11px 'Geist Mono';color:var(--mut)}.hl-t b{display:block;font:400 18px/1.2 Geist}.hl-t small{display:block;font-size:13px;color:#A399A8;margin-top:3px;line-height:1.35}
+.hl-c{font-size:12px;color:var(--mut);white-space:nowrap}.hl-s{display:flex}.hl-s img{width:30px;height:40px;object-fit:cover;margin-left:-8px;border:2px solid #101214;transition:transform .25s}.hl a:hover .hl-s img{transform:translateY(-3px)}.hl a:hover b{text-decoration:underline;text-underline-offset:4px}
+.jr{background:#F2EDE3;color:#2B2520;padding:30px 36px 30px 76px;position:relative;background-image:repeating-linear-gradient(0deg,transparent 0 43px,#E3DACB 43px 44px)}
+.jr::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:1px;background:#C2412D}
+.jr-h{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:14px}.jr-k{width:100%;font:400 11px Plex;letter-spacing:.06em;text-transform:uppercase;color:#C2412D}
+.jr-h h2{font:300 clamp(40px,4vw,58px)/.95 Geist;letter-spacing:-.045em;margin:0}.jr-h a{margin-left:auto;font:400 13px Plex;border-bottom:1px solid #C2412D}
+.jr ol{list-style:none;margin:0;padding:0}.jr li em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9A8F84;padding-top:3px}
+.jr li a{display:grid;grid-template-columns:96px 1fr auto;gap:10px;padding:11px 0;font:400 16px/1.4 Plex;min-height:44px}.jr li i{font-style:normal;color:#9A8F84;font-size:13px;padding-top:2px}.jr li a:hover .tw{color:#C2412D}
+.tw.typing::after{content:"";display:inline-block;width:.55em;height:1.05em;background:#2B2520;vertical-align:-2px;margin-left:1px;animation:cur .6s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+/* движение: марка приклеивается, штемпель бьёт, точка статуса «на связи» */
+.sl.on .stp{animation:stick .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stick{from{transform:rotate(-5deg) translateY(-14px) scale(1.06);filter:drop-shadow(0 34px 40px rgba(0,0,0,.6))}}
+.sl.on .pm{animation:hit .45s cubic-bezier(.3,1.6,.5,1) .45s both}
+@keyframes hit{from{opacity:0;transform:rotate(-14deg) scale(1.5)}}
+.dot.ok{box-shadow:0 0 0 0 rgba(98,211,154,.5);animation:ping 2.4s ease-out infinite}@keyframes ping{70%{box-shadow:0 0 0 7px rgba(98,211,154,0)}100%{box-shadow:0 0 0 0 rgba(98,211,154,0)}}
+@media (prefers-reduced-motion:reduce){.sl.on .stp,.sl.on .pm,.dot.ok{animation:none}}
+@media (max-width:760px){.co,.co-m,.hl{grid-template-columns:1fr}.co-w{aspect-ratio:4/3}.hl a{grid-template-columns:8px 28px 1fr auto}.hl-s{display:none}.jr{padding:22px 16px 22px 44px}.jr::before{left:28px}.jr li a{font-size:14px;grid-template-columns:78px 1fr}.jr li em{display:none}.hv4-h .lnk{margin-left:0}}
 /* ---------- главная: визит и неделя ---------- */
 .hv4,.wk4{padding:96px 32px 0}
 .hv4-h{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
@@ -455,10 +485,10 @@ const SITE = {
     { tbd: true, kind: 'Детям', title: '«Мы поведём тебя в\u00a0музей…»', note: 'Программа для детей', img: 'assets/5a211ab7', st: { name: 'В музей!', col: '#C2412D' }, href: 'sobytie.html?e=detyam', id: 'detyam' },
   ],
   news: [
-    { t: 'Ежегодная акция «Ночь искусств» прошла в Музее космонавтики', href: 'news.html' },
-    { t: 'Открылась выставка «Дни Дальнего Востока в Москве»', href: 'news.html' },
-    { t: 'Музей — лауреат в номинации «Лучший музей Москвы»', href: 'news.html' },
-    { t: '35 лет эксперименту «Софора»', href: 'news.html' },
+    { d: '01.12.2026', k: 'Визит', t: 'График работы на\u00a0декабрь: 28\u00a0декабря — технический день', href: 'news.html' },
+    { d: '04.11.2026', k: 'Хроника', t: 'Прошла ежегодная акция «Ночь искусств»', href: 'news.html' },
+    { d: '01.11.2026', k: 'События', t: 'Открылась выставка «Дни Дальнего Востока в\u00a0Москве»', href: 'news.html' },
+    { d: '24.10.2026', k: 'Хроника', t: 'Музей — лучший музей Москвы по\u00a0программе «Пушкинская карта»', href: 'news.html' },
   ],
 };
 // экскурсии с гидом — как на сайте музея: обзорная Вт–Пт 17:00, «Космос возможностей» Сб 17:00, «Навстречу звёздам» Вс 17:00
@@ -764,7 +794,7 @@ function E_(p) {
 
 /* ---------- новости внутри основной подложки: C5 полка, C6 колонка бортжурнала, C7 лист под маркой ---------- */
 function newsIn(p, mode) {
-  const rows = p.news.slice(0, mode === 'shelf' ? 3 : 4).map((n, i) => `<a href="${n.href}"><i>${pad(i + 1)}</i><span>${E(n.t)}</span></a>`).join('');
+  const rows = p.news.slice(0, mode === 'shelf' ? 3 : 4).map((n, i) => `<a href="${n.href}"><i>${n.d ? n.d.slice(0, 5) : pad(i + 1)}</i><span>${E(n.t)}</span></a>`).join('');
   return `<div class="cn cn-${mode}"><span class="cn-h">Бортжурнал</span>${rows}<a class="cn-all" href="news.html">Все записи →</a></div>`;
 }
 function C4news(p, cls, mode, where) {
@@ -816,16 +846,41 @@ function EV(p) { const id = Q.get('e') || 'elka', S = slides(p), a = p.all.find(
       <div class="Cs stmp">${stampFig(a, 0)}</div></section>
     <div class="C4-h"><h2>Ещё в афише</h2><a class="lnk" href="events.html">Вся афиша →</a></div>
     <div class="C-strip" id="cstrip">${cards4(p, rest)}</div></div>`; }
+/* ---------- главная, нижние блоки в новом языке: подлинники, залы, бортжурнал ---------- */
+let DB = null;
+function COLL(p) { if (!DB) return '';
+  const ids = ((window.C.site && window.C.site.homeExhibits) || [12, 10, 14, 22]).map(String).filter((i) => DB.byId[i]).slice(0, 4), ex = ids.map((i) => DB.byId[i]);
+  if (!ex.length) return ''; const [m, ...r] = ex, lnk = (e) => e.url || 'exhibit.html?id=' + e.id;
+  return `<div class="hv4"><header class="hv4-h"><span class="mono mut">Коллекция</span><h2>Подлинники</h2><p class="hb-l">Здесь хранится то, что было в космосе: аппараты, которые летали, и скафандры, в которых работали.</p><a class="lnk" href="catalog.html">Вся коллекция →</a></header>
+    <div class="co">
+      <a class="co-m" href="${lnk(m)}"><div class="co-w"><img src="${m.stamp}" alt="" loading="lazy"></div>
+        <div class="co-t"><span class="hk">${E(m.hallName || '')}</span><b>${E(m.title)}</b><p>${E(m.desc || '')}</p><dl class="hm"><div><dt>Инв. №</dt><dd>${E(m.inv || '—')}</dd></div><div><dt>В гиде</dt><dd>марка и рассказ</dd></div></dl></div></a>
+      <div class="co-r">${r.map((e) => `<a href="${lnk(e)}"><img src="${e.stamp}" alt="" loading="lazy"><span><span class="hk">${E(e.hallName || '')}</span><b>${E(e.title)}</b><i>Инв. № ${E(e.inv || '—')}</i></span><em>→</em></a>`).join('')}</div>
+    </div></div>`; }
+function HALLS() { if (!DB) return '';
+  const hs = Object.values(DB.halls).filter((h) => h.items.length).sort((a, b) => a.n - b.n);
+  return `<div class="hv4"><header class="hv4-h"><span class="mono mut">Экспозиция</span><h2>Залы</h2><p class="hb-l">${hs.length} залов на двух этажах. Каждый — своя эпоха.</p><a class="lnk" href="map.html">Карта музея →</a></header>
+    <div class="hl">${hs.map((h) => `<a href="zal.html?h=${h.key}"><i style="background:${h.color}"></i><span class="hl-n">${pad(h.n)}</span><span class="hl-t"><b>${E(h.name)}</b><small>${E(h.desc)}</small></span><span class="hl-c">${h.items.length} ${h.items.length % 10 === 1 && h.items.length % 100 !== 11 ? 'экспонат' : h.items.length % 10 >= 2 && h.items.length % 10 <= 4 && (h.items.length % 100 < 12 || h.items.length % 100 > 14) ? 'экспоната' : 'экспонатов'}</span><span class="hl-s">${h.items.slice(0, 3).map((it) => `<img src="${it.stamp}" alt="" loading="lazy">`).join('')}</span></a>`).join('')}</div></div>`; }
+function JOURNAL(p) {
+  return `<div class="hv4"><div class="jr"><div class="jr-h"><span class="jr-k">Бортжурнал / Музей космонавтики</span><h2>Записи из музея</h2><a href="news.html">Все записи →</a></div>
+    <ol>${p.news.map((n) => `<li><a href="${n.href}"><i>${n.d}</i><span class="tw">${E(n.t)}</span><em>${n.k}</em></a></li>`).join('')}</ol></div></div>`; }
+function typewrite(root) { if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  root.querySelectorAll('.tw').forEach((el) => { el.dataset.t = el.textContent; el.style.visibility = 'hidden'; });
+  new IntersectionObserver((es, o) => { es.forEach((e) => { if (!e.isIntersecting) return; o.disconnect();
+    [...root.querySelectorAll('.tw')].forEach((el, k) => { const t = el.dataset.t; el.textContent = ''; el.style.visibility = ''; el.classList.add('typing'); let i = 0;
+      setTimeout(function step() { el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(step, 14 + Math.random() * 22); else el.classList.remove('typing'); }, 250 + k * 520); }); }); }, { threshold: .4 }).observe(root); }
 function drawHome() {
   const v = document.getElementById('fsv'), w = document.getElementById('fsw'); if (!v || !P) return;
   v.innerHTML = VISIT(P);
   const dw = () => { w.innerHTML = WEEK(P); w.querySelectorAll('[data-w]').forEach((b) => b.onclick = () => { WKH = +b.dataset.w ? WKH + +b.dataset.w : 0; dw(); }); };
   dw();
+  const put = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; return el; };
+  put('fsc', COLL(P)); put('fsh', HALLS()); const j = put('fsj', JOURNAL(P)); if (j) typewrite(j);
 }
 function draw() { const el = document.getElementById('fs'); el.className = 'fs in'; if (V === 'EV') { el.innerHTML = EV(P); const a = P.all.find((x) => x.id === Q.get('e')); if (a) document.title = a.title.replace(/\u00a0/g, ' ') + ' — Музей космонавтики'; return; } el.innerHTML = (R[V] || A)(P); mountC(); }
 (async () => {
   const [C, db] = await Promise.all([fetch('../app/content.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})), window.KBASE ? KBASE.load().catch(() => null) : null]);
-  window.C = C;
+  window.C = C; DB = db;
   P = plan(C, db);
   draw(); drawHome();
   addEventListener('message', (e) => { if (e.data && e.data.fsTheme) document.documentElement.dataset.t = e.data.fsTheme; });
