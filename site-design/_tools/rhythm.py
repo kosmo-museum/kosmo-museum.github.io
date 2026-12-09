@@ -34,15 +34,17 @@ CH = [
     ('home-crew', 'Экипаж музея', 'Экипаж', 'Экскурсоводы, хранители, реставраторы и методисты', 'Весь экипаж', 'team.html', 'band'),
     ('partners', None, 'Партнёры', 'Партнёры и проекты музея', 'Контакты', 'visit.html', 'foot'),
 ]
+ICON = {'Визит': 'route', 'Неделя в музее': 'afisha', 'Коллекция': 'exhibit', 'Экспозиция': 'hall', 'Экскурсии': 'excursion', 'Каждый день': 'planet', 'Бортжурнал': 'news', 'Экипаж': 'group', 'Партнёры': 'sputnik'}
+USE = lambda n: f'<svg class="rx-ic" aria-hidden="true"><use href="assets/icons.svg#i-{n}"/></svg>'
 for i, (cid, key, name, desc, btn, href, kind) in enumerate(CH, 1):
     sec = s.find(id=cid) or (by_text(key) if key else None)
     if not sec: raise SystemExit('нет главы ' + name)
     sec['id'] = cid
     sec['class'] = list(dict.fromkeys((sec.get('class') or []) + ['rx-ch', 'rx-' + kind]))
     h = BeautifulSoup(
-        f'<div class="rx-h fsx"><span class="rx-n mono">{i:02d}</span><span class="rx-t"><i></i>{nb(name)}</span>'
-        f'<span class="rx-x mono">*</span><p class="rx-d mono">{nb(desc)}</p>'
-        f'<a class="rx-b" href="{href}"><span>+</span>{nb(btn)}</a></div>', 'html.parser').div
+        f'<div class="rx-h fsx"><span class="rx-n">{i:02d}<small>/ {len(CH):02d}</small></span><span class="rx-t">{USE(ICON[name])}{nb(name)}</span>'
+        f'<p class="rx-d">{nb(desc)}</p>'
+        f'<a class="rx-b" href="{href}"><span class="rx-pl">+</span><span class="rx-l">{nb(btn)}</span><span class="rx-ar">→</span></a></div>', 'html.parser').div
     sec.insert(0, h)
     if cid == 'home-exc':  # аудиогид — часть главы «Экскурсии»
         aud = sec.find_next_sibling('section')
@@ -55,25 +57,31 @@ brk = BeautifulSoup('<section id="home-brk" class="d-only rx-brk"><p class="mono
 s.find(id='home-coll').insert_before(brk)
 
 # закреплённые кнопки на телефоне
-bar = BeautifulSoup('<nav class="rx-bar" aria-label="Быстрые действия"><a class="rx-buy" href="tickets.html"><b>Купить билет</b><small>онлайн, без очереди</small></a>'
-                    '<a class="rx-app" href="../app/"><b>Приложение</b><small>«Музей в кармане»</small></a></nav>', 'html.parser').nav
+bar = BeautifulSoup('<nav class="rx-bar" aria-label="Быстрые действия">'
+    '<a class="rx-buy" href="tickets.html"><span class="rx-tk">' + USE('ticket') + '<span><b>Купить билет</b><small data-rx-today>онлайн, без очереди</small></span></span><span class="rx-stub">→</span></a>'
+    '<a class="rx-app" href="../app/"><span class="rx-st">' + USE('phone') + '<span><b>Гид музея</b><small>марки и аудиогид</small></span></span></a></nav>', 'html.parser').nav
 s.body.append(bar)
 
 CSS = r'''
-html.rx-on{--rx-gap:200px;--rx-bg:#101214;--rx-band:#18161B;--rx-plate:#211E24;--rx-ln:#322D35}
-html.rx-on .fsx{--p1:#1C1A1F;--p2:#26232A;--ln:#322D35}
-/* шапка-индекс */
+html.rx-on{--rx-gap:160px;--rx-bg:#101214;--rx-band:#1A181E;--rx-plate:#25222A;--rx-ln:#4A4350}
+html.rx-on .fsx{--p1:#1E1C22;--p2:#2A272E;--ln:#3D3740;--mut:#A399A8;--dim:#7D7484}
+/* шапка-индекс: номер, иконка и имя главы, описание, кнопка с иконкой */
 .rx-h{display:none}
-html.rx-on .rx-h{background:none!important;min-height:0!important;grid-column:1/-1;display:grid;grid-template-columns:64px minmax(0,1fr) 28px minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;
-  padding:14px 0 0;border-top:1px solid var(--rx-ln);margin:0 0 64px;color:#E6DFE4;font:400 15px/1.3 Geist,system-ui,sans-serif}
-html.rx-on .rx-n,html.rx-on .rx-x{color:#5E5764;padding-top:3px}
-html.rx-on .rx-t{display:flex;align-items:center;gap:10px;font-size:15px}
-html.rx-on .rx-t i{width:7px;height:7px;border-radius:50%;background:#FF4F36;flex:none}
-html.rx-on .rx-d{margin:0;color:#8A8190;line-height:1.55;max-width:34ch;padding-top:3px}
-html.rx-on .rx-b{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;background:#ECE7E0;color:#141216;
-  text-decoration:none;font-size:15px;border-radius:2px;transition:background .2s}
-html.rx-on .rx-b span{font-size:20px;font-weight:300;transition:transform .3s}
-html.rx-on .rx-b:hover{background:#fff}html.rx-on .rx-b:hover span{transform:rotate(90deg)}
+html.rx-on .rx-h{background:none!important;min-height:0!important;grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1.1fr) minmax(0,1.2fr) minmax(240px,.9fr);gap:28px;align-items:center;
+  position:relative;padding:22px 0 0;border-top:1px solid #4A4350;margin:0 0 56px;color:#E6DFE4;font:400 16px/1.4 Geist,system-ui,sans-serif}
+html.rx-on .rx-h::before{content:"";position:absolute;left:0;top:-2px;width:96px;height:3px;background:#FF4F36}
+html.rx-on .rx-n{font:300 44px/1 Geist,system-ui,sans-serif;letter-spacing:-.04em;color:#E6DFE4;display:flex;align-items:baseline;gap:6px}
+html.rx-on .rx-n small{font:400 11px 'Geist Mono',monospace;letter-spacing:.06em;color:#8A8190}
+html.rx-on .rx-t{display:flex;align-items:center;gap:14px;font:300 32px/1.05 Geist,system-ui,sans-serif;letter-spacing:-.03em}
+html.rx-on .rx-ic{width:30px;height:30px;flex:none;color:#E6DFE4}
+html.rx-on .rx-ic .sp{fill:#FF4F36}
+html.rx-on .rx-d{margin:0;color:#B3A9B8;font-size:16px;line-height:1.45;max-width:40ch}
+html.rx-on .rx-b{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;background:#ECE7E0;color:#141216;text-decoration:none;
+  font:500 15px Geist,system-ui,sans-serif;border-radius:4px;overflow:hidden;transition:background .2s}
+html.rx-on .rx-b .rx-pl{display:grid;place-items:center;height:100%;font-size:22px;font-weight:300;border-right:1px solid rgba(20,18,22,.15);transition:transform .3s}
+html.rx-on .rx-b .rx-l{padding:0 14px}
+html.rx-on .rx-b .rx-ar{display:grid;place-items:center;height:100%;border-left:1.5px dashed rgba(20,18,22,.3);transition:transform .25s}
+html.rx-on .rx-b:hover{background:#fff}html.rx-on .rx-b:hover .rx-pl{transform:rotate(90deg)}html.rx-on .rx-b:hover .rx-ar{transform:translateX(3px)}
 /* главы: один шаг, без своих отступов и линий */
 html.rx-on .rx-ch{padding:0 32px!important;margin:var(--rx-gap) 0 0!important;border:0!important}
 html.rx-on #home-visit{margin-top:120px!important}
@@ -81,12 +89,12 @@ html.rx-on .rx-ch .hv4,html.rx-on .rx-ch .wk4{padding:0!important}
 html.rx-on .rx-ch .hv4-h .mono,html.rx-on .rx-ch .hv4-h .lnk,html.rx-on .rx-ch .hv4-h .hb-l{display:none!important}
 html.rx-on .rx-ch .hv4-h{margin-bottom:32px}
 html.rx-on .rx-ch h2,html.rx-on .rx-ch .hv4-h h2{font:300 48px/1 Geist,system-ui,sans-serif!important;letter-spacing:-.04em!important;margin:0!important}
-html.rx-on #home-exc>div:first-of-type{margin-bottom:32px!important}
-html.rx-on #home-exc>div:first-of-type>a,html.rx-on #home-crew>div:first-child>a,html.rx-on #home-crew>div:first-child>p{display:none!important}
+html.rx-on #home-exc>.rx-h+div{margin-bottom:32px!important}
+html.rx-on #home-exc>.rx-h+div>a,html.rx-on #home-crew>.rx-h+div>a,html.rx-on #home-crew>.rx-h+div>p{display:none!important}
 html.rx-on #home-aud{padding:0 32px!important;margin-top:24px!important}
 /* лента на подложке во всю ширину */
 html.rx-on .rx-band{background:var(--rx-band)!important;padding:28px 32px 120px!important}
-html.rx-on .rx-band .rx-h{border-top-color:transparent}
+html.rx-on .rx-band{border-top:1px solid #2A262C!important}
 html.rx-on .rx-band+.rx-ch,html.rx-on .rx-band+.rx-brk{margin-top:var(--rx-gap)!important}
 /* подложки заметнее: витрина экспоната, строки, карточки */
 html.rx-on #home-coll .co-m{background:var(--rx-plate)!important;border-color:transparent!important}
@@ -103,7 +111,7 @@ html.rx-on .rx-brk h3{margin:0 auto;max-width:22ch;font:300 clamp(36px,3.6vw,56p
 html.rx-on #partners.rx-foot{background:#FF4F36!important;color:#1A1416!important;padding:28px 32px 96px!important;margin-top:var(--rx-gap)!important}
 html.rx-on #partners .rx-h{border-top-color:rgba(26,20,22,.25);color:#1A1416}
 html.rx-on #partners .rx-n,html.rx-on #partners .rx-x,html.rx-on #partners .rx-d{color:rgba(26,20,22,.7)}
-html.rx-on #partners .rx-t i{background:#1A1416}
+html.rx-on #partners .rx-n,html.rx-on #partners .rx-n small,html.rx-on #partners .rx-ic{color:#1A1416}html.rx-on #partners .rx-ic .sp{fill:#1A1416}html.rx-on #partners .rx-h{border-top-color:rgba(26,20,22,.35)}html.rx-on #partners .rx-h::before{background:#1A1416}html.rx-on #partners .rx-b .rx-pl{border-color:rgba(255,79,54,.3)}html.rx-on #partners .rx-b .rx-ar{border-color:rgba(255,79,54,.45)}
 html.rx-on #partners .rx-b{background:#1A1416;color:#FF4F36}
 html.rx-on #partners>.rx-h+div{display:none}
 html.rx-on #partners>.rx-h+div+div{background:rgba(26,20,22,.22)!important;border-color:rgba(26,20,22,.22)!important}
@@ -111,17 +119,32 @@ html.rx-on #partners .pt-tile{background:#FF4F36!important;border-color:rgba(26,
 html.rx-on #partners .pt-tile img{filter:brightness(0)!important;opacity:.85}
 html.rx-on #partners .pt-tile.ban img{filter:grayscale(1) contrast(1.2)!important;mix-blend-mode:multiply;opacity:.9}
 html.rx-on #partners .pt-tile small{color:rgba(26,20,22,.7)!important}
-/* телефон: две кнопки снизу */
+/* телефон: две кнопки снизу — билет с отрывным корешком и марка гида */
 .rx-bar{display:none}
 @media (max-width:760px){
-  html.rx-on .rx-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:900;
-    padding:6px;background:rgba(16,18,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:10px;border:1px solid #2A262C}
-  html.rx-on .rx-bar a{display:flex;flex-direction:column;justify-content:center;height:54px;padding:0 14px;border-radius:6px;text-decoration:none;font-family:Geist,system-ui,sans-serif}
-  html.rx-on .rx-bar b{font-weight:500;font-size:15px;line-height:1.2}
-  html.rx-on .rx-bar small{font:400 10px/1.3 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-  html.rx-on .rx-buy{background:#FF4F36;color:#fff}
-  html.rx-on .rx-app{background:#ECE7E0;color:#141216}
-  html.rx-on body{padding-bottom:84px}
+  html.rx-on .rx-bar{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:900;
+    padding:8px;background:rgba(16,18,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:12px;border:1px solid #3D3740}
+  html.rx-on .rx-bar a{display:flex;height:58px;text-decoration:none;font-family:Geist,system-ui,sans-serif;min-width:0}
+  html.rx-on .rx-bar b{display:block;font-weight:500;font-size:15px;line-height:1.15;white-space:nowrap}
+  html.rx-on .rx-bar small{display:block;font:400 9px/1.3 'Geist Mono',monospace;letter-spacing:.05em;text-transform:uppercase;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.rx-on .rx-bar .rx-ic{width:22px;height:22px;flex:none}
+  /* билет: основная часть и корешок, между ними пунктир, по краям вырубки */
+  html.rx-on .rx-buy{color:#fff;filter:drop-shadow(0 6px 18px rgba(255,79,54,.35))}
+  html.rx-on .rx-tk{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;background:#FF4F36;border-radius:6px 0 0 6px;
+    -webkit-mask:radial-gradient(circle 6px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 6px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle 6px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 6px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+  html.rx-on .rx-tk>span{min-width:0}
+  html.rx-on .rx-buy .rx-ic .sp{fill:#101214}
+  html.rx-on .rx-stub{display:grid;place-items:center;width:36px;flex:none;background:#FF4F36;border-radius:0 6px 6px 0;border-left:1.5px dashed rgba(16,18,20,.45);font-size:18px;
+    -webkit-mask:radial-gradient(circle 6px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 6px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle 6px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 6px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+  /* марка: светлая, с зубцами по краю, внутри тонкая рамка */
+  html.rx-on .rx-app{color:#141216}html.rx-on .rx-app .rx-ic{color:#141216}html.rx-on .rx-buy .rx-ic{color:#fff}
+  html.rx-on .rx-st{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 12px;background:#ECE7E0;position:relative;
+    --m:linear-gradient(#000 0 0) center/calc(100% - 7px) calc(100% - 7px) no-repeat,radial-gradient(circle 3px,#0000 95%,#000) -4px -4px/8px 8px round;-webkit-mask:var(--m);mask:var(--m)}
+  html.rx-on .rx-st::after{content:"";position:absolute;inset:8px;border:1px solid rgba(20,18,22,.22);pointer-events:none}
+  html.rx-on .rx-st>span{min-width:0}
+  html.rx-on body{padding-bottom:92px}
   html.rx-on .kh-buy{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){html.rx-on .rx-b span{transition:none}}
@@ -129,6 +152,7 @@ html.rx-on #partners .pt-tile small{color:rgba(26,20,22,.7)!important}
 JS = r'''(() => { const q = new URLSearchParams(location.search);
   const on = () => q.get('r') !== '0' && document.querySelector('#home-fs.hv-on');
   const set = () => document.documentElement.classList.toggle('rx-on', !!on());
+  setTimeout(() => { const t = document.querySelector('.kh-buy [data-today]'); const d = document.querySelector('[data-rx-today]'); if (t && d && t.textContent.trim() && t.textContent.trim() !== 'сегодня') d.textContent = t.textContent.trim(); }, 400);
   set(); new MutationObserver(set).observe(document.getElementById('home-fs'), { attributes: true, attributeFilter: ['class'] }); })();'''
 s.head.append(BeautifulSoup('<style id="rx-css">' + CSS + '</style>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="rx-js">' + JS + '</script>', 'html.parser'))
