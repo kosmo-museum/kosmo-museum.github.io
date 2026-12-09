@@ -10,7 +10,7 @@ os.chdir(ROOT)
 NB = ' '
 
 s = BeautifulSoup(open('index.html').read(), 'lxml')
-for n in s.select('.rx-h, #home-brk, #home-stela, #rx-css, #rx-js, .rx-bar'): n.decompose()
+for n in s.select('.rx-h, #home-brk, #home-stela, #rx-css, #rx-js, .rx-bar, #rx-imap, #rx-m3d, #wl-tpl'): n.decompose()
 board = s.select_one('#home-fs').parent
 
 def by_text(key):
@@ -67,7 +67,8 @@ stela = BeautifulSoup('<section id="home-stela" class="d-only rx-stela" aria-lab
     '<div class="st-top"><span>Москва / Проспект Мира, 111 / м.' + NB + 'ВДНХ</span><span>' + nb('Музей под монументом «Покорителям космоса»') + '</span>'
     '<span class="st-sw" role="group" aria-label="Время суток"><button type="button" data-m="day">День</button><button type="button" data-m="night">Ночь</button></span></div>'
     '<p class="st-cap">[кадры сгенерированы, на продакшене — фото музея]</p></section>', 'html.parser').section
-s.find(id='home-visit').insert_before(stela)
+STELA = False   # большая визитка со стелой — выключена: первый экран должен сразу показывать контент
+if STELA: s.find(id='home-visit').insert_before(stela)
 
 # закреплённые кнопки на телефоне
 bar = BeautifulSoup('<nav class="rx-bar" aria-label="Быстрые действия">'
@@ -223,6 +224,20 @@ html.rx-on #home-coll .co-t .hm{border-top-color:#C9C3BC}
 html.rx-on #home-coll .co-r{border-top:0}
 html.rx-on #home-coll .co-r a{background:#ECEAE6!important}
 html.rx-on #home-coll+.rx-ch{margin-top:var(--rx-gap)!important}
+/* приветствие: живой 3D-монумент из приложения справа от карточки афиши */
+html.rx-on .wl-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,23vw,340px);gap:12px}
+html.rx-on .wl{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px 22px 22px;
+  background:radial-gradient(120% 70% at 70% 100%,#1B1416 0,#07080A 60%);border:1px solid #232027;color:#E6DFE4;font-family:Geist,system-ui,sans-serif}
+html.rx-on .wl .m3d{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transform:scaleX(-1);transition:opacity 1.6s ease}
+html.rx-on .wl.m3d-on .m3d{opacity:1}
+html.rx-on .wl-k,html.rx-on .wl-b{position:relative;z-index:1}
+html.rx-on .wl-k{font:400 11px 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#A399A8;display:flex;align-items:center;gap:8px}
+html.rx-on .wl-k::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF4F36}
+html.rx-on .wl-b{display:flex;flex-direction:column;gap:10px;padding-top:40px;background:linear-gradient(0deg,rgba(7,8,10,.85) 30%,transparent);margin:0 -22px -22px;padding:60px 22px 22px}
+html.rx-on .wl-b b{font:400 34px/.98 Geist,system-ui,sans-serif;letter-spacing:-.045em}
+html.rx-on .wl-b span{font-size:13px;line-height:1.45;color:#A399A8}
+html.rx-on .wl-b a{font-size:14px;color:#E6DFE4;text-decoration:none;margin-top:4px}html.rx-on .wl-b a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){html.rx-on .wl-row{display:block}html.rx-on .wl{display:none}}
 @media (prefers-reduced-motion:reduce){html.rx-on .rx-b span{transition:none}}
 '''
 JS = r'''(() => { const q = new URLSearchParams(location.search);
@@ -252,7 +267,19 @@ JS = r'''(() => { const q = new URLSearchParams(location.search);
     addEventListener('resize', () => night && size());
     new IntersectionObserver((es) => es.forEach((e) => { cancelAnimationFrame(raf); if (e.isIntersecting && night && !calm) raf = requestAnimationFrame(draw); })).observe(st);
     mode(q.get('stela') ? q.get('stela') === 'night' : night); }
+  const WLH = (document.getElementById('wl-tpl') || {}).innerHTML || '';
+  let wl = null; const wrap = () => { if (!document.documentElement.classList.contains('rx-on')) return; const card = document.querySelector('#fs .C4-card'); if (!card || card.parentNode.classList.contains('wl-row')) return;
+    if (!wl) { const d = document.createElement('div'); d.innerHTML = WLH; wl = d.firstChild; } const row = document.createElement('div'); row.className = 'wl-row'; card.before(row); row.append(card, wl); };
+  const fsEl = document.getElementById('fs'); if (fsEl) { new MutationObserver(wrap).observe(fsEl, { childList: true, subtree: true }); wrap(); }
   set(); new MutationObserver(set).observe(document.getElementById('home-fs'), { attributes: true, attributeFilter: ['class'] }); })();'''
+s.head.insert(0, BeautifulSoup('<script type="importmap" id="rx-imap">{"imports":{"three":"../app/vendor/three/build/three.module.js","three/addons/":"../app/vendor/three/examples/jsm/"}}</script>', 'html.parser'))
+WL = ('<aside class="wl" aria-label="Музей космонавтики"><span class="wl-k">Добро пожаловать</span>'
+      '<div class="wl-b"><b>Музей<br>космонавтики</b><span>' + nb('Под монументом «Покорителям космоса»') + '<br>Проспект Мира, 111 / м.' + NB + 'ВДНХ</span>'
+      '<a href="visit.html">Как добраться →</a></div></aside>')
+s.body.append(BeautifulSoup('<template id="wl-tpl">' + WL + '</template>', 'html.parser'))
+s.body.append(BeautifulSoup('<script type="module" id="rx-m3d">import { mountMonument } from "./assets/monument3d.js";'
+  'const go = () => { if (!document.documentElement.classList.contains("rx-on") || innerWidth <= 760) return; const el = document.querySelector(".wl"); if (!el) return setTimeout(go, 300); if (el.dataset.m) return; el.dataset.m = 1;'
+  'setTimeout(() => mountMonument(el, { base: "../app/", still: /[?&]still=1/.test(location.search) }), 500); }; go();</script>', 'html.parser'))
 s.head.append(BeautifulSoup('<style id="rx-css">' + CSS + '</style>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="rx-js">' + JS + '</script>', 'html.parser'))
 o = str(s)
