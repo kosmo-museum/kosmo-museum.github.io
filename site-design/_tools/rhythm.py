@@ -58,11 +58,15 @@ s.find(id='home-coll').insert_before(brk)
 
 # визитная карточка: монумент «Покорителям космоса» и гигантское имя музея, которое уходит за стелу
 stela = BeautifulSoup('<section id="home-stela" class="d-only rx-stela" aria-label="Музей космонавтики">'
-    '<img class="st-bg" src="assets/stela-bg.webp" alt="Монумент «Покорителям космоса» зимой">'
+    '<img class="st-bg d" src="assets/stela-bg.webp" alt="Монумент «Покорителям космоса» зимним днём">'
+    '<img class="st-bg n" src="assets/stela-night-bg.webp" alt="Монумент «Покорителям космоса» под звёздным небом" loading="lazy">'
+    '<canvas class="st-sky n" aria-hidden="true"></canvas>'
     '<h2 class="st-w" aria-hidden="true"><span>Музей</span><span>космонавтики</span></h2>'
-    '<img class="st-fg" src="assets/stela-fg.webp" alt="">'
-    '<div class="st-top"><span>Москва / Проспект Мира, 111 / м.' + NB + 'ВДНХ</span><span>' + nb('Музей под монументом «Покорителям космоса»') + '</span></div>'
-    '<p class="st-cap">[кадр сгенерирован, на продакшене — фото музея]</p></section>', 'html.parser').section
+    '<img class="st-fg d" src="assets/stela-fg.webp" alt="">'
+    '<img class="st-fg n" src="assets/stela-night-fg.webp" alt="" loading="lazy">'
+    '<div class="st-top"><span>Москва / Проспект Мира, 111 / м.' + NB + 'ВДНХ</span><span>' + nb('Музей под монументом «Покорителям космоса»') + '</span>'
+    '<span class="st-sw" role="group" aria-label="Время суток"><button type="button" data-m="day">День</button><button type="button" data-m="night">Ночь</button></span></div>'
+    '<p class="st-cap">[кадры сгенерированы, на продакшене — фото музея]</p></section>', 'html.parser').section
 s.find(id='home-visit').insert_before(stela)
 
 # закреплённые кнопки на телефоне
@@ -174,13 +178,24 @@ html.rx-on #home-week .D-d{font-size:13px}
 /* визитная карточка: светлая, во всю ширину, имя музея за стелой */
 .rx-stela{display:none}
 html.rx-on .rx-stela{display:block;position:relative;overflow:hidden;background:#F4F4F3;aspect-ratio:1344/752;max-height:100vh;width:100%;margin-top:120px}
+html.rx-on .rx-stela img,html.rx-on .rx-stela canvas{transition:opacity 1.1s ease}
+html.rx-on .rx-stela .n{opacity:0}html.rx-on .rx-stela.night .n{opacity:1}html.rx-on .rx-stela.night .d{opacity:0}
+html.rx-on .rx-stela.night{background:#07080A}
+html.rx-on .rx-stela canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 html.rx-on .rx-stela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 100%}
-html.rx-on .rx-stela .st-fg{z-index:2;pointer-events:none}
-html.rx-on .st-w{position:absolute;z-index:1;left:22px;top:12%;margin:0;color:#141216;font:300 15.6vw/.82 Geist,system-ui,sans-serif;letter-spacing:-.065em;display:flex;flex-direction:column}
+html.rx-on .rx-stela .st-fg{z-index:3;pointer-events:none}
+html.rx-on .st-w{position:absolute;z-index:2;transition:color 1.1s ease;left:22px;top:12%;margin:0;color:#141216;font:300 15.6vw/.82 Geist,system-ui,sans-serif;letter-spacing:-.065em;display:flex;flex-direction:column}
 html.rx-on .st-w span:last-child{margin-left:-.04em}
-html.rx-on .st-top{position:absolute;z-index:3;left:32px;right:32px;top:24px;display:flex;justify-content:space-between;gap:24px;
+html.rx-on .st-top{position:absolute;z-index:4;align-items:baseline;transition:color 1.1s,border-color 1.1s;left:32px;right:32px;top:24px;display:flex;justify-content:space-between;gap:24px;
   font:400 11px 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#4A4350;border-top:1px solid rgba(20,18,22,.25);padding-top:12px}
-html.rx-on .st-cap{position:absolute;z-index:3;right:32px;top:52px;margin:0;font:400 10px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
+html.rx-on .st-cap{position:absolute;z-index:4;transition:color 1.1s;right:32px;top:52px;margin:0;font:400 10px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
+html.rx-on .rx-stela.night .st-w{color:#ECE7E0}
+html.rx-on .rx-stela.night .st-top{color:#A399A8;border-top-color:rgba(230,223,228,.22)}
+html.rx-on .rx-stela.night .st-cap{color:#6B6270}
+html.rx-on .st-sw{display:flex;gap:2px;margin-left:auto}
+html.rx-on .st-sw button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:1px solid currentColor;opacity:.55;padding:5px 10px;cursor:pointer;border-radius:2px}
+html.rx-on .st-sw button.on{opacity:1;background:#141216;color:#F4F4F3;border-color:#141216}
+html.rx-on .rx-stela.night .st-sw button.on{background:#ECE7E0;color:#141216;border-color:#ECE7E0}
 html.rx-on .rx-stela+.rx-ch{margin-top:120px!important}
 html.rx-on #home-visit{margin-top:120px!important}
 @media (prefers-reduced-motion:no-preference){
@@ -219,6 +234,24 @@ JS = r'''(() => { const q = new URLSearchParams(location.search);
     document.querySelectorAll('.rx-h').forEach((h) => { h.classList.add('rx-wait'); io.observe(h); }); }
   const st = document.getElementById('home-stela');
   if (st) { if ('IntersectionObserver' in window) { const o2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { st.classList.add('in'); o2.disconnect(); } }), { threshold: .25 }); o2.observe(st); } else st.classList.add('in'); }
+  if (st) { const sw = st.querySelectorAll('.st-sw button'), cv = st.querySelector('.st-sky'), ctx = cv.getContext('2d');
+    const h = +new Intl.DateTimeFormat('ru-RU', { hour: 'numeric', hour12: false, timeZone: 'Europe/Moscow' }).format(new Date());
+    let night = h >= 17 || h < 7, stars = [], sat = null, raf = 0, t0 = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const size = () => { const r = st.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d;
+      stars = Array.from({ length: Math.round(r.width * r.height / 5200) }, () => ({ x: Math.random(), y: Math.random() * .8, r: Math.random() * .9 + .3, p: Math.random() * 6.3, s: Math.random() * 1.6 + .4 })); };
+    const draw = (ts) => { const W = cv.width, H = cv.height, d = W / st.clientWidth; ctx.clearRect(0, 0, W, H);
+      for (const s of stars) { const a = .25 + .75 * Math.abs(Math.sin(ts / 1000 * s.s + s.p)); ctx.globalAlpha = a * .8; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r * d, 0, 7); ctx.fill(); }
+      if (!sat && ts - t0 > 6000) { sat = { x: -.02, y: .12 + Math.random() * .25, v: .00006 + Math.random() * .00003, dy: .00001 }; t0 = ts; }
+      if (sat) { sat.x += sat.v * 16; sat.y += sat.dy * 16; const blink = (ts / 420 | 0) % 2 ? 1 : .45; ctx.globalAlpha = blink; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sat.x * W, sat.y * H, 1.6 * d, 0, 7); ctx.fill();
+        ctx.globalAlpha = .9; ctx.fillStyle = '#FF4F36'; ctx.beginPath(); ctx.arc(sat.x * W, sat.y * H, .9 * d, 0, 7); ctx.fill(); if (sat.x > 1.02) { sat = null; t0 = ts; } }
+      ctx.globalAlpha = 1; if (night && !calm) raf = requestAnimationFrame(draw); };
+    const mode = (n) => { night = n; st.classList.toggle('night', n); sw.forEach((b) => b.classList.toggle('on', (b.dataset.m === 'night') === n));
+      cancelAnimationFrame(raf); if (n) { size(); calm ? draw(0) : (raf = requestAnimationFrame(draw)); } };
+    sw.forEach((b) => b.addEventListener('click', () => mode(b.dataset.m === 'night')));
+    addEventListener('resize', () => night && size());
+    new IntersectionObserver((es) => es.forEach((e) => { cancelAnimationFrame(raf); if (e.isIntersecting && night && !calm) raf = requestAnimationFrame(draw); })).observe(st);
+    mode(q.get('stela') ? q.get('stela') === 'night' : night); }
   set(); new MutationObserver(set).observe(document.getElementById('home-fs'), { attributes: true, attributeFilter: ['class'] }); })();'''
 s.head.append(BeautifulSoup('<style id="rx-css">' + CSS + '</style>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="rx-js">' + JS + '</script>', 'html.parser'))
