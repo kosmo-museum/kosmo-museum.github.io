@@ -10,7 +10,7 @@ os.chdir(ROOT)
 NB = ' '
 
 s = BeautifulSoup(open('index.html').read(), 'lxml')
-for n in s.select('.rx-h, #home-brk, #rx-css, #rx-js, .rx-bar'): n.decompose()
+for n in s.select('.rx-h, #home-brk, #home-stela, #rx-css, #rx-js, .rx-bar'): n.decompose()
 board = s.select_one('#home-fs').parent
 
 def by_text(key):
@@ -55,6 +55,15 @@ brk = BeautifulSoup('<section id="home-brk" class="d-only rx-brk"><p class="mono
                     f'<h3>{nb("Здесь хранится то, что было в космосе: аппараты, которые летали, и скафандры, в которых работали.")}</h3></section>',
                     'html.parser').section
 s.find(id='home-coll').insert_before(brk)
+
+# визитная карточка: монумент «Покорителям космоса» и гигантское имя музея, которое уходит за стелу
+stela = BeautifulSoup('<section id="home-stela" class="d-only rx-stela" aria-label="Музей космонавтики">'
+    '<img class="st-bg" src="assets/stela-bg.webp" alt="Монумент «Покорителям космоса» зимой">'
+    '<h2 class="st-w" aria-hidden="true"><span>Музей</span><span>космонавтики</span></h2>'
+    '<img class="st-fg" src="assets/stela-fg.webp" alt="">'
+    '<div class="st-top"><span>Москва / Проспект Мира, 111 / м.' + NB + 'ВДНХ</span><span>' + nb('Музей под монументом «Покорителям космоса»') + '</span></div>'
+    '<p class="st-cap">[кадр сгенерирован, на продакшене — фото музея]</p></section>', 'html.parser').section
+s.find(id='home-visit').insert_before(stela)
 
 # закреплённые кнопки на телефоне
 bar = BeautifulSoup('<nav class="rx-bar" aria-label="Быстрые действия">'
@@ -162,6 +171,43 @@ html.rx-on #home-halls .hl-c{font-size:13px;color:#A399A8}
 html.rx-on #home-halls .hl-s img{width:36px;height:48px;border-color:var(--rx-plate)}
 html.rx-on #home-coll .co-r i{font-size:11px;color:#A399A8}
 html.rx-on #home-week .D-d{font-size:13px}
+/* визитная карточка: светлая, во всю ширину, имя музея за стелой */
+.rx-stela{display:none}
+html.rx-on .rx-stela{display:block;position:relative;overflow:hidden;background:#F4F4F3;aspect-ratio:1344/752;max-height:100vh;width:100%;margin-top:120px}
+html.rx-on .rx-stela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 100%}
+html.rx-on .rx-stela .st-fg{z-index:2;pointer-events:none}
+html.rx-on .st-w{position:absolute;z-index:1;left:22px;top:12%;margin:0;color:#141216;font:300 15.6vw/.82 Geist,system-ui,sans-serif;letter-spacing:-.065em;display:flex;flex-direction:column}
+html.rx-on .st-w span:last-child{margin-left:-.04em}
+html.rx-on .st-top{position:absolute;z-index:3;left:32px;right:32px;top:24px;display:flex;justify-content:space-between;gap:24px;
+  font:400 11px 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#4A4350;border-top:1px solid rgba(20,18,22,.25);padding-top:12px}
+html.rx-on .st-cap{position:absolute;z-index:3;right:32px;top:52px;margin:0;font:400 10px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
+html.rx-on .rx-stela+.rx-ch{margin-top:120px!important}
+html.rx-on #home-visit{margin-top:120px!important}
+@media (prefers-reduced-motion:no-preference){
+  html.rx-on .st-w span{display:block;transform:translateY(18%);opacity:0;transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1s}
+  html.rx-on .st-w span:last-child{transition-delay:.12s}
+  html.rx-on .rx-stela.in .st-w span{transform:none;opacity:1}
+}
+/* светлая глава: коллекция на белом, как у WRK — чёрное и белое чередуются */
+html.rx-on #home-brk,html.rx-on #home-coll{background:#F4F4F3!important;color:#141216}
+html.rx-on #home-brk{margin-top:var(--rx-gap)!important;padding:120px 32px 40px!important}
+html.rx-on #home-brk h3{color:#141216}html.rx-on #home-brk p{color:#6B6270}
+html.rx-on #home-coll{margin-top:0!important;padding:96px 32px 140px!important}
+html.rx-on #home-coll .rx-h{color:#141216;border-top-color:#C9C3BC}
+html.rx-on #home-coll .rx-n,html.rx-on #home-coll .rx-ic{color:#141216}
+html.rx-on #home-coll .rx-n small,html.rx-on #home-coll .rx-d{color:#5E5764}
+html.rx-on #home-coll .rx-b{background:#141216;color:#F4F4F3}
+html.rx-on #home-coll .rx-b .rx-pl{border-color:rgba(244,244,243,.18)}html.rx-on #home-coll .rx-b .rx-ar{border-color:rgba(244,244,243,.35)}
+html.rx-on #home-coll .rx-b:hover{background:#000}
+html.rx-on #home-coll h2{color:#141216}
+html.rx-on #home-coll .co-m{background:#E6E3DF!important;color:#141216}
+html.rx-on #home-coll .co-t b,html.rx-on #home-coll .co-r b{color:#141216}
+html.rx-on #home-coll .co-t p,html.rx-on #home-coll .hk,html.rx-on #home-coll .co-r i,html.rx-on #home-coll .co-r em,html.rx-on #home-coll dt{color:#5E5764!important}
+html.rx-on #home-coll dd{color:#141216}
+html.rx-on #home-coll .co-t .hm{border-top-color:#C9C3BC}
+html.rx-on #home-coll .co-r{border-top:0}
+html.rx-on #home-coll .co-r a{background:#ECEAE6!important}
+html.rx-on #home-coll+.rx-ch{margin-top:var(--rx-gap)!important}
 @media (prefers-reduced-motion:reduce){html.rx-on .rx-b span{transition:none}}
 '''
 JS = r'''(() => { const q = new URLSearchParams(location.search);
@@ -171,6 +217,8 @@ JS = r'''(() => { const q = new URLSearchParams(location.search);
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('rx-wait'); io.unobserve(e.target); } }), { threshold: .6 });
     document.querySelectorAll('.rx-h').forEach((h) => { h.classList.add('rx-wait'); io.observe(h); }); }
+  const st = document.getElementById('home-stela');
+  if (st) { if ('IntersectionObserver' in window) { const o2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { st.classList.add('in'); o2.disconnect(); } }), { threshold: .25 }); o2.observe(st); } else st.classList.add('in'); }
   set(); new MutationObserver(set).observe(document.getElementById('home-fs'), { attributes: true, attributeFilter: ['class'] }); })();'''
 s.head.append(BeautifulSoup('<style id="rx-css">' + CSS + '</style>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="rx-js">' + JS + '</script>', 'html.parser'))
