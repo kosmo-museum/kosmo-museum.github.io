@@ -65,7 +65,7 @@ slide(f'''<h2>{nb("Большой поток гостей — у каждого 
 # 4 — первый экран
 slide(f'''<div class="split"><div class="txt"><h2>{nb("Первый экран: что сегодня и как прийти")}</h2>
 {pts([("Афиша марками", "Каждое событие — марка гида со штемпелем даты. Слайды листаются сами."), ("Статус дня", "«Открыто до 19:00», ближайшая экскурсия — считаются по часам музея."), ("Лента", "Афиша и новости одной строкой с фильтрами: идёт сейчас, детям, выставки."), ("Приветствие", "Монумент «Покорителям космоса» в 3D — та же модель, что в гиде.")])}</div>
-{shot(SD + "assets/system/first.webp", "sh big")}</div>''', '', 'Сайт')
+{shot(SD + "assets/system/first.webp", "sh big")}</div><p class="src">Марки, обложки событий и часть фото — сгенерированные кадры-референсы, до запуска заменяются фото музея</p>''', '', 'Сайт')
 
 # 5 — главы
 CH = ['Визит', 'Неделя в музее', 'Коллекция', 'Экспозиция', 'Экскурсии', 'Каждый день', 'Бортжурнал', 'Экипаж', 'Партнёры']
@@ -109,7 +109,7 @@ slide(f'''<h2>{nb("Гид «Музей в кармане» — весь визи
 # 12 — гид: экспонаты и марки
 slide(f'''<div class="split"><div class="txt"><h2>{nb("QR на табличке — экспонат оживает")}</h2>
 {pts([("Истории в 3D", "Модель можно вращать, рядом архивные фото, схемы и озвученный рассказ."), ("Марка за экспонат", "Каждый экспонат — марка в альбом. Те же марки — на сайте в афише и разделе «Детям»."), ("Награды", "Бронза, серебро и золото за маршруты: за один визит всё не собрать.")])}</div>
-<div class="phones">{phone(SH + "h_ex12.webp", "«Восток»")}{phone(SH + "au_stamp.webp", "Марка")}{phone(SH + "h_luno.webp", "Луноход-1")}</div></div>''', '', 'Гид')
+<div class="phones">{phone(SH + "h_ex12.webp", "«Восток»")}{phone(SH + "au_stamp.webp", "Марка")}{phone(SH + "h_luno.webp", "Луноход-1")}</div></div><p class="src">Марки, обложки событий и часть фото — сгенерированные кадры-референсы, до запуска заменяются фото музея</p>''', '', 'Гид')
 
 # 13 — система: принципы, цвет, шрифты
 SW = [('#101214', 'Космос'), ('#16151A', 'Борт'), ('#4A4350', 'Линия'), ('#A399A8', 'Туман'), ('#E6DFE4', 'Лунный'), ('#F4F4F3', 'Белый зал'), ('#F2EDE3', 'Бумага'), ('#FF4F36', 'Сигнал')]
@@ -158,7 +158,7 @@ h2{font:400 64px/1.02 Geist;letter-spacing:-.04em;max-width:1400px}
 h2 em,h1 em{font-style:normal;color:#FF4F36}
 .lead{font-size:28px;line-height:1.45;color:#B3A9B8;max-width:980px;margin-top:28px}.lead.sm{font-size:24px;max-width:1300px}
 .mk{display:flex;align-items:center;gap:12px;font:400 15px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#A399A8}.mk i{width:9px;height:9px;border-radius:50%;background:#FF4F36}
-.src{margin-top:auto;font:400 13px 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
+.src{margin-top:auto;padding-top:16px;font:400 13px 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
 .pts{list-style:none;display:flex;flex-direction:column;margin-top:36px}
 .pts li{border-top:1px solid #2A262C;padding:18px 0;font-size:22px;line-height:1.45;color:#B3A9B8}.pts li b{display:block;font:400 26px/1.2 Geist;color:#E6DFE4;margin-bottom:6px;letter-spacing:-.015em}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px}.two-col .pts{margin-top:24px}
@@ -227,5 +227,20 @@ def _nb_all(h):
     import re as _r
     parts = _r.split(r'(<style.*?</style>|<script.*?</script>|<[^>]+>)', h, flags=_r.S)
     return ''.join(p if p.startswith('<') else _r.sub(r'(?<![\wА-Яа-яЁё])([А-Яа-яЁё]{1,2}) ', lambda m: m.group(1) + ' ', p) for p in parts)
-(D / 'index.html').write_text(_nb_all(''.join(html)), encoding='utf-8')
+
+def _to_jpg(h):
+    """Chrome кладёт webp в PDF без сжатия — для лёгкого PDF подставляем JPEG-копии (img/j/)."""
+    from PIL import Image
+    J = D / 'img' / 'j'; J.mkdir(parents=True, exist_ok=True)
+    def rep(m):
+        src = m.group(1); fp = (D / src).resolve()
+        if not fp.exists(): return m.group(0)
+        out = J / (fp.parent.name + '-' + fp.stem + '.jpg')
+        if not out.exists() or out.stat().st_mtime < fp.stat().st_mtime:
+            im = Image.open(fp).convert('RGB')
+            if im.width > 1700: im = im.resize((1700, round(im.height * 1700 / im.width)), Image.LANCZOS)
+            im.save(out, quality=84, optimize=False, progressive=True)
+        return 'src="img/j/' + out.name + '"'
+    return re.sub(r'src="([^"]+\.webp)"', rep, h)
+(D / 'index.html').write_text(_to_jpg(_nb_all(''.join(html))), encoding='utf-8')
 print('слайдов:', T)

@@ -29,12 +29,24 @@ JS = r'''<script id="pl-js">(() => {
     const dot = s.previousElementSibling; if (dot && dot.style && dot.style.borderRadius === '50%') dot.style.background = open ? '#3DDC84' : '#8A8190'; });
 })();</script>'''
 
+# цены без источника: на витринах — «[цена уточняется]», в билетах — пометка о сверке
+PRICE_RE = re.compile(r'от[\s ]*\d[\d\s ]* ?₽')
+NOTE = '<span id="pl-price" style="display:inline-block;margin-left:16px;font:400 11px \'Geist Mono\',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8A8190;vertical-align:middle">[цены для демо — сверить с kosmo-museum.ru]</span>'
+
+def fix_prices(f, t):
+    parts = re.split(r'(<style.*?</style>|<script.*?</script>|<[^>]+>)', t, flags=re.S)
+    t = ''.join(x if x.startswith('<') else PRICE_RE.sub('[цена уточняется]', x) for x in parts)
+    if f == 'tickets.html' and 'pl-price' not in t:
+        t = re.sub(r'(>Билеты)(</h1>)', r'\1' + NOTE + r'\2', t, count=1)
+    return t
+
 n = 0
 for f in sorted(glob.glob('*.html')) + sorted(glob.glob('concepts/*.html')):
     t = open(f, encoding='utf-8').read()
     if '<head' not in t: continue
     t = re.sub(r'<style id="pl-css">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<script id="pl-js">.*?</script>', '', t, flags=re.S)
+    t = fix_prices(f, t)
     t = t.replace('</head>', CSS + '</head>', 1)
     t = t.replace('</body>', JS + '</body>', 1) if '</body>' in t else t + JS
     open(f, 'w', encoding='utf-8').write(t); n += 1
