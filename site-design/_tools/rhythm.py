@@ -70,6 +70,30 @@ stela = BeautifulSoup('<section id="home-stela" class="d-only rx-stela" aria-lab
 STELA = False   # большая визитка со стелой — выключена: первый экран должен сразу показывать контент
 if STELA: s.find(id='home-visit').insert_before(stela)
 
+# MOBILE CHAPTERS: мобильная главная в том же ритме — шапки глав, светлая глава, бумажный бортжурнал, 3D-монумент
+mo = s.select_one('.m-only')
+for n in mo.select('.rxm-h-new, .wl-m'): n.decompose()
+def m_sec(key):
+    for c in mo.find_all('section', recursive=False):
+        if c.get_text(' ', strip=True).replace(NB, ' ').startswith(key): return c
+MCH = [('Билеты и цены', 'Визит', 'route', 'rxm-tiles'), ('Сейчас в музее', None, None, 'rxm-now'), ('Экскурсии', None, None, 'rxm-exc rxm-light'),
+       ('Важно', 'Бортжурнал', 'news', 'rxm-news rxm-paper'), ('Гид в телефоне', None, None, 'rxm-app')]
+found = {}
+for i, (key, name, icon, cls) in enumerate(MCH, 1):
+    sec_m = m_sec(key); found[key] = sec_m
+    if not sec_m: raise SystemExit('нет мобильной главы ' + key)
+    sec_m['class'] = [c for c in (sec_m.get('class') or []) if not c.startswith('rxm')] + ['rxm'] + cls.split()
+    sec_m['data-n'] = f'{i:02d}'
+    if name:  # своей шапки у раздела нет — добавляем
+        sec_m.insert(0, BeautifulSoup(f'<div class="rxm-h rxm-h-new"><span class="rxm-t">{USE(icon)}{nb(name)}</span></div>', 'html.parser').div)
+    else:
+        hd = sec_m.find('div', recursive=False)
+        if hd: hd['class'] = list(dict.fromkeys((hd.get('class') or []) + ['rxm-h']))
+tiles = found['Билеты и цены']
+tiles.insert_after(BeautifulSoup('<aside class="wl wl-m" aria-label="Музей космонавтики"><span class="wl-k">Добро пожаловать</span>'
+    '<div class="wl-b"><b>Музей<br>космонавтики</b><span>' + nb('Под монументом «Покорителям космоса»') + '<br>Проспект Мира, 111 / м.' + NB + 'ВДНХ</span>'
+    '<a href="visit.html">Как добраться →</a></div></aside>', 'html.parser').aside)
+
 # закреплённые кнопки на телефоне
 bar = BeautifulSoup('<nav class="rx-bar" aria-label="Быстрые действия">'
     '<a class="rx-buy" href="tickets.html"><span class="rx-tk">' + USE('ticket') + '<span><b>Купить билет</b><small data-rx-today>онлайн, без очереди</small></span></span><span class="rx-stub">→</span></a>'
@@ -237,7 +261,45 @@ html.rx-on .wl-b{display:flex;flex-direction:column;gap:10px;padding-top:40px;ba
 html.rx-on .wl-b b{font:400 34px/.98 Geist,system-ui,sans-serif;letter-spacing:-.045em}
 html.rx-on .wl-b span{font-size:13px;line-height:1.45;color:#A399A8}
 html.rx-on .wl-b a{font-size:14px;color:#E6DFE4;text-decoration:none;margin-top:4px}html.rx-on .wl-b a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:760px){html.rx-on .wl-row{display:block}html.rx-on .wl{display:none}}
+@media (max-width:760px){html.rx-on .wl-row{display:block}html.rx-on .wl-row .wl{display:none}}
+.wl-m{display:none}
+/* мобильная главная: главы */
+@media (max-width:760px){
+  html.rx-on .m-only{counter-reset:rxm}
+  html.rx-on .rxm{padding-top:56px!important}
+  html.rx-on .rxm-h{position:relative;display:flex!important;justify-content:space-between;align-items:center!important;border-top:1px solid #4A4350;padding-top:14px!important;margin-bottom:22px!important}
+  html.rx-on .rxm-h::before{content:"";position:absolute;left:0;top:-2px;width:56px;height:3px;background:#FF4F36}
+  html.rx-on .rxm-h>span:first-child,html.rx-on .rxm-t{display:flex;align-items:center;gap:10px;font:400 28px/1.05 Geist!important;letter-spacing:-.035em!important;color:#E6DFE4}
+  html.rx-on .rxm-h>span:first-child::before,html.rx-on .rxm-t::before{content:attr(data-n);}
+  html.rx-on .rxm[data-n] .rxm-h::after{content:attr(data-x)}
+  html.rx-on .rxm-h a{color:#E6DFE4!important;font:500 14px Geist!important;border-bottom:1px solid #4A4350;padding-bottom:2px}
+  html.rx-on .rxm-h a::after{content:" →"}
+  html.rx-on .rxm-t .rx-ic{width:24px;height:24px}
+  html.rx-on .rxm-now{padding-right:0!important}html.rx-on .rxm-now .rxm-h{margin-right:16px!important}
+  /* номер главы перед именем */
+  html.rx-on .rxm-h>span:first-child{counter-increment:rxm}
+  html.rx-on .rxm-h>span:first-child::before{content:counter(rxm,decimal-leading-zero);font:300 28px Geist;color:#8A8190;letter-spacing:-.03em;margin-right:4px}
+  /* светлая глава */
+  html.rx-on .rxm-light{background:#F4F4F3;margin-top:56px;padding:28px 16px 32px!important}
+  html.rx-on .rxm-light .rxm-h{border-top-color:#C9C3BC}html.rx-on .rxm-light .rxm-h>span:first-child{color:#141216!important}
+  html.rx-on .rxm-light .rxm-h>span:first-child::before{color:#6B6270}
+  html.rx-on .rxm-light .rxm-h a{color:#141216!important;border-color:#C9C3BC}
+  html.rx-on .rxm-light>a{color:#141216!important;border-color:#DDD8D2!important;background:#ECEAE6!important;padding:16px!important;margin-bottom:6px;border-radius:4px}
+  html.rx-on .rxm-light>a span{color:#141216!important}html.rx-on .rxm-light>a>span:first-child{color:#6B6270!important}
+  html.rx-on .rxm-light>a span span:last-child{color:#5E5764!important}
+  /* бумажный бортжурнал */
+  html.rx-on .rxm-paper{background:#F2EDE3;margin-top:56px;padding:28px 16px 24px 28px!important;position:relative;border-left:0}
+  html.rx-on .rxm-paper::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:#C2412D;opacity:.5}
+  html.rx-on .rxm-paper .rxm-h{border-top-color:#CFC6B6}html.rx-on .rxm-paper .rxm-t,html.rx-on .rxm-paper .rxm-h>span:first-child{color:#2B2520!important}html.rx-on .rxm-paper .rxm-h>span:first-child::before{color:#8A7A6A}
+  html.rx-on .rxm-paper .rxm-t .rx-ic{color:#2B2520}
+  html.rx-on .rxm-paper>a{background:transparent!important;border-color:#DCD3C3!important;color:#2B2520!important}
+  html.rx-on .rxm-paper>a span{color:#2B2520!important;font-family:Plex,monospace!important;letter-spacing:0!important}
+  html.rx-on .rxm-paper>a span:first-child{color:#C2412D!important;font-size:12px!important;text-transform:uppercase}
+  /* 3D-приветствие на телефоне */
+  html.rx-on .wl-m{display:flex;margin:40px 16px 0;height:420px;position:relative;overflow:hidden;flex-direction:column;justify-content:space-between;padding:20px;
+    background:radial-gradient(120% 70% at 70% 100%,#1B1416 0,#07080A 60%);border:1px solid #232027;color:#E6DFE4}
+}
+@media (max-width:760px){html.rx-on .wl-m .wl-b{margin:0 -20px -20px;padding:60px 20px 20px}html.rx-on .wl-m .wl-b b{font-size:30px}}
 /* «Подробнее» у аудиогида — та же кнопка с корешком */
 html.rx-on #home-aud a>span:last-child{padding:0 0 0 20px!important;gap:0;justify-content:space-between;font-size:0!important}
 html.rx-on #home-aud a>span:last-child::before{content:"Подробнее";font:500 15px Geist,system-ui,sans-serif}
@@ -282,8 +344,12 @@ WL = ('<aside class="wl" aria-label="Музей космонавтики"><span 
       '<a href="visit.html">Как добраться →</a></div></aside>')
 s.body.append(BeautifulSoup('<template id="wl-tpl">' + WL + '</template>', 'html.parser'))
 s.body.append(BeautifulSoup('<script type="module" id="rx-m3d">import { mountMonument } from "./assets/monument3d.js";'
-  'const go = () => { if (!document.documentElement.classList.contains("rx-on") || innerWidth <= 760) return; const el = document.querySelector(".wl"); if (!el) return setTimeout(go, 300); if (el.dataset.m) return; el.dataset.m = 1;'
-  'setTimeout(() => mountMonument(el, { base: "../app/", still: /[?&]still=1/.test(location.search) }), 500); }; go();</script>', 'html.parser'))
+  'const still = /[?&]still=1/.test(location.search);'
+  'const mount = (el) => { if (!el || el.dataset.m) return; el.dataset.m = 1; mountMonument(el, { base: "../app/", still }); };'
+  'const go = () => { if (!document.documentElement.classList.contains("rx-on")) return setTimeout(go, 400);'
+  ' if (innerWidth > 760) { const el = document.querySelector(".wl-row .wl"); if (!el) return setTimeout(go, 300); setTimeout(() => mount(el), 500); return; }'
+  ' const m = document.querySelector(".wl-m"); if (!m) return; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { mount(m); o.disconnect(); } }, { rootMargin: "300px" }).observe(m); };'
+  'go();</script>', 'html.parser'))
 s.head.append(BeautifulSoup('<style id="rx-css">' + CSS + '</style>', 'html.parser'))
 s.body.append(BeautifulSoup('<script id="rx-js">' + JS + '</script>', 'html.parser'))
 o = str(s)
