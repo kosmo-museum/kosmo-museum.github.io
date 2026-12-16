@@ -206,5 +206,10 @@ HTML = f'''<!doctype html><html lang="ru" data-resp="1"><head><meta charset="utf
 {''.join(body)}
 <div class="foot"><span>Музей космонавтики / концепт</span><span>Студия Perasperadastra</span></div>
 </body></html>'''
-open('system.html', 'w', encoding='utf-8').write(HTML)
+
+def _nb_all(h):
+    import re as _r
+    parts = _r.split(r'(<style.*?</style>|<script.*?</script>|<[^>]+>)', h, flags=_r.S)
+    return ''.join(p if p.startswith('<') else _r.sub(r'(?<![\wА-Яа-яЁё])([А-Яа-яЁё]{1,2}) ', lambda m: m.group(1) + ' ', p) for p in parts)
+open('system.html', 'w', encoding='utf-8').write(_nb_all(HTML))
 print('system.html', len(HTML) // 1024, 'КБ')

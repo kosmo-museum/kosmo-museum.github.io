@@ -222,5 +222,10 @@ for i, (body, kind, ch, style) in enumerate(S, 1):
     hd = head(ch, i).replace('{T}', f'{T:02d}') if ch else ''
     html.append(f'<section class="s {kind}"{f" style={chr(34)}{style}{chr(34)}" if style else ""}>{hd}{body}</section>')
 html.append('</body></html>')
-(D / 'index.html').write_text(''.join(html), encoding='utf-8')
+
+def _nb_all(h):
+    import re as _r
+    parts = _r.split(r'(<style.*?</style>|<script.*?</script>|<[^>]+>)', h, flags=_r.S)
+    return ''.join(p if p.startswith('<') else _r.sub(r'(?<![\wА-Яа-яЁё])([А-Яа-яЁё]{1,2}) ', lambda m: m.group(1) + ' ', p) for p in parts)
+(D / 'index.html').write_text(_nb_all(''.join(html)), encoding='utf-8')
 print('слайдов:', T)
