@@ -238,6 +238,10 @@ html.rx-on .wl-b b{font:400 34px/.98 Geist,system-ui,sans-serif;letter-spacing:-
 html.rx-on .wl-b span{font-size:13px;line-height:1.45;color:#A399A8}
 html.rx-on .wl-b a{font-size:14px;color:#E6DFE4;text-decoration:none;margin-top:4px}html.rx-on .wl-b a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){html.rx-on .wl-row{display:block}html.rx-on .wl{display:none}}
+/* «Подробнее» у аудиогида — та же кнопка с корешком */
+html.rx-on #home-aud a>span:last-child{padding:0 0 0 20px!important;gap:0;justify-content:space-between;font-size:0!important}
+html.rx-on #home-aud a>span:last-child::before{content:"Подробнее";font:500 15px Geist,system-ui,sans-serif}
+html.rx-on #home-aud a>span:last-child::after{content:"→";font:500 15px Geist,system-ui,sans-serif;display:grid;place-items:center;align-self:stretch;width:48px;margin-left:20px;border-left:1.5px dashed rgba(20,18,22,.3)}
 @media (prefers-reduced-motion:reduce){html.rx-on .rx-b span{transition:none}}
 '''
 JS = r'''(() => { const q = new URLSearchParams(location.search);
