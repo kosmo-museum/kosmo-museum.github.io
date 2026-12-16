@@ -33,10 +33,12 @@ CSS = r'''
 .cx-chips button[aria-pressed=true]{color:#E6DFE4;border-bottom-color:#E6DFE4}
 .cx-chips button:disabled{opacity:.35;cursor:default}
 .cx-chips sup{font:400 10px 'Geist Mono';color:#6B6270;margin-left:4px}
-.cx-hall{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:44px 0 18px;border-bottom:1px solid #2A262C;margin-bottom:22px}
-.cx-hall h2{margin:0;font:300 44px/1 'Geist';letter-spacing:-.035em}
+.cx-hall{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:18px 0 0;border-top:1px solid #4A4350;margin:72px 0 28px}
+.cx-hall::before{content:"";position:absolute;left:0;top:-2px;width:72px;height:3px;background:#FF4F36}
+.cx-hall>.kb-k{font:300 28px/1 'Geist'!important;letter-spacing:-.03em!important;text-transform:none!important}
+.cx-hall h2{margin:0;font:400 44px/1 'Geist';letter-spacing:-.035em}
 .cx-hall p{margin:8px 0 0;font:400 15px/1.5 'Geist';color:#A399A8;max-width:620px}
-.cx-hall a{font:500 14px 'Geist';color:#FF4F36;white-space:nowrap}
+.cx-hall a{font:500 14px 'Geist';color:#E6DFE4;white-space:nowrap;text-decoration:none;border-bottom:1px solid #4A4350;padding-bottom:2px}
 .cx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .cx-card{display:flex;flex-direction:column;border:1px solid #2A262C;border-radius:2px;background:#121115;transition:border-color .2s}
 .cx-card:hover{border-color:#5A5260}
