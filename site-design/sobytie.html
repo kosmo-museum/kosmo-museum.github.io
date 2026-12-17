@@ -486,6 +486,8 @@ html:not(.pl-var) .hv{display:none!important}
 @keyframes pl-ping{50%{box-shadow:0 0 0 5px rgba(255,79,54,0)}0%{box-shadow:0 0 0 0 rgba(255,79,54,.5)}}
 @media (prefers-reduced-motion:reduce){.pl-today i{animation:none}}
 @media (max-width:760px){
+  h1{font-size:min(12.5vw,58px)!important;line-height:.95!important;overflow-wrap:break-word}
+  .kh .kh-bar{gap:6px;padding:10px 12px!important}.kh .kh-logo{padding:4px 6px 4px 0!important}.kh .kh-logo svg{height:30px!important}.kh .kh-ico{display:none!important}.kh .kh-menu{padding:0 12px!important;height:44px!important}.kh .kh-buy{height:44px!important;margin-left:auto!important}.kh .kh-buy b{padding:0 12px 0 14px!important;font-size:14px!important}.kh .kh-buy i{padding:0 10px!important;font-size:16px!important}
   #foot [style*="1.3fr"]>div:first-child{grid-column:1/-1;margin-bottom:12px}
   #foot [style*="1.3fr"]>div:first-child svg,#foot [style*="1.3fr"]>div:first-child img{max-width:160px;height:auto}
 }
@@ -930,8 +932,25 @@ fit();addEventListener('resize',fit);})();</script><script id="pl-js">(() => {
   const t = d === 0 ? [10, 19] : H[d];
   const open = t && h >= t[0] && h < t[1];
   const txt = !t ? 'Сегодня выходной' : open ? 'Открыто до ' + t[1] + ':00' : h < t[0] ? 'Сегодня с ' + t[0] + ':00 до ' + t[1] + ':00' : 'Сегодня уже закрыто';
-  document.querySelectorAll('.sc-interp').forEach((s) => { if (!/^(Сегодня|Открыто)/.test(s.textContent.trim())) return; s.textContent = txt;
+  document.querySelectorAll('.sc-interp').forEach((s) => { if (s.closest('button') || !/^(Сегодня|Открыто)/.test(s.textContent.trim())) return; s.textContent = txt;
     const dot = s.previousElementSibling; if (dot && dot.style && dot.style.borderRadius === '50%') dot.style.background = open ? '#3DDC84' : '#8A8190'; });
+  // ДНИ БИЛЕТОВ: полоса «ближайшие 7 дней» в билетах считается от сегодняшней даты (часы как в подвале)
+  const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const hrs = (wd) => wd === 1 ? null : (wd === 4 || wd === 6) ? '10–21' : '10–19';
+  let pick = null;
+  document.querySelectorAll('button').forEach((b) => { const f = b.querySelector('.sc-interp'); if (!f || f.textContent.trim() !== 'Сегодня' || b.dataset.plDay) return;
+    const strip = [...b.parentElement.children].filter((x) => x.tagName === 'BUTTON'); if (strip.length < 5) return;
+    const short = /вых/.test(b.textContent); let chosen = false;
+    strip.forEach((btn, i) => { btn.dataset.plDay = 1; const dt = new Date(now); dt.setDate(now.getDate() + i); const wd = dt.getDay(), hh = hrs(wd);
+      const open = !!hh && !(i === 0 && h >= +hh.split('–')[1]);
+      const sp = btn.querySelectorAll('.sc-interp'); if (sp.length < 3) return;
+      sp[0].textContent = i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : WD[wd]; sp[1].textContent = dt.getDate();
+      sp[2].textContent = hh ? (i === 0 && !open ? 'закрыто' : hh) : (short ? 'вых.' : 'Выходной');
+      const sel = open && !chosen; if (sel) { chosen = true; pick = pick || dt; }
+      btn.style.background = sel ? '#FF4F36' : 'transparent'; btn.style.borderColor = sel ? '#FF4F36' : '#322D35';
+      btn.style.color = sel ? '#101214' : open ? '#E6DFE4' : '#4A444E'; btn.style.cursor = open ? 'pointer' : 'not-allowed';
+      btn.disabled = !open; btn.setAttribute('aria-pressed', sel ? 'true' : 'false'); }); });
+  if (pick) document.querySelectorAll('.sc-interp').forEach((s) => { if (/^\d{1,2}\s(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)$/.test(s.textContent.trim())) s.textContent = pick.getDate() + '\u00a0' + MON[pick.getMonth()]; });
   // экскурсия дня: расписание с kosmo-museum.ru (то же, что GUIDES на главной)
   const G = [['Обзорная экскурсия', [2, 3, 4, 5]], ['Навстречу звёздам', [0]], ['Космос возможностей', [6]]], T0 = 17;
   const label = (days) => days.includes(d) && h < T0 ? ['Сегодня в 17:00', ''] : days.includes((d + 1) % 7) ? ['Завтра в 17:00', 'tm'] : null;
