@@ -244,6 +244,7 @@ html.rx-on #home-coll .co-m{background:#E6E3DF!important;color:#141216}
 html.rx-on #home-coll .co-t b,html.rx-on #home-coll .co-r b{color:#141216}
 html.rx-on #home-coll .co-t p,html.rx-on #home-coll .hk,html.rx-on #home-coll .co-r i,html.rx-on #home-coll .co-r em,html.rx-on #home-coll dt{color:#5E5764!important}
 html.rx-on #home-coll dd{color:#141216}
+html.rx-on #home-coll .co-n{border-top-color:#C9C3BC}html.rx-on #home-coll .co-n strong{color:#141216}html.rx-on #home-coll .co-n small,html.rx-on #home-coll .co-n span{color:#5E5764!important}
 html.rx-on #home-coll .co-t .hm{border-top-color:#C9C3BC}
 html.rx-on #home-coll .co-r{border-top:0}
 html.rx-on #home-coll .co-r a{background:#ECEAE6!important}

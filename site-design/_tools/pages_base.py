@@ -70,7 +70,13 @@ CSS = r'''
 .ex-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .ex-acts a{height:48px;padding:0 18px;border:1px solid #3D3740;border-radius:4px;display:flex;align-items:center;font:500 15px 'Geist'}
 .ex-acts a:hover{border-color:#E6DFE4}
-.ex-acts a.main{border-color:#E6DFE4;background:#E6DFE4;color:#101214}
+.ex-acts a.main{border-color:#E6DFE4;background:#E6DFE4;color:#101214;padding:0 0 0 16px;gap:10px}
+.ex-acts a.main>span{display:grid;place-items:center;align-self:stretch;width:48px;margin-left:10px;border-left:1.5px dashed rgba(20,18,22,.3)}
+.ex-ic{width:22px;height:22px;color:#101214}.ex-ic .sp{fill:#FF4F36}
+.ex-gd{margin:12px 0 0;font:400 11px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8A8190}
+.ex-nh{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-top:1px solid #4A4350;padding-top:18px;margin-bottom:22px}
+.ex-nh::before{content:"";position:absolute;left:0;top:-2px;width:72px;height:3px;background:#FF4F36}
+.ex-nh a{font:500 15px 'Geist';color:#E6DFE4;text-decoration:none;border-bottom:1px solid #4A4350;padding-bottom:2px}
 /* дело экспоната: крафт-папка с листом фактов */
 .ex-case{position:relative;margin:0 32px 96px;background:#CDBF9F;color:#2B2520;border-radius:2px;padding:40px 44px 44px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
 .ex-case::before{content:'';position:absolute;left:44px;top:-22px;width:220px;height:24px;background:#CDBF9F;border-radius:6px 6px 0 0}
@@ -81,7 +87,7 @@ CSS = r'''
 .ex-sheet ul{margin:0;padding:0}
 .ex-dog{display:flex;gap:18px;align-items:flex-start;margin:0 32px 96px;padding:28px;border:1px solid #2A262C;border-radius:4px;background:#121115}
 .ex-dog span.q{font:300 28px/1.25 'Geist';letter-spacing:-.02em;max-width:860px}
-.ex-near h2{margin:0 0 22px;font:300 44px/1 'Geist';letter-spacing:-.035em}
+.ex-near h2{margin:0;font:400 44px/1 'Geist';letter-spacing:-.035em}
 .ex-near{padding-bottom:100px}
 /* зал */
 .zl-top{position:relative;overflow:hidden;padding-top:28px;padding-bottom:56px;border-bottom:1px solid #2A262C}
@@ -177,11 +183,11 @@ KBASE.load().then(db => {
       <div class="ex-label"><span class="kb-k">Инв. №</span><span class="kb-k" style="color:#E6DFE4">${esc(e.inv)}</span><span class="kb-k">Зал</span><span class="kb-k" style="color:#E6DFE4">${esc(h.name)}${h.floor ? ' / ' + esc(h.floor) : ''}</span></div></div>
     <div><span class="kb-k" style="color:#FF4F36">Дело экспоната</span><h1 class="ex-h1">${esc(e.title)}</h1><p class="ex-lead">${esc(e.desc)}</p>${nums}
       ${e.sum ? `<p class="ex-sum">${esc(e.sum)}</p>` : ''}
-      <div class="ex-acts">${e.long ? `<a class="main" href="${e.long}">Подробная история →</a>` : ''}<a ${e.long ? '' : 'class="main"'} href="${e.guide}">Открыть в гиде ↗</a><a href="map.html">Где в музее</a></div></div>
+      <div class="ex-acts"><a class="main" href="${e.guide}"><svg class="ex-ic" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg>Открыть в гиде<span>↗</span></a>${e.long ? `<a href="${e.long}">Подробная история →</a>` : ''}<a href="map.html">Где в музее</a></div><p class="ex-gd">В гиде — рассказ и марка в альбом</p></div>
   </section>
   ${e.facts.length ? `<section class="ex-case"><div><h2>Дело №</h2><div class="no">${esc(e.inv)}</div><p class="kb-k" style="color:#2B2520;margin-top:18px">Музей космонавтики / фонды</p></div><div class="ex-sheet"><ul>${e.facts.slice(0, 6).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></section>` : ''}
   ${e.dog ? `<section class="ex-dog"><span class="kb-k" style="color:#FF4F36;white-space:nowrap">В гиде<br>рассказывает Белка</span><span class="q">«${esc(e.dog)}»</span></section>` : ''}
-  ${near.length ? `<section class="kb-pad ex-near"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap"><h2>Рядом в&nbsp;зале</h2><a href="zal.html?h=${e.hall}" style="font:500 15px 'Geist';color:#FF4F36">Весь зал →</a></div>
+  ${near.length ? `<section class="kb-pad ex-near"><div class="ex-nh"><h2>Рядом в&nbsp;зале</h2><a href="zal.html?h=${e.hall}">Весь зал →</a></div>
     <div class="cx-grid">${near.map(x => `<a class="cx-card" href="${x.url}"><span class="cx-ph"><img src="${x.thumb}" alt="" loading="lazy" onerror="this.remove()"></span><span class="cx-meta"><span class="kb-k">Инв. № ${esc(x.inv)}</span><span class="t">${esc(x.title)}</span></span></a>`).join('')}</div></section>` : ''}`;
 }).catch(() => { document.getElementById('exRoot').innerHTML = '<p class="kb-load">Не получилось загрузить экспонат. Обновите страницу.</p>'; });
 </script>

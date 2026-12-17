@@ -32,6 +32,11 @@ button,input,textarea,select{font-family:inherit}
 .btn-p>span:last-child{display:grid;place-items:center;align-self:stretch;width:48px;margin-left:20px;border-left:1.5px dashed rgba(20,18,22,.3);transition:transform .25s}
 .btn-p:hover>span:last-child{transform:translateX(3px)}
 html:not(.pl-var) .hv{display:none!important}
+.pl-today{display:flex;align-items:center;gap:8px;margin-top:10px;font:400 13px/1.2 Geist,system-ui,sans-serif!important;color:#E6DFE4;letter-spacing:0!important}
+.pl-today i{width:7px;height:7px;border-radius:50%;background:#FF4F36;flex:none;animation:pl-ping 2s ease-in-out infinite}
+.pl-today.tm{color:#A399A8}.pl-today.tm i{background:#8A8190;animation:none}
+@keyframes pl-ping{50%{box-shadow:0 0 0 5px rgba(255,79,54,0)}0%{box-shadow:0 0 0 0 rgba(255,79,54,.5)}}
+@media (prefers-reduced-motion:reduce){.pl-today i{animation:none}}
 @media (max-width:760px){
   #foot [style*="1.3fr"]>div:first-child{grid-column:1/-1;margin-bottom:12px}
   #foot [style*="1.3fr"]>div:first-child svg,#foot [style*="1.3fr"]>div:first-child img{max-width:160px;height:auto}
@@ -212,4 +217,12 @@ fit();addEventListener('resize',fit);})();</script><script id="pl-js">(() => {
   const txt = !t ? 'Сегодня выходной' : open ? 'Открыто до ' + t[1] + ':00' : h < t[0] ? 'Сегодня с ' + t[0] + ':00 до ' + t[1] + ':00' : 'Сегодня уже закрыто';
   document.querySelectorAll('.sc-interp').forEach((s) => { if (!/^(Сегодня|Открыто)/.test(s.textContent.trim())) return; s.textContent = txt;
     const dot = s.previousElementSibling; if (dot && dot.style && dot.style.borderRadius === '50%') dot.style.background = open ? '#3DDC84' : '#8A8190'; });
+  // экскурсия дня: расписание с kosmo-museum.ru (то же, что GUIDES на главной)
+  const G = [['Обзорная экскурсия', [2, 3, 4, 5]], ['Навстречу звёздам', [0]], ['Космос возможностей', [6]]], T0 = 17;
+  const label = (days) => days.includes(d) && h < T0 ? ['Сегодня в 17:00', ''] : days.includes((d + 1) % 7) ? ['Завтра в 17:00', 'tm'] : null;
+  const leaf = (root, key) => { let best = null; root.querySelectorAll('*').forEach((e) => { if (e.children.length === 0 && e.textContent.includes(key)) best = best || e; }); return best; };
+  const rows = [...document.querySelectorAll('#home-exc > a, a[href="excursion.html"]')];
+  G.forEach(([key, days]) => { const lb = label(days); if (!lb) return;
+    const row = rows.find((a) => a.textContent.includes(key) && a.textContent.trim().length > 40); if (!row || row.querySelector('.pl-today')) return;
+    const el = leaf(row, key); if (!el) return; const b = document.createElement('span'); b.className = 'pl-today ' + lb[1]; b.innerHTML = '<i></i>' + lb[0]; el.appendChild(b); });
 })();</script></body></html>

@@ -310,7 +310,10 @@ a:hover .cover img,.cover:hover img{transform:scale(1.035)}
 .co{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px}
 .co-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;background:#16151A;border:1px solid var(--ln)}
 .co-w{background:#07080A;border:1px solid #232027;overflow:hidden;aspect-ratio:3/4}.co-w img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.co-m:hover .co-w img{transform:scale(1.04)}
-.co-t{display:flex;flex-direction:column;padding:8px 10px 4px 6px}.co-t b{font:300 clamp(30px,2.6vw,42px)/1 Geist;letter-spacing:-.04em;margin:10px 0 0}.co-t p{margin:auto 0 0;color:#A399A8;font-size:15px;line-height:1.5;padding-top:18px}.co-t .hm{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln)}
+.co-t{display:flex;flex-direction:column;padding:8px 10px 4px 6px}.co-t b{font:300 clamp(30px,2.6vw,42px)/1 Geist;letter-spacing:-.04em;margin:10px 0 0}.co-t p{margin:auto 0 0;color:#A399A8;font-size:15px;line-height:1.5;padding-top:18px}.co-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--ln)}
+.co-n strong{display:block;font:300 48px/1 Geist;letter-spacing:-.05em}.co-n small{font:400 14px Geist;letter-spacing:0;margin-left:4px;color:var(--mut)}
+.co-n span{display:block;margin-top:8px;font:400 11px 'Geist Mono';letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.co-t .hm{margin-top:18px;padding-top:12px;border-top:1px solid var(--ln)}
 .co-r{display:flex;flex-direction:column;border-top:1px solid var(--ln)}
 .co-r a{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);flex:1}
 .co-r img{width:84px;height:112px;object-fit:cover;background:#07080A}.co-r b{display:block;font:400 19px/1.2 Geist;letter-spacing:-.01em;margin:4px 0 6px}.co-r i{font:400 10px 'Geist Mono';font-style:normal;letter-spacing:.06em;color:var(--mut)}
@@ -854,7 +857,7 @@ function COLL(p) { if (!DB) return '';
   return `<div class="hv4"><header class="hv4-h"><span class="mono mut">Коллекция</span><h2>Подлинники</h2><p class="hb-l">Здесь хранится то, что было в космосе: аппараты, которые летали, и скафандры, в которых работали.</p><a class="lnk" href="catalog.html">Вся коллекция →</a></header>
     <div class="co">
       <a class="co-m" href="${lnk(m)}"><div class="co-w"><img src="${m.stamp}" alt="" loading="lazy"></div>
-        <div class="co-t"><span class="hk">${E(m.hallName || '')}</span><b>${E(m.title)}</b><p>${E(m.desc || '')}</p><dl class="hm"><div><dt>Инв. №</dt><dd>${E(m.inv || '—')}</dd></div><div><dt>В гиде</dt><dd>марка и рассказ</dd></div></dl></div></a>
+        <div class="co-t"><span class="hk">${E(m.hallName || '')}</span><b>${E(m.title)}</b>${(m.nums || []).length ? `<div class="co-n">${m.nums.slice(0, 3).map(([v, u, l]) => `<div><strong>${E(v)}<small>${E(u)}</small></strong><span>${E(l)}</span></div>`).join('')}</div>` : ''}<p>${E(m.desc || '')}</p><dl class="hm"><div><dt>Инв. №</dt><dd>${E(m.inv || '—')}</dd></div><div><dt>В гиде</dt><dd>марка и рассказ</dd></div></dl></div></a>
       <div class="co-r">${r.map((e) => `<a href="${lnk(e)}"><img src="${e.stamp}" alt="" loading="lazy"><span><span class="hk">${E(e.hallName || '')}</span><b>${E(e.title)}</b><i>Инв. № ${E(e.inv || '—')}</i></span><em>→</em></a>`).join('')}</div>
     </div></div>`; }
 function HALLS() { if (!DB) return '';

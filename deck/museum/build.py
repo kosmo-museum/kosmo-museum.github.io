@@ -62,6 +62,13 @@ slide(f'''<h2>{nb("Большой поток гостей — у каждого 
 {pts([("С новым сайтом и гидом", "Первый экран отвечает на «что сегодня и как прийти», дальше главы по задачам."), ("", "Гид ведёт по залам, а марки и паспорт дают повод вернуться.")])}</div>
 <p class="src">Источник цифр: mos.ru</p>''', '', 'Зачем')
 
+# 3b — было / стало
+slide(f'''<h2>{nb("Было и стало: первый экран")}</h2>
+<div class="ba"><figure><span class="k">Сейчас / kosmo-museum.ru, 17 декабря 2026</span><div class="sh"><img src="img/before.jpg" alt=""></div>
+<ul class="pts sm">{''.join(f"<li>{nb(x)}</li>" for x in ["Одно событие на весь экран, остальные спрятаны в слайдере", "Четыре оранжевые кнопки подряд: купить, Пушкинская карта, неделя, экскурсия", "Часы работы — мелкой строкой в углу"])}</ul></figure>
+<figure><span class="k">Новый сайт</span><div class="sh"><img src="{SD}assets/system/first.webp" alt=""></div>
+<ul class="pts sm">{''.join(f"<li>{nb(x)}</li>" for x in ["Афиша марками и лента всех событий — видно, что идёт сегодня и дальше", "Одна красная кнопка «Купить билет», остальное ссылками", "Статус дня крупно: открыто ли музей и до скольки"])}</ul></figure></div>''', '', 'Было и стало')
+
 # 4 — первый экран
 slide(f'''<div class="split"><div class="txt"><h2>{nb("Первый экран: что сегодня и как прийти")}</h2>
 {pts([("Афиша марками", "Каждое событие — марка гида со штемпелем даты. Слайды листаются сами."), ("Статус дня", "«Открыто до 19:00», ближайшая экскурсия — считаются по часам музея."), ("Лента", "Афиша и новости одной строкой с фильтрами: идёт сейчас, детям, выставки."), ("Приветствие", "Монумент «Покорителям космоса» в 3D — та же модель, что в гиде.")])}</div>
@@ -211,6 +218,7 @@ h2 em,h1 em{font-style:normal;color:#FF4F36}
 .tri p{font-size:19px;line-height:1.45;color:#B3A9B8}.bb{width:100%;border-radius:12px}.st{width:100%;height:380px;object-fit:cover}.chh{width:100%}
 .ics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px}.ics svg{width:44px;height:44px;color:#E6DFE4}.ics svg .sp{fill:#FF4F36}
 .pts.sm{margin-top:0}.pts.sm li{font-size:17px;padding:10px 0}.pts.sm li b{font-size:19px;margin-bottom:2px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}.ba figure{margin:0;display:flex;flex-direction:column;gap:14px}.ba .sh{aspect-ratio:16/10}.ba .sh img{object-fit:cover;object-position:0 0}.ba .pts.sm li{font-size:19px;padding:10px 0;color:#B3A9B8}
 .links{display:flex;flex-direction:column;gap:40px;justify-content:center;padding-left:40px;border-left:1px solid #2A262C}
 '''
 
