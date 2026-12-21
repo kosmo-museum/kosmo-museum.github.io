@@ -18,6 +18,7 @@
 | `concepts/first-screens.html` + `first-screen.html` | 5 вариантов группировки первого экрана (табло, пульт дня, афиша-полоса, неделя, передовица) на живых данных `app/content.json`; `?v=A..E&day=ГГГГ-ММ-ДД&t=ЧЧ:ММ`. Собирает `_tools/first_screens.py` из `_tools/first_screen*.tpl.html` |
 | `sobytie.html?e=<id>` | страница события на тех же данных, что первый экран (`SITE.long` в `_tools/first_screen.tpl.html`): марка, этикетка, одно действие, «Ещё в афише». Собирает `_tools/first_screens.py` |
 | `deti.html` | раздел «Детям»: семейные программы, мастер-классы 7+, школам и классам, «Увидеть космос на Земле». Программы — только с kosmo-museum.ru (education, master_classes); даты и цены — [уточнить]. Собирает `_tools/deti.py` |
+| `concepts/home-v10.html` | главная «108 минут»: 3D-полёт «Востока-1» прокруткой. Собирает `_tools/flight.py` (подписи, HUD), сцена — `assets/flight/` (`orbit.js` — трасса и солнце, `models.js` — корабль и ракета кодом, `scene.js` — камера и миры). Для съёмки: `__hold=1`, `__shot(0..1)` |
 | `assets/` | картинки и шрифты (имена — id файлов, расширение по типу) |
 | `lunokhod/` | отдельный спецпроект «Луноход-1 — 301 день» (Three.js r128 лежит в `lunokhod/vendor/`, без CDN) |
 | `source-claude-design/` | исходники досок в формате Claude Design (`.dc.html`) — для справки, не для правки |

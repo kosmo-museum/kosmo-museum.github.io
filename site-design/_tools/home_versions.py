@@ -402,6 +402,7 @@ V = [(1, 'Белый зал', 'Светлая основа, гигантское
      (5, 'Табло', 'Сегодня в музее как табло вокзала: живые часы, перекидные цифры, строки «время / что / где / статус».'),
      (6, 'Разрез здания', 'Два этажа как цветные полосы залов в цветах карты гида. Наведение раскрывает зал и показывает его экспонаты.'),
      (7, 'Вопрос', 'Огромное поле «Что хотите увидеть?» с поиском по 32 экспонатам и готовые ответы на частые вопросы.'),
+     (10, '108 минут', 'Первый экран — 3D-полёт «Востока-1»: листаешь, и ракета уходит с Байконура, облетает Землю и возвращается шаром в первый зал. Дальше обычная главная.'),
      (9, 'Пуск', 'Главная на айдентике «Пуск»: свой шрифт, телеметрия, отсчёт до закрытия, штемпель с сегодняшней датой, табло дня, разрез здания. Лучшее из 5 и 6.'),
      (8, 'Стена экспонатов', 'Весь первый экран — стена из 32 экспонатов в сером, наведение оживляет кадр. Поверх — одна полоса с именем и билетом.')]
 board = ''.join(f'<a href="home-v{n}.html"><img src="../assets/system/home-v{n}.webp" alt="" loading="lazy"><span class="mono">Версия {n}</span><b>{t}</b><p>{e(d)}</p></a>' for n, t, d in V)
@@ -409,7 +410,7 @@ open('concepts/home-versions.html', 'w', encoding='utf-8').write(f'''<!doctype h
 <style>{BASE}body{{background:#101214;color:#E6DFE4}}.w{{padding:56px 32px}}h1{{font:300 72px/.95 Geist;letter-spacing:-.05em}}.lead{{color:#A399A8;max-width:60ch;margin-top:18px;font-size:18px}}
 .g{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}}.g a{{display:flex;flex-direction:column;gap:10px}}.g img{{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border:1px solid #2A262C}}
 .g b{{font:400 30px Geist;letter-spacing:-.03em}}.g p{{color:#A399A8}}.g .mono{{color:#FF4F36}}@media(max-width:800px){{.g{{grid-template-columns:1fr}}}}</style></head>
-<body><div class="w"><a class="mono" href="../index.html">← текущая главная</a><h1 style="margin-top:28px">Главная — девять идей</h1>
+<body><div class="w"><a class="mono" href="../index.html">← текущая главная</a><h1 style="margin-top:28px">Главная — десять идей</h1>
 <p class="lead"><a class="lnk" style="color:#E6DFE4" href="identity.html">Айдентика «Пуск» — шрифт и приёмы →</a><br><br>{e("Те же данные и та же система, другой ответ на вопрос «что главное на первом экране». Текущая версия — афиша марками и главы по задачам — остаётся основной.")}</p>
 <div class="g">{board}</div></div></body></html>''')
 print('ok')

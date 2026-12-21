@@ -19,6 +19,7 @@ def st(i): return f'../../app/g/stamps/{i}.webp'
 
 def hkey(i):
     h = EX[i]['hall']
+    if 'Луна' in h: return 'luna'
     for k, v in HALLS.items():
         if v['name'].split()[0] in h: return k
     return 'park'
@@ -77,9 +78,12 @@ JS = r'''<script>(() => {
     const T = p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
     document.querySelectorAll('[data-cd]').forEach((x) => x.textContent = 'Т−' + T);
     document.querySelectorAll('[data-cdl]').forEach((x) => x.textContent = label);
-    document.querySelectorAll('[data-st]').forEach((x) => x.textContent = !c ? 'Выходной' : open ? 'Открыто' : h < 10 ? 'Скоро откроется' : 'Закрыто');
+    document.querySelectorAll('[data-st]').forEach((x) => x.textContent = !c ? 'Выходной' : open ? 'Открыто' : 'Закрыто');
     document.querySelectorAll('[data-hours]').forEach((x) => x.textContent = c ? '10:00–' + c + ':00' : 'Завтра с 10:00');
     document.querySelectorAll('[data-guide]').forEach((x) => x.textContent = G[d] ? G[d] + (h < 17 ? ' / 17:00' : ' / прошла') : 'Сегодня нет');
+    const WD = ['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'], no = nextOpen(n), tm = no && Math.round((new Date(no).setHours(0,0,0,0) - new Date(n).setHours(0,0,0,0)) / 864e5) === 1;
+    document.querySelectorAll('[data-open]').forEach((x) => x.textContent = open ? 'Музей открыт до ' + c + ':00' : c && h < 10 ? 'Музей открывается' : 'Откроемся ' + (tm ? 'завтра' : WD[no.getDay()]));
+    document.querySelectorAll('[data-gst]').forEach((x) => { x.textContent = h < 17 ? 'Сегодня' : 'Прошла'; x.closest('.r').hidden = !G[d]; });
     document.querySelectorAll('.dot').forEach((x) => x.style.background = open ? '#3DDC84' : '#8A8190');
     const days = Math.floor((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(1961, 3, 12)) / 864e5);
     document.querySelectorAll('[data-days]').forEach((x) => x.textContent = days.toLocaleString('ru-RU').replace(/\s/g, ' '));
@@ -188,7 +192,7 @@ page('concepts/identity.html', 'Музей космонавтики — айде
 <section class="cover"><span class="mono" style="color:#8A8190">Предложение студии / черновик для обсуждения с музеем</span>
 <h1>Пуск</h1>
 <div class="lead"><p>{e("Айдентика, которая ведёт себя как подготовка к старту: отсчёт, телеметрия, штемпель и орбита. Всё живое — время, статус и даты считаются по-настоящему.")}</p>
-<p>{e("В основе — свой шрифт «Пуск» для заголовков и цифр: моноширинная обводка с фасками, как надписи на пультах и бортах. Текст остаётся на Geist.")}</p></div></section>
+<p>{e("В основе — свой шрифт «Пуск» для заголовков и цифр: ровная обводка с фасками, как надписи на пультах и бортах. Текст остаётся на Geist.")}</p></div></section>
 
 <section class="sec"><div class="sh"><span class="n">01</span><h2>Шрифт «Пуск»</h2><p>{e("Скелеты букв на сетке 4×8 с фасками вместо скруглений. Черновая версия 0.1: прописные кириллица и латиница, цифры с перечёркнутым нулём, знаки для табло и билетов. Строчные пока набираются прописными.")}</p></div>
 <div class="al">{ALPHA}<br>0123456789 №°«»—/:+</div><div class="gl">{gl}</div>
@@ -244,7 +248,7 @@ v9css = r'''
 .sh{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ln);padding-top:14px;margin-bottom:28px}
 .sh h2{font:400 52px/1 Pusk}.sh .mono{color:#8A8190}
 .brd .r{display:grid;grid-template-columns:170px 1fr 280px 190px;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid #232027}
-.brd .t{font:400 34px/1 Pusk}.brd b{font:400 22px/1.2 Geist;letter-spacing:-.02em}.brd .w{color:var(--t2);font-size:15px}
+.brd .r[hidden]{display:none}.brd .t{font:400 34px/1 Pusk}.brd b{font:400 22px/1.2 Geist;letter-spacing:-.02em}.brd .w{color:var(--t2);font-size:15px}
 .brd .s{font:400 16px Pusk;letter-spacing:.04em}.brd .s.on{color:#3DDC84}.brd .s.off{color:#8A8190}
 .fl6{display:flex;gap:6px;height:210px}.fl6 .lab{writing-mode:vertical-rl;transform:rotate(180deg);color:#8A8190;width:20px}
 .fl6 a{position:relative;flex:var(--w,1);background:var(--c);color:#141216;padding:14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:flex .4s}
@@ -270,8 +274,8 @@ def floor(f, title):
         out += (f'<a href="../zal.html?h={k}" style="--c:{v["color"]};--w:{w:.2f}"><span class="n">{len(ids) or "—"}</span><b>{e(v["name"])}</b>'
                 f'<span class="th">{"".join(chr(60) + "img src=" + chr(34) + st(i) + chr(34) + " alt=" + chr(34) + chr(34) + chr(62) for i in ids[:3])}</span></a>')
     return out + '</div>'
-ROWS = [('10:00', 'Музей открывается', 'Вестибюль / кассы', '<span class="s" data-st></span>'),
-        ('17:00', '<span data-guide></span>', 'Экскурсия дня / сбор [уточнить]', '<span class="s off">По записи</span>'),
+ROWS = [('10:00', '<span data-open>Музей открывается</span>', 'Вестибюль / кассы', '<span class="s" data-st></span>'),
+        ('17:00', '<span data-guide></span>', 'Экскурсия дня / сбор [уточнить]', '<span class="s off" data-gst></span>'),
         ('ДО 30.12', e('Космическая ёлка: миссия «Новый год»'), 'Новая программа / 6+', '<span class="s on" data-until="2026-12-30"></span>'),
         ('ДО 31.12', e('«Гайя Генезис»'), 'Планетарий / 12+', '<span class="s on" data-until="2026-12-31"></span>'),
         ('ДО 07.02', e('«Звезда Гая Северина»'), 'Выставка', '<span class="s on" data-until="2027-02-07"></span>')]

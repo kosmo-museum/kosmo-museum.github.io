@@ -78,7 +78,7 @@ body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Geist,system-ui,sans
 <section class="cover"><span class="mono" style="color:#8A8190">Предложение студии / черновик для обсуждения с музеем</span>
 <h1>Пуск</h1>
 <div class="lead"><p>Айдентика, которая ведёт себя как подготовка к старту: отсчёт, телеметрия, штемпель и орбита. Всё живое — время, статус и даты считаются по-настоящему.</p>
-<p>В основе — свой шрифт «Пуск» для заголовков и цифр: моноширинная обводка с фасками, как надписи на пультах и бортах. Текст остаётся на Geist.</p></div></section>
+<p>В основе — свой шрифт «Пуск» для заголовков и цифр: ровная обводка с фасками, как надписи на пультах и бортах. Текст остаётся на Geist.</p></div></section>
 
 <section class="sec"><div class="sh"><span class="n">01</span><h2>Шрифт «Пуск»</h2><p>Скелеты букв на сетке 4×8 с фасками вместо скруглений. Черновая версия 0.1: прописные кириллица и латиница, цифры с перечёркнутым нулём, знаки для табло и билетов. Строчные пока набираются прописными.</p></div>
 <div class="al">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>0123456789 №°«»—/:+</div><div class="gl"><div><small>Ж</small>Ж</div><div><small>К</small>К</div><div><small>З</small>З</div><div><small>0</small>0</div><div><small>Я</small>Я</div><div><small>7</small>7</div></div>
@@ -130,9 +130,12 @@ body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Geist,system-ui,sans
     const T = p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
     document.querySelectorAll('[data-cd]').forEach((x) => x.textContent = 'Т−' + T);
     document.querySelectorAll('[data-cdl]').forEach((x) => x.textContent = label);
-    document.querySelectorAll('[data-st]').forEach((x) => x.textContent = !c ? 'Выходной' : open ? 'Открыто' : h < 10 ? 'Скоро откроется' : 'Закрыто');
+    document.querySelectorAll('[data-st]').forEach((x) => x.textContent = !c ? 'Выходной' : open ? 'Открыто' : 'Закрыто');
     document.querySelectorAll('[data-hours]').forEach((x) => x.textContent = c ? '10:00–' + c + ':00' : 'Завтра с 10:00');
     document.querySelectorAll('[data-guide]').forEach((x) => x.textContent = G[d] ? G[d] + (h < 17 ? ' / 17:00' : ' / прошла') : 'Сегодня нет');
+    const WD = ['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'], no = nextOpen(n), tm = no && Math.round((new Date(no).setHours(0,0,0,0) - new Date(n).setHours(0,0,0,0)) / 864e5) === 1;
+    document.querySelectorAll('[data-open]').forEach((x) => x.textContent = open ? 'Музей открыт до ' + c + ':00' : c && h < 10 ? 'Музей открывается' : 'Откроемся ' + (tm ? 'завтра' : WD[no.getDay()]));
+    document.querySelectorAll('[data-gst]').forEach((x) => { x.textContent = h < 17 ? 'Сегодня' : 'Прошла'; x.closest('.r').hidden = !G[d]; });
     document.querySelectorAll('.dot').forEach((x) => x.style.background = open ? '#3DDC84' : '#8A8190');
     const days = Math.floor((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(1961, 3, 12)) / 864e5);
     document.querySelectorAll('[data-days]').forEach((x) => x.textContent = days.toLocaleString('ru-RU').replace(/\s/g, ' '));
