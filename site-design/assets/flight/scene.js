@@ -114,7 +114,7 @@ export function createFlight(cv, base) {
       fireL.position.set(rocket.position.x, y - 6, 0); fireL.intensity = ig * 9000 * (.9 + .1 * Math.sin(clk * 37)); skyU.glow.value = ig * (1 - ss(5, 20, t));
       smokeU.t.value = t + 2; smoke.visible = t > -5 && y < 1500; smokeU.fire.value = ig; smokeU.lit.value.setRGB(mix(.55, .74, dk), mix(.45, .71, dk), mix(.38, .67, dk)); smokeU.shade.value.setRGB(.13, .135, .155);
       const up1 = ss(6, 30, t), orb = ss(-13020, 40, t); // камера: снизу у стола → вслед за ракетой
-      const hi = ss(26, 110, t), cy = mix(4.2, y + mix(-4, 34, hi), ss(3, 14, t)), dist = mix(narrow() ? 96 : 77, narrow() ? 116 : 92, up1), an = mix(.42, -.1, ss(-13020, 0, t)) + ss(20, 175, t) * .7;
+      const hi = ss(26, 110, t), cy = mix(4.2, y + mix(-4, 34, hi), ss(3, 14, t)), dist = mix(narrow() ? 112 : 77, narrow() ? 116 : 92, up1), an = mix(.42, -.1, ss(-13020, 0, t)) + ss(20, 175, t) * .7;
       cam.position.set(Math.sin(an) * dist, cy, Math.cos(an) * dist); cam.fov = narrow() ? 46 : 38; look.set(0, y + mix(15, 13, up1), 0); cam.lookAt(look); skyU.h.value = .003 + km; skyU.off.value.set(cam.position.x / 1000, cam.position.z / 1000);
       const tremble = ig * (1 - ss(10, 40, t)) * .012; cam.rotation.z += Math.sin(clk * 53) * tremble * .12; cam.position.y += Math.sin(clk * 61) * tremble * 6; shift(mix(.2, .11, hi), narrow() ? mix(.085, 0, up1) : mix(-.015, 0, up1));
     } else {
