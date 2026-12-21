@@ -125,7 +125,7 @@ for n,(k,v) in enumerate(_hl):
     x=600+560*math.cos(t); y=110-80*math.sin(t)
     on=n==0
     ORBDOTS+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{9 if on else 6}" fill="{v['color'] if not on else '#E6DFE4'}"/>'
-    ORBDOTS+=f'<text x="{x:.0f}" y="{y-18:.0f}" text-anchor="middle" font-family="Pusk" font-size="16" fill="{'#E6DFE4' if on else '#8A8190'}">{'ВЫ ЗДЕСЬ / ' if on else ''}{n+1}</text>'
+    ORBDOTS+=f'<text x="{x+(16 if on else 0):.0f}" y="{y-18:.0f}" text-anchor="{'start' if on else 'middle'}" font-family="Pusk" font-size="16" fill="{'#E6DFE4' if on else '#8A8190'}">{'ВЫ ЗДЕСЬ / ' if on else ''}{n+1}</text>'
 
 ALPHA = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
 idcss = r'''
