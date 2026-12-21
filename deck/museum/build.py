@@ -12,6 +12,11 @@ def nb(t):
     t = re.sub(r'(?<![\wА-Яа-яЁё])([А-Яа-яЁёA-Za-z]{1,2}) ', lambda m: m.group(1) + NB, t)
     return t.replace(' — ', NB + '— ')
 
+ASTRA = ("@font-face{font-family:'Astra Grotesk';src:url(fonts/AstraGrotesk-Regular.woff2) format('woff2');font-weight:400}"
+         "@font-face{font-family:'Astra Grotesk';src:url(fonts/AstraGrotesk-Medium.woff2) format('woff2');font-weight:500}"
+         "@font-face{font-family:'Astra Grotesk Wide';src:url(fonts/AstraGroteskWide-Regular.woff2) format('woff2');font-weight:400}"
+         "@font-face{font-family:'Astra Mono';src:url(fonts/AstraMono-Regular.woff2) format('woff2');font-weight:400}"
+         "@font-face{font-family:'Astra Serif';src:url(fonts/AstraSerif-Italic.woff2) format('woff2');font-weight:400;font-style:italic}")
 FONTS = (f"@font-face{{font-family:Geist;src:url({SD}assets/3c8deaf1f66bde6cd1bf48240be508ff.ttf) format('truetype');font-weight:100 900}}"
          f"@font-face{{font-family:'Geist Mono';src:url({SD}assets/48b37551829e74e3acf3937d85c061c8.ttf) format('truetype');font-weight:100 900}}"
          f"@font-face{{font-family:Plex;src:url({SD}assets/1e89dc4cac31afab2ace3cdd911e2c84.ttf) format('truetype');font-weight:400}}")
@@ -151,42 +156,42 @@ slide(f'''<div class="split"><div class="txt"><h2>{nb("Что нужно от м
   <div><img src="img/qr_sys.svg" alt=""><b>Визуальная система</b><span>…/site-design/system.html</span></div>
 </div></div>''', '', 'Дальше')
 
-CSS = FONTS + r'''
+CSS = ASTRA + FONTS + r'''
 @page{size:1920px 1080px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;font-family:Geist,sans-serif;color:#E6DFE4;-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
+body{background:#000;font-family:'Astra Grotesk',Geist,sans-serif;color:#E6DFE4;-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
 .s{width:1920px;height:1080px;position:relative;overflow:hidden;background:#101214;padding:72px 96px 80px;break-after:page;page-break-after:always;display:flex;flex-direction:column}
 .ix{position:relative;display:grid;grid-template-columns:150px 1fr auto;align-items:baseline;gap:28px;border-top:1px solid #4A4350;padding-top:22px;margin-bottom:48px}
 .ix::before{content:"";position:absolute;left:0;top:-2px;width:150px;height:4px;background:#FF4F36}
-.ixn{font:300 54px/1 Geist;letter-spacing:-.04em}.ixn small{font:400 14px 'Geist Mono';color:#8A8190;margin-left:8px;letter-spacing:.06em}
-.ixt{font:400 30px Geist;letter-spacing:-.02em}
-.ixr{font:400 13px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#8A8190}
-h2{font:400 64px/1.02 Geist;letter-spacing:-.04em;max-width:1400px}
+.ixn{font:400 54px/1 'Astra Grotesk',Geist;letter-spacing:-.04em}.ixn small{font:400 14px 'Astra Mono','Geist Mono';color:#8A8190;margin-left:8px;letter-spacing:.06em}
+.ixt{font:400 30px 'Astra Grotesk',Geist;letter-spacing:-.02em}
+.ixr{font:400 13px 'Astra Mono','Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#8A8190}
+h2{font:400 64px/1.02 'Astra Grotesk',Geist;letter-spacing:-.04em;max-width:1400px}
 h2 em,h1 em{font-style:normal;color:#FF4F36}
 .lead{font-size:28px;line-height:1.45;color:#B3A9B8;max-width:980px;margin-top:28px}.lead.sm{font-size:24px;max-width:1300px}
-.mk{display:flex;align-items:center;gap:12px;font:400 15px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#A399A8}.mk i{width:9px;height:9px;border-radius:50%;background:#FF4F36}
-.src{margin-top:auto;padding-top:16px;font:400 13px 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
+.mk{display:flex;align-items:center;gap:12px;font:400 15px 'Astra Mono','Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#A399A8}.mk i{width:9px;height:9px;border-radius:50%;background:#FF4F36}
+.src{margin-top:auto;padding-top:16px;font:400 13px 'Astra Mono','Geist Mono';letter-spacing:.06em;text-transform:uppercase;color:#6B6270}
 .pts{list-style:none;display:flex;flex-direction:column;margin-top:36px}
-.pts li{border-top:1px solid #2A262C;padding:18px 0;font-size:22px;line-height:1.45;color:#B3A9B8}.pts li b{display:block;font:400 26px/1.2 Geist;color:#E6DFE4;margin-bottom:6px;letter-spacing:-.015em}
+.pts li{border-top:1px solid #2A262C;padding:18px 0;font-size:22px;line-height:1.45;color:#B3A9B8}.pts li b{display:block;font:400 26px/1.2 'Astra Grotesk',Geist;color:#E6DFE4;margin-bottom:6px;letter-spacing:-.015em}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px}.two-col .pts{margin-top:24px}
 .sh{border:1px solid #2A262C;overflow:hidden;background:#07080A}.sh img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 /* обложка */
 .cover{padding:0}.cov{display:grid;grid-template-columns:1fr 700px;height:100%}
 .cov-l{padding:80px 96px;display:flex;flex-direction:column}
-.cov h1{font:300 150px/.9 Geist;letter-spacing:-.065em;margin-top:auto}
+.cov h1{font:400 128px/.92 'Astra Grotesk Wide','Astra Grotesk',Geist;letter-spacing:-.05em;margin-top:auto}
 .cov .lead{margin-top:36px}
 .qrs{display:flex;gap:56px;margin-top:56px}.qrs>div,.links>div{display:grid;grid-template-columns:120px auto;grid-template-rows:auto 1fr;column-gap:22px;align-items:start}
-.qrs img,.links img{grid-row:1/3;width:120px;height:120px}.qrs b,.links b{font:400 24px Geist}.qrs span,.links span{font:400 14px 'Geist Mono';color:#8A8190;letter-spacing:.04em;margin-top:6px}
+.qrs img,.links img{grid-row:1/3;width:120px;height:120px}.qrs b,.links b{font:400 24px 'Astra Grotesk',Geist}.qrs span,.links span{font:400 14px 'Astra Mono','Geist Mono';color:#8A8190;letter-spacing:.04em;margin-top:6px}
 .cov-r{position:relative;border-left:1px solid #2A262C}.cov-r img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 /* 2 */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 .three>div{background:#16151A;padding:40px;min-height:360px;display:flex;flex-direction:column;gap:20px}
-.no{font:400 15px 'Geist Mono';color:#FF4F36}.three b{font:400 42px/1.05 Geist;letter-spacing:-.035em}.three p{font-size:22px;line-height:1.5;color:#B3A9B8;margin-top:auto}
+.no{font:400 15px 'Astra Mono','Geist Mono';color:#FF4F36}.three b{font:400 42px/1.05 'Astra Grotesk',Geist;letter-spacing:-.035em}.three p{font-size:22px;line-height:1.5;color:#B3A9B8;margin-top:auto}
 .base{margin-top:16px;background:#ECE7E0;color:#141216;padding:32px 40px;display:grid;grid-template-columns:260px 1fr;align-items:center;gap:32px}
 .base .mk{color:#4A4350}.base p{font-size:26px;line-height:1.4}
 /* 3 */
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}.nums>div{border-top:1px solid #4A4350;padding-top:20px}
-.nums b{display:block;font:300 120px/1 Geist;letter-spacing:-.06em}.nums span{font-size:22px;color:#A399A8}
+.nums b{display:block;font:400 120px/1 'Astra Grotesk',Geist;letter-spacing:-.06em}.nums span{font-size:22px;color:#A399A8}
 /* split */
 .split{display:grid;grid-template-columns:640px 1fr;gap:64px;flex:1;min-height:0}
 .split .txt{display:flex;flex-direction:column}.split h2{font-size:56px}
@@ -194,40 +199,56 @@ h2 em,h1 em{font-style:normal;color:#FF4F36}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;height:560px}
 .strip{height:110px;margin-top:40px}.strip img{object-fit:contain;object-position:0 50%;background:#101214}
 .chs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:24px}.chs>div{background:#16151A;padding:24px 20px;font-size:24px;line-height:1.15;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
-.chs span{font:300 56px/1 Geist;letter-spacing:-.04em;color:#FF4F36}
+.chs span{font:400 56px/1 'Astra Grotesk',Geist;letter-spacing:-.04em;color:#FF4F36}
 .chs>div:nth-child(3){background:#F4F4F3;color:#141216}.chs>div:nth-child(7){background:#F2EDE3;color:#2B2520}.chs>div:nth-child(9){background:#FF4F36;color:#141216}.chs>div:nth-child(9) span{color:#141216}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px;margin-top:40px}.grid3 .sh{height:300px}.grid3 figcaption{margin-top:12px;font-size:19px;color:#B3A9B8}
 /* телефоны */
 .phones{display:flex;gap:28px;justify-content:center;align-items:flex-start}
 .ph{width:300px;flex:none}.ph>div{aspect-ratio:390/844;border-radius:42px;padding:9px;background:#05060A;box-shadow:0 0 0 1.5px #2A2E38,0 40px 80px rgba(0,0,0,.55);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:34px;display:block}
-.ph figcaption{margin-top:18px;text-align:center;font:400 14px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#A399A8}
+.ph figcaption{margin-top:18px;text-align:center;font:400 14px 'Astra Mono','Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#A399A8}
 .five{margin-top:48px;gap:36px}.five .ph{width:290px}
 .barimg{width:520px;margin-top:auto;border-radius:14px}
 /* система */
 .sys-h{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-.huge{font:300 104px/.92 Geist;letter-spacing:-.06em}
-.prs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prs>div{background:#16151A;padding:22px 24px;min-height:150px}.prs span{font:400 12px 'Geist Mono';color:#FF4F36}
-.prs b{display:block;font:400 26px Geist;margin:8px 0 6px;letter-spacing:-.02em}.prs p{font-size:17px;color:#A399A8;line-height:1.4}
-.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:40px}.sw i{display:block;height:170px;border:1px solid #2A262C;margin-bottom:10px}.sw b{display:block;font:400 18px Geist}.sw code{font:400 12px 'Geist Mono';color:#8A8190}
+.huge{font:400 92px/.95 'Astra Grotesk Wide','Astra Grotesk',Geist;letter-spacing:-.045em}
+.prs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prs>div{background:#16151A;padding:22px 24px;min-height:150px}.prs span{font:400 12px 'Astra Mono','Geist Mono';color:#FF4F36}
+.prs b{display:block;font:400 26px 'Astra Grotesk',Geist;margin:8px 0 6px;letter-spacing:-.02em}.prs p{font-size:17px;color:#A399A8;line-height:1.4}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:40px}.sw i{display:block;height:170px;border:1px solid #2A262C;margin-bottom:10px}.sw b{display:block;font:400 18px 'Astra Grotesk',Geist}.sw code{font:400 12px 'Astra Mono','Geist Mono';color:#8A8190}
 .fonts{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:24px}.fonts>div{border-top:1px solid #4A4350;padding-top:14px;display:flex;flex-direction:column;gap:12px}
-.fonts span{font:400 12px 'Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:#8A8190}.fonts .pp{background:#F2EDE3;color:#2B2520;padding:14px 20px;border-left:3px solid #C2412D}
+.fonts span{font:400 12px 'Astra Mono','Geist Mono';letter-spacing:.07em;text-transform:uppercase;color:#8A8190}.fonts .pp{background:#F2EDE3;color:#2B2520;padding:14px 20px;border-left:3px solid #C2412D}
 .tri{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:40px;flex:1;min-height:0}
 .tri>div{background:#16151A;padding:32px;display:flex;flex-direction:column;gap:18px}
-.k{font:400 13px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#8A8190}
+.k{font:400 13px 'Astra Mono','Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#8A8190}
 .tri p{font-size:19px;line-height:1.45;color:#B3A9B8}.bb{width:100%;border-radius:12px}.st{width:100%;height:380px;object-fit:cover}.chh{width:100%}
 .ics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px}.ics svg{width:44px;height:44px;color:#E6DFE4}.ics svg .sp{fill:#FF4F36}
 .pts.sm{margin-top:0}.pts.sm li{font-size:17px;padding:10px 0}.pts.sm li b{font-size:19px;margin-bottom:2px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}.ba figure{margin:0;display:flex;flex-direction:column;gap:14px}.ba .sh{aspect-ratio:16/10}.ba .sh img{object-fit:cover;object-position:0 0}.ba .pts.sm li{font-size:19px;padding:10px 0;color:#B3A9B8}
 .links{display:flex;flex-direction:column;gap:40px;justify-content:center;padding-left:40px;border-left:1px solid #2A262C}
+
+/* почему так */
+.why{margin-top:auto;padding-top:22px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:baseline;border-top:1px solid #4A4350;position:relative}
+.why::before{content:"";position:absolute;left:0;top:-2px;width:64px;height:3px;background:#FF4F36}
+.why span{font:400 14px 'Astra Mono','Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#FF4F36}
+.why p{font:400 23px/1.45 'Astra Grotesk',Geist;color:#E6DFE4;max-width:1500px}
+.why p em{font:italic 400 24px 'Astra Serif',serif}
+.has-why .src{margin-top:0;padding-top:10px}
+.has-why .pair{height:430px;margin-top:28px}.has-why .two-col .pts{margin-top:12px}.has-why .two-col .pts li{padding:12px 0;font-size:19px}.has-why .two-col .pts li b{font-size:22px}
+.has-why .ba{margin-top:24px;gap:24px}.has-why .ba .sh{aspect-ratio:16/8.4}.has-why .ba .pts.sm li{padding:7px 0;font-size:17px}
+.has-why .grid3{margin-top:28px;gap:14px 14px}.has-why .grid3 .sh{height:230px}.has-why .grid3 figcaption{font-size:17px;margin-top:8px}
+.has-why .five{margin-top:28px}.has-why .five .ph{width:240px}.has-why .split{min-height:0}.has-why .ph{width:260px}
+.has-why .chs>div{min-height:240px}
 '''
 
 html = ['<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Музей космонавтики — сайт, гид и визуальная система</title>',
         f'<style>{CSS}</style></head><body>']
 n_ch = 0
 T = len(S)
+WHY = {2: 'Сайт и гид ведут одного и того же гостя — до визита и в залах. С общим языком и общей базой музей поддерживает один продукт, а не два.', 4: 'Сейчас первый экран отдан одному промо-слайду, а главные вопросы гостя — что идёт сегодня, открыт ли музей, где купить билет — спрятаны в мелкие строки и четыре кнопки одного цвета.', 5: 'Первый экран отвечает на три вопроса, с которыми приходят перед визитом: что сегодня, открыто ли, как купить. Афиша оформлена марками гида — новое событие не требует новой дизайн-работы: марка и штемпель с датой.', 6: 'Главы идут в порядке задач гостя: прийти, что идёт, что смотреть, с кем, новости, кто делает. Одинаковое начало каждой главы даёт ритм и быструю навигацию, а смена фона не даёт блокам слипаться.', 7: 'Часы, статус дня и экскурсии берутся из расписания, а не пишутся руками: сайт не скажет «открыто» в выходной, и никому не нужно помнить об обновлении.', 8: 'Подлинники — то, чего нет ни в одном рассказе о космосе в интернете. Поэтому экспонат показан с этикеткой и инвентарным номером, как в зале. Светлая глава — «белый зал» и пауза в тёмной странице.', 9: 'Новости и «этот день» — живой голос музея. Бумага, машинка и красное поле отделяют их от справочной информации. Бумажных вставок не больше двух на страницу, иначе приём сотрётся.', 10: 'Все страницы собраны из одних деталей — шапка главы, этикетка, кнопка с корешком. Новый раздел делается без нового дизайна, а гость везде сразу видит, где действие.', 11: 'На телефоне два главных действия — купить билет и открыть гид — нужны в любой момент, поэтому они закреплены внизу, под большим пальцем, на каждой странице.', 12: 'Гид работает в браузере, без установки: QR на табличке сразу открывает экспонат — без магазина приложений и регистрации.', 13: 'Марка за экспонат — механика коллекции: она даёт повод пройти маршрут целиком и вернуться. Те же марки на сайте связывают его с гидом.', 14: 'Тёмная основа — потому что металл экспонатов и космос на тёмном читаются лучше. Красный всегда значит действие и ничего больше. Гарнитуры сайта — Geist и IBM Plex Mono: открытая лицензия и полная кириллица.', 15: 'Метафоры взяты из филателии и музейной бумаги — самой масштабируемой части советской космической графики: марка, штемпель, этикетка и билет меняют сюжет, но не форму. Иконки свои, с красной точкой-спутником, а не из стоковых наборов.', 16: 'Содержимое не зашито в макеты: музей правит данные сам и в одном месте, поэтому дизайн не устаревает вместе с афишей.'}
 for i, (body, kind, ch, style) in enumerate(S, 1):
     hd = head(ch, i).replace('{T}', f'{T:02d}') if ch else ''
+    if i in WHY:
+        body += f'<div class="why"><span>Почему так</span><p>{nb(WHY[i])}</p></div>'; kind += ' has-why'
     html.append(f'<section class="s {kind}"{f" style={chr(34)}{style}{chr(34)}" if style else ""}>{hd}{body}</section>')
 html.append('</body></html>')
 
