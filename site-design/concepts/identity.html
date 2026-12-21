@@ -1,0 +1,148 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Музей космонавтики — айдентика «Пуск»</title><meta name="robots" content="noindex"><style>
+@font-face{font-family:Pusk;src:url(../assets/fonts/pusk.woff2) format('woff2')}
+@font-face{font-family:Geist;src:url(../assets/3c8deaf1f66bde6cd1bf48240be508ff.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(../assets/48b37551829e74e3acf3937d85c061c8.ttf) format('truetype');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:root{--bg:#101214;--bd:#16151A;--ln:#4A4350;--tx:#E6DFE4;--t2:#A399A8;--ac:#FF4F36;--pm:#C2412D;--paper:#F2EDE3;--ink:#2B2520}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.p{font-family:Pusk,'Geist Mono',monospace;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.mono{font:400 11px 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
+.buy{display:inline-flex;align-items:stretch;height:46px;background:var(--ac);color:#fff;font:500 15px Geist;border-radius:5px;overflow:hidden;white-space:nowrap}
+.buy b{display:flex;align-items:center;padding:0 16px;font-weight:500}.buy i{display:grid;place-items:center;width:44px;border-left:1.5px dashed rgba(16,18,20,.4);font-style:normal}
+.lnk{border-bottom:1px solid currentColor;padding-bottom:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3DDC84;margin-right:8px;vertical-align:1px}
+.hd{display:flex;align-items:center;gap:32px;padding:18px 32px}.hd .lg{height:34px;width:auto}.hd .lg *{fill:var(--tx)}.nv{display:flex;gap:26px;font-size:15px;margin-left:auto}.nv a:hover{color:#fff}
+.vtag{position:fixed;left:16px;bottom:16px;z-index:50;font:400 11px 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;background:#141216;color:var(--tx);padding:9px 12px;border-radius:4px;border:1px solid #2A262C}.vtag a{color:var(--ac);margin-left:10px}
+/* телеметрия */
+.tm{display:flex;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden}
+.tm>div{flex:1;padding:10px 16px;border-right:1px solid #232027;min-width:0}.tm>div:last-child{border:0}
+.tm small{display:block;font:400 10px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;color:#8A8190}
+.tm b{display:block;font:400 22px/1.2 Pusk;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+/* штемпель */
+.pmk{position:absolute;width:190px;height:190px;color:var(--pm);mix-blend-mode:multiply;transform:rotate(-14deg);pointer-events:none}
+.pmk text{font-family:Pusk;fill:currentColor}
+.stampwrap{position:relative;display:inline-block;background:#fff;padding:12px 12px 34px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.stampwrap::before{content:"";position:absolute;inset:-6px;background:radial-gradient(circle,transparent 4px,#fff 4.5px) -6px -6px/12px 12px;z-index:-1}
+.stampwrap img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.stampwrap .cap{position:absolute;left:12px;right:12px;bottom:8px;display:flex;justify-content:space-between;color:var(--ink);font:400 13px Pusk;letter-spacing:.04em}
+/* орбиты */
+.orb{display:block;width:100%;height:80px;color:var(--ln)}
+@media (max-width:900px){.nv{display:none}.tm b{font-size:18px}.tm{flex-wrap:wrap}.tm>div{flex:1 1 50%;border-bottom:1px solid #232027}}
+
+.w{padding:0 32px}.sec{padding:110px 32px 0}
+.sh{display:grid;grid-template-columns:80px 1fr 1.1fr;gap:24px;border-top:1px solid var(--ln);padding-top:14px;margin-bottom:36px}
+.sh .n{font:400 28px Pusk;color:#8A8190}.sh h2{font:300 46px/1 Geist;letter-spacing:-.04em}.sh p{color:var(--t2);max-width:52ch}
+.cover{padding:48px 32px 0}.cover h1{font:400 clamp(70px,11vw,170px)/.9 Pusk;letter-spacing:.01em;margin:20px 0 26px}
+.cover .lead{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;color:var(--t2);font-size:18px}
+.al{font:400 64px/1.18 Pusk;letter-spacing:.04em;word-break:break-all}
+.gl{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#2A262C;border:1px solid #2A262C;margin-top:28px}
+.gl div{background:var(--bg);aspect-ratio:1;display:grid;place-items:center;font:400 96px/1 Pusk;position:relative;
+  background-image:linear-gradient(#1d1b21 1px,transparent 1px),linear-gradient(90deg,#1d1b21 1px,transparent 1px);background-size:12.5% 12.5%;background-position:center}
+.gl div small{position:absolute;left:8px;top:6px;font:400 10px 'Geist Mono';color:#6B6270}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--bd);padding:26px;position:relative;overflow:hidden}
+.card .k{color:#8A8190;margin-bottom:14px;display:block}
+.big-cd{font:400 clamp(64px,9vw,140px)/1 Pusk;letter-spacing:.01em}
+.rule{color:var(--t2);font-size:15px;margin-top:14px;max-width:48ch}
+.use{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+/* билет */
+.tkt{display:grid;grid-template-columns:1fr 120px;background:var(--paper);color:var(--ink);min-height:300px}
+.tkt .m{padding:22px;display:flex;flex-direction:column;gap:6px;border-right:2px dashed #CFC6B6;position:relative}
+.tkt .m h4{font:400 34px/1 Pusk;letter-spacing:.02em}.tkt .r{padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.tkt .bars{width:100%;height:110px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px)}
+.tkt .f{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;border-top:1px solid #CFC6B6;padding-top:10px}
+.tkt .f small{display:block;font:400 9px 'Geist Mono';letter-spacing:.08em;color:#8A7A6A}.tkt .f b{font:400 20px Pusk}
+/* табличка */
+.lab{background:#F4F4F3;color:#141216;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.lab .inv{font:400 15px Pusk;letter-spacing:.06em;display:flex;justify-content:space-between;border-bottom:1px solid #141216;padding-bottom:8px}
+.lab h4{font:300 30px/1.05 Geist;letter-spacing:-.03em}.lab p{font-size:14px;color:#4A4350}
+.lab .num{display:flex;gap:18px;margin-top:auto}.lab .num b{display:block;font:400 34px/1 Pusk}.lab .num span{font:400 10px 'Geist Mono';text-transform:uppercase;color:#6B6270}
+/* указатель */
+.sign{background:#1C1A20;padding:22px;display:flex;flex-direction:column;gap:0;min-height:300px}
+.sign a{display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #2A262C}
+.sign .no{font:400 40px/1 Pusk}.sign b{font:400 18px/1.15 Geist}.sign .ar{font:400 34px Pusk;text-align:right}
+.sign .sw{width:100%;height:6px;margin-top:4px}
+/* пост */
+.post{aspect-ratio:4/5;background:#07080A;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.post>*{position:relative}
+.post .t{font:400 64px/.9 Pusk}.post .s{font:400 18px/1.2 Pusk;color:var(--tx)}
+/* мерч */
+.tee{aspect-ratio:4/5;background:#E9E5DF;display:grid;place-items:center;position:relative}
+.tee svg{width:78%}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.do div{padding:18px;border:1px solid #2A262C;font-size:15px;color:var(--t2)}.do b{display:block;color:var(--tx);font-weight:500;margin-bottom:6px}
+.ft{margin-top:140px;padding:40px 32px;border-top:1px solid #2A262C;color:#8A8190;display:flex;justify-content:space-between;gap:20px}
+@media (max-width:900px){.sh{grid-template-columns:1fr}.pair,.use,.do,.cover .lead{grid-template-columns:1fr}.gl{grid-template-columns:repeat(3,1fr)}.al{font-size:40px}.gl div{font-size:64px}}
+</style></head><body>
+<header class="hd"><svg class="lg" aria-label="Музей космонавтики" data-dc-tpl="5" role="img"  viewbox="0 -1 160 40"><path d="M58.24 15.74h1.954V4.376H58.11l-3.383 2.38-3.38-2.38h-2.08V15.74h1.92v-5.087l3.477 2.33h.062l3.512-2.364v5.12zm-3.513-4.907L51.19 8.36V6.574L54.664 8.9h.062l3.512-2.36v1.82l-3.513 2.473zm18.216-6.458l-3.052 6.608-3.457-6.608H64.24l4.636 8.607c-.556.925-1.257 1.232-1.746 1.232-.493 0-.92-.1-1.37-.36l-.743 1.5c.65.354 1.316.565 2.17.565 1.447 0 2.59-.73 3.53-2.66l4.336-8.886h-2.11zM82.99 9.88c.985-.422 1.893-1.187 1.893-2.645 0-1.77-1.603-3.054-3.908-3.054-1.966 0-3.218.68-4.286 1.72l1.05 1.3c.84-.826 1.793-1.267 3.108-1.267 1.237 0 2.1.632 2.1 1.592 0 1.073-.878 1.657-2.288 1.657h-1.24v1.655h1.256c1.444 0 2.54.49 2.54 1.658 0 1.073-1 1.707-2.174 1.707-1.51 0-2.7-.537-3.7-1.514l-1.065 1.384c1.24 1.217 2.65 1.870 4.81 1.870 2.476 0 4.083-1.447 4.083-3.334 0-1.478-.94-2.338-2.18-2.728zm8.318 1.022h5.576V9.118h-5.576V6.163h6.287V4.375h-8.242V15.74h8.32v-1.784h-6.365v-3.054zm-81.67 14.53H7.24L1.956 31.15V25.43H0v11.37h1.956v-3.297l1.73-1.82 3.795 5.117h2.367l-4.83-6.480 4.62-4.890zm138.037 0h-2.396l-5.288 5.717V25.43h-1.953v11.37h1.952v-3.297l1.73-1.82 3.795 5.117h2.366l-4.828-6.48 4.62-4.89zM33.308 35.16c-2.123 0-3.666-1.818-3.666-4.046 0-2.256 1.543-4.04 3.666-4.04 1.273 0 2.226.567 3.114 1.412l1.257-1.48c-1.064-1.04-2.303-1.77-4.354-1.77-3.364 0-5.732 2.65-5.732 5.88 0 3.297 2.416 5.88 5.65 5.88 2.084 0 3.354-.778 4.51-2.015l-1.25-1.297c-.955.908-1.83 1.477-3.196 1.477zm13.545-4.35l-3.38-5.378H41.39v11.37h1.92V28.68l3.478 5.33h.064l3.51-5.36v8.152h1.953v-11.37h-2.078l-3.384 5.377zM62.1 25.233c-3.417 0-5.834 2.683-5.834 5.88 0 3.23 2.388 5.88 5.802 5.88 3.413 0 5.826-2.68 5.826-5.88 0-3.228-2.382-5.88-5.795-5.88zm0 9.926c-2.21 0-3.783-1.837-3.783-4.046 0-2.24 1.54-4.04 3.75-4.04 2.208 0 3.776 1.834 3.776 4.04 0 2.246-1.54 4.046-3.744 4.046zm17.002-5H73.8v-4.73h-1.956V36.8H73.8v-4.79H79.1v4.79h1.955V25.43h-1.955v4.73zm27.245.73c.827-.44 1.59-1.17 1.59-2.535 0-.793-.257-1.413-.75-1.913-.63-.652-1.635-1.01-2.9-1.01h-4.982v11.37h5.14c2.48 0 4.113-1.09 4.113-3.118-.003-1.58-.906-2.336-2.21-2.795zm-5.126-3.69h2.813c1.25 0 1.953.555 1.953 1.447 0 1.07-.842 1.574-2.096 1.574h-2.67V27.2zm3.24 7.833h-3.240v-3.120h3.1c1.535 0 2.28.565 2.28 1.526 0 1.054-.808 1.593-2.14 1.593zm6.766-7.748h3.524v9.517h1.973v-9.517h3.522V25.43h-9.02v1.855zm14.28 6.445v-8.3h-1.922v11.372h1.84l5.605-8.285v8.285h1.92v-11.37h-1.823l-5.622 8.298zm32.67-8.298l-5.62 8.3v-8.3h-1.92v11.37h1.84l5.604-8.285v8.285H160v-11.37h-1.823zM105.877 3.5c1.35 0 2.285-.877 2.49-2.276l-1.175-.23c-.206.682-.602 1.107-1.314 1.107-.717 0-1.13-.425-1.322-1.103l-1.19.227c.22 1.4 1.157 2.276 2.512 2.276zm-2.830 9.198V4.396h-1.923V15.77h1.844l5.607-8.29v8.29h1.924V4.396h-1.828l-5.625 8.303zM18.208 25.234c-3.415 0-5.832 2.683-5.832 5.88 0 3.23 2.387 5.88 5.8 5.88s5.826-2.68 5.826-5.88c0-3.228-2.380-5.88-5.795-5.880zm0 9.926c-2.21 0-3.780-1.837-3.780-4.046 0-2.24 1.538-4.04 3.748-4.04s3.776 1.834 3.776 4.040c.002 2.246-1.538 4.046-3.745 4.046zm71.152-9.735l-4.814 11.362h1.983l1.39-3.336 1.42 3.337h1.796l1.452-3.4 1.41 3.4h2.05l-4.887-11.362h-1.798zm.910 8.990l-1.392-3.280 1.385-3.340 1.383 3.327-1.377 3.293z" data-dc-tpl="6" fill="currentColor"></path></svg><nav class="nv"><a href="../visit.html">Визит</a><a href="../events.html">Афиша</a><a href="../excursions.html">Экскурсии</a><a href="../catalog.html">Коллекция</a><a href="../history.html">Музей</a></nav><a class="buy" href="../tickets.html"><b>Купить билет</b><i>→</i></a></header>
+<div class="w"><div class="tm"><div><small>Статус</small><b><i class="dot"></i><span data-st></span></b></div><div><small>Сегодня</small><b data-hours></b></div><div><small data-cdl>До закрытия</small><b data-cd>Т−00:00:00</b></div><div><small>Экскурсия</small><b data-guide></b></div><div><small>Дней с полёта Гагарина</small><b data-days></b></div></div></div>
+<section class="cover"><span class="mono" style="color:#8A8190">Предложение студии / черновик для обсуждения с музеем</span>
+<h1>Пуск</h1>
+<div class="lead"><p>Айдентика, которая ведёт себя как подготовка к старту: отсчёт, телеметрия, штемпель и орбита. Всё живое — время, статус и даты считаются по-настоящему.</p>
+<p>В основе — свой шрифт «Пуск» для заголовков и цифр: моноширинная обводка с фасками, как надписи на пультах и бортах. Текст остаётся на Geist.</p></div></section>
+
+<section class="sec"><div class="sh"><span class="n">01</span><h2>Шрифт «Пуск»</h2><p>Скелеты букв на сетке 4×8 с фасками вместо скруглений. Черновая версия 0.1: прописные кириллица и латиница, цифры с перечёркнутым нулём, знаки для табло и билетов. Строчные пока набираются прописными.</p></div>
+<div class="al">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>0123456789 №°«»—/:+</div><div class="gl"><div><small>Ж</small>Ж</div><div><small>К</small>К</div><div><small>З</small>З</div><div><small>0</small>0</div><div><small>Я</small>Я</div><div><small>7</small>7</div></div>
+<div class="do"><div><b>Где работает</b>Заголовки, цифры, табло, билеты, таблички, навигация, мерч. Всё, что должно читаться как «борт».</div>
+<div><b>Где нет</b>Абзацы, описания экспонатов, интерфейс форм — там Geist. Шрифт не набирается мельче 18 пикселей.</div></div></section>
+
+<section class="sec"><div class="sh"><span class="n">02</span><h2>Отсчёт</h2><p>Любое ожидание на сайте — обратный отсчёт: до закрытия, до открытия, до события. Это и полезная информация, и главная метафора музея.</p></div>
+<div class="pair"><div class="card"><span class="k mono" data-cdl>До закрытия</span><div class="big-cd" data-cd>Т−00:00:00</div><p class="rule">Живой счётчик по московскому времени и часам работы. В выходной считает до ближайшего открытия.</p></div>
+<div class="card"><span class="k mono">120 лет со дня рождения Королёва / 12 января</span><div class="big-cd" data-from="2027-01-12">Т−0</div><p class="rule">Отсчёт до памятной даты — готовая механика для постов и рассылок: каждый день новая цифра.</p></div></div></section>
+
+<section class="sec"><div class="sh"><span class="n">03</span><h2>Телеметрия</h2><p>Служебная полоса данных вместо декоративной шапки: статус, часы, отсчёт, экскурсия дня и счётчик дней с полёта Гагарина. Её же можно вывести на экраны в вестибюле.</p></div>
+<div class="tm"><div><small>Статус</small><b><i class="dot"></i><span data-st></span></b></div><div><small>Сегодня</small><b data-hours></b></div><div><small data-cdl>До закрытия</small><b data-cd>Т−00:00:00</b></div><div><small>Экскурсия</small><b data-guide></b></div><div><small>Дней с полёта Гагарина</small><b data-days></b></div></div><p class="rule">Правило: в полосе только настоящие данные. Если цифры нет — ячейки нет.</p></section>
+
+<section class="sec"><div class="sh"><span class="n">04</span><h2>Штемпель</h2><p>Каждый экспонат в гиде — марка, а визит гасится штемпелем с датой. Один знак связывает сайт, приложение и билет: дата на штемпеле — всегда сегодняшняя.</p></div>
+<div class="pair"><div class="card" style="background:var(--paper);display:flex;gap:36px;align-items:center;justify-content:center;padding:48px">
+<div class="stampwrap" style="width:220px"><svg class="pmk" style="right:-70px;top:-40px" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="pmc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="2"/><text font-size="15" letter-spacing="3"><textPath href="#pmc">МУЗЕЙ КОСМОНАВТИКИ / МОСКВА / ВДНХ /</textPath></text><text x="100" y="104" font-size="19" text-anchor="middle" data-pm>21 ДЕК 26</text><line x1="62" y1="116" x2="138" y2="116" stroke="currentColor" stroke-width="1.5"/><text x="100" y="134" font-size="10" text-anchor="middle" letter-spacing="2">ВДНХ</text><g stroke="currentColor" stroke-width="3"><line x1="200" y1="70" x2="320" y2="70"/><line x1="200" y1="85" x2="320" y2="85"/><line x1="200" y1="100" x2="320" y2="100"/><line x1="200" y1="115" x2="320" y2="115"/><line x1="200" y1="130" x2="320" y2="130"/></g></svg><img src="../../app/g/stamps/12.webp" alt=""><div class="cap"><span>Вс 882/1</span><span>ЗАЛ 1</span></div></div>
+<div class="stampwrap" style="width:180px;transform:rotate(4deg)"><img src="../../app/g/stamps/14.webp" alt=""><div class="cap"><span>Кп 2380/1</span><span>ГИД</span></div></div></div>
+<div class="card"><span class="k mono">Цвет</span><p style="font-size:18px">Штемпель — единственный тёплый красный кроме кнопки действия, и он никогда не бывает кнопкой. Красный акцент остаётся только за действием.</p>
+<div style="display:flex;gap:10px;margin-top:22px"><div style="flex:1"><div style="height:70px;background:#FF4F36"></div><span class="mono" style="color:#8A8190;display:block;margin-top:6px">Действие<br>#FF4F36</span></div><div style="flex:1"><div style="height:70px;background:#C2412D"></div><span class="mono" style="color:#8A8190;display:block;margin-top:6px">Штемпель<br>#C2412D</span></div><div style="flex:1"><div style="height:70px;background:#F2EDE3"></div><span class="mono" style="color:#8A8190;display:block;margin-top:6px">Бумага<br>#F2EDE3</span></div><div style="flex:1"><div style="height:70px;background:#16151A"></div><span class="mono" style="color:#8A8190;display:block;margin-top:6px">Борт<br>#16151A</span></div></div></div></div></section>
+
+<section class="sec"><div class="sh"><span class="n">05</span><h2>Орбита</h2><p>Пунктирная орбита с точкой — разделитель разделов и знак «вы здесь». На карте и в навигации точка показывает текущий зал, на сайте — где вы на странице.</p></div>
+<div class="card" style="padding:30px"><svg viewBox="0 0 1200 220" style="width:100%;display:block" aria-hidden="true"><ellipse cx="600" cy="110" rx="560" ry="80" fill="none" stroke="#4A4350" stroke-dasharray="2 8"/><circle cx="40" cy="110" r="9" fill="#E6DFE4"/><text x="40" y="92" text-anchor="middle" font-family="Pusk" font-size="16" fill="#E6DFE4">ВЫ ЗДЕСЬ / 1</text><circle cx="251" cy="173" r="6" fill="#EDCB6E"/><text x="251" y="155" text-anchor="middle" font-family="Pusk" font-size="16" fill="#8A8190">2</text><circle cx="725" cy="188" r="6" fill="#9CC4EA"/><text x="725" y="170" text-anchor="middle" font-family="Pusk" font-size="16" fill="#8A8190">3</text><circle cx="1105" cy="145" r="6" fill="#BDB0EA"/><text x="1105" y="127" text-anchor="middle" font-family="Pusk" font-size="16" fill="#8A8190">4</text><circle cx="1105" cy="75" r="6" fill="#98D7B9"/><text x="1105" y="57" text-anchor="middle" font-family="Pusk" font-size="16" fill="#8A8190">5</text><circle cx="725" cy="32" r="6" fill="#E8A8BF"/><text x="725" y="14" text-anchor="middle" font-family="Pusk" font-size="16" fill="#8A8190">6</text><circle cx="251" cy="47" r="6" fill="#B5D592"/><text x="251" y="29" text-anchor="middle" font-family="Pusk" font-size="16" fill="#8A8190">7</text></svg></div><p class="rule">Пример: залы музея на одной орбите, точка — где вы сейчас. Тот же знак — прогресс маршрута в гиде и разделитель глав на сайте.</p><svg class="orb" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="600" cy="25.0" rx="598" ry="21.0" fill="none" stroke="currentColor" stroke-dasharray="2 8"/><circle cx="1050" cy="7.8" r="4" fill="#E6DFE4"/></svg></section>
+
+<section class="sec"><div class="sh"><span class="n">06</span><h2>Носители</h2><p>Как приёмы собираются на реальных вещах. Цифры и названия — из коллекции и расписания музея; номер билета и штрихкод условные.</p></div>
+<div class="use"><div class="tkt"><div class="m"><span class="mono" style="color:#8A7A6A">Входной билет / основная экспозиция</span><h4>Музей<br>космонавтики</h4>
+<span style="font-size:14px">Билет действует в выбранный день</span><svg class="pmk" style="right:-30px;top:40px;width:150px;height:150px" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="pmc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="2"/><text font-size="15" letter-spacing="3"><textPath href="#pmc">МУЗЕЙ КОСМОНАВТИКИ / МОСКВА / ВДНХ /</textPath></text><text x="100" y="104" font-size="19" text-anchor="middle" data-pm>21 ДЕК 26</text><line x1="62" y1="116" x2="138" y2="116" stroke="currentColor" stroke-width="1.5"/><text x="100" y="134" font-size="10" text-anchor="middle" letter-spacing="2">ВДНХ</text><g stroke="currentColor" stroke-width="3"><line x1="200" y1="70" x2="320" y2="70"/><line x1="200" y1="85" x2="320" y2="85"/><line x1="200" y1="100" x2="320" y2="100"/><line x1="200" y1="115" x2="320" y2="115"/><line x1="200" y1="130" x2="320" y2="130"/></g></svg>
+<div class="f"><div><small>ДАТА</small><b data-today>21.12.2026</b></div><div><small>ВХОД С</small><b>10:00</b></div><div><small>БИЛЕТ №</small><b>[000000]</b></div></div></div>
+<div class="r"><span class="p" style="font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg)">КОНТРОЛЬ</span><div class="bars"></div></div></div>
+<div class="lab"><div class="inv"><span>ИНВ. № Вс 882/1</span><span>ЗАЛ 1</span></div><h4>Спускаемый аппарат «Восток»</h4><p>Подлинный аппарат, на котором Юрий Гагарин 12 апреля 1961 года совершил первый полёт человека в космос.</p><div class="num"><div><b>108<small style="font-size:.5em">мин</small></b><span>полёт Гагарина</span></div><div><b>1<small style="font-size:.5em">виток</small></b><span>вокруг Земли</span></div><div><b>2,3<small style="font-size:.5em">м</small></b><span>диаметр шара</span></div></div></div>
+<div class="sign"><span class="mono" style="color:#8A8190;margin-bottom:6px">Навигация / верхний этаж</span><a href="../zal.html?h=utro"><span class="no">1</span><div><b>Утро космической эры</b><div class="sw" style="background:#F0B898"></div></div><span class="ar">↑</span></a><a href="../zal.html?h=tvortsy"><span class="no">2</span><div><b>Творцы</b><div class="sw" style="background:#EDCB6E"></div></div><span class="ar">→</span></a><a href="../zal.html?h=dom"><span class="no">3</span><div><b>Космический дом на орбите</b><div class="sw" style="background:#9CC4EA"></div></div><span class="ar">→</span></a><a href="../zal.html?h=luna"><span class="no">Н</span><div><b>Исследования Луны и планет</b><div class="sw" style="background:#BDB0EA"></div></div><span class="ar">↓</span></a></div></div>
+<div class="use" style="margin-top:12px;grid-template-columns:1fr 1fr 1fr"><div class="post"><img src="../../app/g/stamps/12.webp" alt=""><span class="mono">ВКонтакте / пост-отсчёт</span><div><div class="t" data-from="2027-01-12">Т−0</div><div class="s" style="margin-top:12px">До 120-летия Сергея Королёва</div></div></div>
+<div class="tee"><svg viewBox="0 0 400 420"><path d="M120 20 L80 30 L10 90 L50 150 L90 120 L90 410 L310 410 L310 120 L350 150 L390 90 L320 30 L280 20 Q200 70 120 20Z" fill="#16151A"/><text x="200" y="190" text-anchor="middle" font-family="Pusk" font-size="46" fill="#E6DFE4">ПОЕХАЛИ!</text><text x="200" y="236" text-anchor="middle" font-family="Pusk" font-size="26" fill="#A399A8">12.04.1961 09:07</text><ellipse cx="200" cy="300" rx="80" ry="22" fill="none" stroke="#A399A8" stroke-dasharray="2 6"/><circle cx="268" cy="289" r="4" fill="#E6DFE4"/></svg></div>
+<div class="post" style="background:var(--paper);color:var(--ink)"><span class="mono" style="color:#8A7A6A">Афиша / формат А2</span><div class="t" style="font-size:54px">Космическая<br>ёлка</div><div class="s" style="color:var(--ink)" >14–30 декабря / 6+</div><svg class="pmk" style="right:20px;top:30px" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="pmc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="2"/><text font-size="15" letter-spacing="3"><textPath href="#pmc">МУЗЕЙ КОСМОНАВТИКИ / МОСКВА / ВДНХ /</textPath></text><text x="100" y="104" font-size="19" text-anchor="middle" data-pm>21 ДЕК 26</text><line x1="62" y1="116" x2="138" y2="116" stroke="currentColor" stroke-width="1.5"/><text x="100" y="134" font-size="10" text-anchor="middle" letter-spacing="2">ВДНХ</text><g stroke="currentColor" stroke-width="3"><line x1="200" y1="70" x2="320" y2="70"/><line x1="200" y1="85" x2="320" y2="85"/><line x1="200" y1="100" x2="320" y2="100"/><line x1="200" y1="115" x2="320" y2="115"/><line x1="200" y1="130" x2="320" y2="130"/></g></svg></div></div></section>
+
+<footer class="ft mono"><span>Айдентика «Пуск» / черновик студии</span><span>Шрифт — версия 0.1, строчные и кернинг в работе</span></footer>
+<div class="vtag">Айдентика<a href="home-v9.html">главная на ней</a><a href="home-versions.html">все версии</a></div><script>(() => {
+  const MSK = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Moscow' }));
+  const M = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const MS = ['ЯНВ','ФЕВ','МАР','АПР','МАЙ','ИЮН','ИЮЛ','АВГ','СЕН','ОКТ','НОЯ','ДЕК'];
+  const p2 = (n) => String(n).padStart(2, '0');
+  const CLOSE = { 0: 19, 1: 0, 2: 19, 3: 19, 4: 21, 5: 19, 6: 21 };
+  const G = { 2: 'Обзорная', 3: 'Обзорная', 4: 'Обзорная', 5: 'Обзорная', 6: '«Космос возможностей»', 0: '«Навстречу звёздам»' };
+  function nextOpen(n) { for (let k = 0; k < 8; k++) { const d = new Date(n); d.setDate(d.getDate() + k); d.setHours(10, 0, 0, 0); if (CLOSE[d.getDay()] && d > n) return d; } }
+  function tick() {
+    const n = MSK(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60, c = CLOSE[d], open = c && h >= 10 && h < c;
+    let target, label;
+    if (open) { target = new Date(n); target.setHours(c, 0, 0, 0); label = 'До закрытия'; } else { target = nextOpen(n); label = 'До открытия'; }
+    const s = Math.max(0, Math.floor((target - n) / 1000));
+    const T = p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60);
+    document.querySelectorAll('[data-cd]').forEach((x) => x.textContent = 'Т−' + T);
+    document.querySelectorAll('[data-cdl]').forEach((x) => x.textContent = label);
+    document.querySelectorAll('[data-st]').forEach((x) => x.textContent = !c ? 'Выходной' : open ? 'Открыто' : h < 10 ? 'Скоро откроется' : 'Закрыто');
+    document.querySelectorAll('[data-hours]').forEach((x) => x.textContent = c ? '10:00–' + c + ':00' : 'Завтра с 10:00');
+    document.querySelectorAll('[data-guide]').forEach((x) => x.textContent = G[d] ? G[d] + (h < 17 ? ' / 17:00' : ' / прошла') : 'Сегодня нет');
+    document.querySelectorAll('.dot').forEach((x) => x.style.background = open ? '#3DDC84' : '#8A8190');
+    const days = Math.floor((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(1961, 3, 12)) / 864e5);
+    document.querySelectorAll('[data-days]').forEach((x) => x.textContent = days.toLocaleString('ru-RU').replace(/\s/g, ' '));
+    document.querySelectorAll('[data-today]').forEach((x) => x.textContent = p2(n.getDate()) + '.' + p2(n.getMonth() + 1) + '.' + n.getFullYear());
+    document.querySelectorAll('[data-todayw]').forEach((x) => x.textContent = n.getDate() + '\u00a0' + M[n.getMonth()]);
+    document.querySelectorAll('[data-pm]').forEach((x) => x.textContent = p2(n.getDate()) + ' ' + MS[n.getMonth()] + ' ' + String(n.getFullYear()).slice(2));
+    document.querySelectorAll('[data-until]').forEach((x) => { const t = new Date(x.dataset.until + 'T23:59:59'); const dd = Math.ceil((t - n) / 864e5);
+      x.textContent = dd < 0 ? 'Завершено' : dd === 0 ? 'Последний день' : 'Ещё ' + dd + ' ' + (dd % 10 === 1 && dd % 100 !== 11 ? 'день' : [2,3,4].includes(dd % 10) && ![12,13,14].includes(dd % 100) ? 'дня' : 'дней'); });
+    document.querySelectorAll('[data-from]').forEach((x) => { const t = new Date(x.dataset.from + 'T00:00:00'); const dd = Math.ceil((t - n) / 864e5);
+      x.textContent = dd > 0 ? 'Т−' + dd + ' ' + (dd % 10 === 1 && dd % 100 !== 11 ? 'день' : [2,3,4].includes(dd % 10) && ![12,13,14].includes(dd % 100) ? 'дня' : 'дней') : 'Идёт'; });
+  }
+  tick(); setInterval(tick, 1000);
+})();</script></body></html>
