@@ -18,6 +18,11 @@ CSS = r'''<style id="pl-css">
 #home-fs .C4-card .pm{opacity:.95;mix-blend-mode:multiply}
 #home-fs .C4-card .C4-dots button::before{background:#C4BDB5}#home-fs .C4-card .C4-dots .mono{color:#4A4350}
 #home-fs .C4 .C-c.today{background:#F4F4F3;border-color:#F4F4F3;color:#141216}#home-fs .C4 .C-c.today>b{font-weight:400}#home-fs .C4 .C-c.today .ck,#home-fs .C4 .C-c.today small{color:#4A4350}#home-fs .C4 .C-c.today .nx{border-top-color:#D3CDC6}
+/* кнопка в левом нижнем углу карточки, сроки справа; не хватает места — сроки встают над кнопкой */
+@media (min-width:761px){#home-fs .C4-card .hrow{flex-wrap:wrap-reverse;justify-content:flex-start;align-items:center;gap:16px 32px}#home-fs .C4-card .hrow .btn-p{order:-1;margin-left:0}#home-fs .C4-l{padding-bottom:18px}}
+@media (max-width:760px){#home-fs .C4-card .hrow .btn-p{align-self:flex-start}}
+/* «С экскурсоводом по залам»: предлог не висит на отдельной строке */
+.h1-guide{font-size:clamp(40px,6vw,92px)!important;text-wrap:balance}@media (max-width:760px){.h1-guide{font-size:min(10.4vw,58px)!important}}
 /* первый экран: узкие окна — кнопка не налезает на марку, «Когда» и «Возраст» не слипаются */
 @media (min-width:761px){.C4 .hrow{flex-wrap:wrap;row-gap:16px}.C4 .hm{flex-wrap:wrap;row-gap:10px}.C4 .hm div{flex:none;max-width:100%}.C4 .hm dd{max-width:15ch}.C4 .hm div:first-child dd{white-space:nowrap}.C4 .hrow .btn-p{flex:none;white-space:nowrap;margin-left:auto}.C4 .Cs.stmp{container-type:size}.C4 .Cs.stmp .stp{height:auto;width:min(92cqw,calc((100cqh - 78px)*1.333));max-width:none}}
 @media (min-width:761px) and (max-width:1180px){.kh-bar .kh-ico{margin-left:auto}.C4 .hrow .btn-p{margin-left:0}#home-fs .C4-card .pm{bottom:19%;width:24%}}
@@ -77,6 +82,10 @@ JS = r'''<script id="pl-js">(() => {
 PRICE_RE = re.compile(r'от[\s ]*\d[\d\s ]* ?₽')
 NOTE = '<span id="pl-price" style="display:inline-block;margin-left:16px;font:400 11px \'Geist Mono\',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8A8190;vertical-align:middle">[цены для демо — сверить с kosmo-museum.ru]</span>'
 
+def fix_heads(f, t):
+    if f == 'excursions.html': t = re.sub(r'<h1(?: class="h1-guide")?([^>]*)>С[ \u00a0]экскурсоводом по[ \u00a0]залам</h1>', '<h1 class="h1-guide"\\1>С\u00a0экскурсоводом по\u00a0залам</h1>', t)
+    if f == 'soon.html': t = re.sub(r'ещё не[ \u00a0]нарисован', 'ещё не\u00a0нарисован', t)
+    return t
 def fix_prices(f, t):
     parts = re.split(r'(<style.*?</style>|<script.*?</script>|<[^>]+>)', t, flags=re.S)
     t = ''.join(x if x.startswith('<') else PRICE_RE.sub('[цена уточняется]', x) for x in parts)
@@ -90,7 +99,7 @@ for f in sorted(glob.glob('*.html')):  # concepts — поисковые дос�
     if '<head' not in t: continue
     t = re.sub(r'<style id="pl-css">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<script id="pl-js">.*?</script>', '', t, flags=re.S)
-    t = fix_prices(f, t)
+    t = fix_prices(f, t); t = fix_heads(f, t)
     t = t.replace('</head>', CSS + '</head>', 1)
     t = t.replace('</body>', JS + '</body>', 1) if '</body>' in t else t + JS
     open(f, 'w', encoding='utf-8').write(t); n += 1
