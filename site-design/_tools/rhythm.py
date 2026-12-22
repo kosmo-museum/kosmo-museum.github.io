@@ -346,7 +346,7 @@ WL = ('<aside class="wl" aria-label="Музей космонавтики"><span 
 s.body.append(BeautifulSoup('<template id="wl-tpl">' + WL + '</template>', 'html.parser'))
 s.body.append(BeautifulSoup('<script type="module" id="rx-m3d">import { mountMonument } from "./assets/monument3d.js";'
   'const still = /[?&]still=1/.test(location.search);'
-  'const mount = (el) => { if (!el || el.dataset.m) return; el.dataset.m = 1; mountMonument(el, { base: "../app/", still }); };'
+  'const mount = (el) => { if (!el || el.dataset.m) return; el.dataset.m = 1; mountMonument(el, { base: "../app/", still, shift: el.closest(".wl-row") ? [.02, -.25, .74] : null }); };'
   'const go = () => { if (!document.documentElement.classList.contains("rx-on")) return setTimeout(go, 400);'
   ' if (innerWidth > 760) { const el = document.querySelector(".wl-row .wl"); if (!el) return setTimeout(go, 300); setTimeout(() => mount(el), 500); return; }'
   ' const m = document.querySelector(".wl-m"); if (!m) return; new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { mount(m); o.disconnect(); } }, { rootMargin: "300px" }).observe(m); };'

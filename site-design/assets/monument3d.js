@@ -1,6 +1,7 @@
 /* Монумент «Покорителям космоса» в 3D — та же модель и тот же свет, что в онбординге приложения (app/monument.js).
    Подключение: importmap с "three" и "three/addons/" (см. index.html), затем
-   import { mountMonument } from './assets/monument3d.js'; mountMonument(el, { base: '../app/' }); */
+   import { mountMonument } from './assets/monument3d.js'; mountMonument(el, { base: '../app/' });
+   shift: [x, y, масштаб] — сдвиг монумента в долях кадра (−.1 — влево, −.1 — вверх). */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -14,7 +15,7 @@ const load = (base) => P || (P = new Promise((res, rej) => {
   const sc = document.createElement('script'); sc.src = base + 'monument.js'; sc.onload = go; sc.onerror = rej; document.head.appendChild(sc);
 }));
 
-export function mountMonument(el, { base = '../app/', still = false } = {}) {
+export function mountMonument(el, { base = '../app/', still = false, shift = null } = {}) {
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: still });
   r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
   r.domElement.className = 'm3d'; el.prepend(r.domElement);
@@ -34,7 +35,7 @@ export function mountMonument(el, { base = '../app/', still = false } = {}) {
   let c = new THREE.Vector3(), H = 10, ready = false, alive = true;
   const calm = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size() { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-  function frame(t) { const a = Math.PI / 2 + .35 + Math.sin(t * .12) * .2, d = H * 2.15; cam.position.set(Math.sin(a) * d, H * .1 + Math.sin(t * .2) * 1.5, Math.cos(a) * d); cam.lookAt(c.x, H * .52, c.z); r.render(sc, cam); }
+  function frame(t) { const a = Math.PI / 2 + .35 + Math.sin(t * .12) * .2, d = H * 2.15; cam.position.set(Math.sin(a) * d, H * .1 + Math.sin(t * .2) * 1.5, Math.cos(a) * d); cam.lookAt(c.x, H * .52, c.z); if (shift) { const w = el.clientWidth, h = el.clientHeight, z = shift[2] || 1; cam.setViewOffset(w, h, w * (1 - 1 / z) / 2 - w * shift[0], h * (1 - 1 / z) / 2 - h * shift[1], w / z, h / z); } r.render(sc, cam); }
   new ResizeObserver(() => { size(); if (calm && ready) frame(0); }).observe(el); size();
   const done = load(base).then((src) => { if (!alive) return; const mon = src.clone(true); const k = 50 / new THREE.Box3().setFromObject(mon).getSize(new THREE.Vector3()).y; mon.scale.setScalar(k);
     const b0 = new THREE.Box3().setFromObject(mon); mon.position.sub(new THREE.Vector3((b0.min.x + b0.max.x) / 2, b0.min.y, (b0.min.z + b0.max.z) / 2)); sc.add(mon);

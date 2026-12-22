@@ -39,9 +39,17 @@ img,video{max-width:100%}
 .kx-rv.kx-in{opacity:1;transform:none}
 .kx-rv img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.kx-rv:not(.kx-in) img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}body{animation:none!important}.kx-rv,.kx-rv img{opacity:1!important;transform:none!important;transition:none!important}}</style><script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/site-design/*"},{"not":{"href_matches":"/app/*"}}]},"eagerness":"moderate"}]}</script><style id="pl-css">
+/* первый экран: белая карточка события, марка лежит на ней как на бумаге */
+#home-fs .C4-card{background:#F4F4F3;border-color:#F4F4F3;color:#141216;--ink:#141216;--mut:#6B6270;--ln:#D3CDC6}
+#home-fs .C4-card h1{color:#141216;font-weight:400}#home-fs .C4-card .hk{color:#5E5764}#home-fs .C4-card .C-txt p{color:#4A4350}
+#home-fs .C4-card .btn-p{background:#141216;color:#F4F4F3}#home-fs .C4-card .btn-p>span:last-child{border-left-color:rgba(244,244,243,.35)}
+#home-fs .C4-card .Cs.stmp{background:none;border:0}#home-fs .C4-card .Cs.stmp::before,#home-fs .C4-card .Cs.stmp::after{display:none}
+#home-fs .C4-card .stp{background:#fff}#home-fs .C4-card .sl{filter:drop-shadow(0 1px 1px rgba(43,37,32,.28)) drop-shadow(0 14px 20px rgba(43,37,32,.24))}
+#home-fs .C4-card .pm{opacity:.95;mix-blend-mode:multiply}
+#home-fs .C4-card .C4-dots button::before{background:#C4BDB5}#home-fs .C4-card .C4-dots .mono{color:#4A4350}
 /* первый экран: узкие окна — кнопка не налезает на марку, «Когда» и «Возраст» не слипаются */
-@media (min-width:761px){.C4 .hrow{flex-wrap:wrap;row-gap:16px}.C4 .hm{flex-wrap:wrap;row-gap:10px}.C4 .hm div{flex:none;max-width:100%}.C4 .hm dd{max-width:15ch}.C4 .hm div:first-child dd{white-space:nowrap}.C4 .hrow .btn-p{flex:none;white-space:nowrap;margin-left:auto}.C4 .Cs.stmp .stp{height:auto;width:92%;max-height:84%}}
-@media (min-width:761px) and (max-width:1180px){.kh-bar .kh-ico{margin-left:auto}.C4 .hrow .btn-p{margin-left:0}}
+@media (min-width:761px){.C4 .hrow{flex-wrap:wrap;row-gap:16px}.C4 .hm{flex-wrap:wrap;row-gap:10px}.C4 .hm div{flex:none;max-width:100%}.C4 .hm dd{max-width:15ch}.C4 .hm div:first-child dd{white-space:nowrap}.C4 .hrow .btn-p{flex:none;white-space:nowrap;margin-left:auto}.C4 .Cs.stmp{container-type:size}.C4 .Cs.stmp .stp{height:auto;width:min(92cqw,calc((100cqh - 78px)*1.333));max-width:none}}
+@media (min-width:761px) and (max-width:1180px){.kh-bar .kh-ico{margin-left:auto}.C4 .hrow .btn-p{margin-left:0}#home-fs .C4-card .pm{bottom:19%;width:24%}}
 .btn-p{gap:0!important;padding:0 0 0 20px!important;border-radius:4px!important;justify-content:space-between}
 .btn-p>span:last-child{display:grid;place-items:center;align-self:stretch;width:48px;margin-left:20px;border-left:1.5px dashed rgba(20,18,22,.3);transition:transform .25s}
 .btn-p:hover>span:last-child{transform:translateX(3px)}
