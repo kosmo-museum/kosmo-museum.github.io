@@ -112,6 +112,9 @@ img,video{max-width:100%}
 @media (max-width:760px){.cx-bar{font-size:22px;margin-bottom:18px}.cx-bar::before{width:48px}}
 @media (prefers-reduced-motion:reduce){.cx-bar::before{transition:none}}
 </style><style id="pl-css">
+/* первый экран: узкие окна — кнопка не налезает на марку, «Когда» и «Возраст» не слипаются */
+@media (min-width:761px){.C4 .hrow{flex-wrap:wrap;row-gap:16px}.C4 .hm{flex-wrap:wrap;row-gap:10px}.C4 .hm div{flex:none;max-width:100%}.C4 .hm dd{max-width:15ch}.C4 .hm div:first-child dd{white-space:nowrap}.C4 .hrow .btn-p{flex:none;white-space:nowrap;margin-left:auto}.C4 .Cs.stmp .stp{height:auto;width:92%;max-height:84%}}
+@media (min-width:761px) and (max-width:1180px){.kh-bar .kh-ico{margin-left:auto}.C4 .hrow .btn-p{margin-left:0}}
 .btn-p{gap:0!important;padding:0 0 0 20px!important;border-radius:4px!important;justify-content:space-between}
 .btn-p>span:last-child{display:grid;place-items:center;align-self:stretch;width:48px;margin-left:20px;border-left:1.5px dashed rgba(20,18,22,.3);transition:transform .25s}
 .btn-p:hover>span:last-child{transform:translateX(3px)}
